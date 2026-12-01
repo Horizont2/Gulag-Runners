@@ -30,6 +30,7 @@ scene saved, the two arenas below fail here, and that is the check doing its job
 
 import glob
 import os
+import re
 import sys
 
 from sim_motor_mirror import C, ONE, S, step, UP, span, lane_on
@@ -150,6 +151,79 @@ def floors_of(world):
     return kept
 
 
+SIM_COLLIDER = "a92ea500d0103a36b3143c8a534b18b2"
+LADDER_KIND = 2
+
+
+def ladders_that_do_nothing(path, name, world, home):
+    """A ladder in the scene that the simulation never sees, or nobody can hold.
+
+    THE CHECK ABOVE ASKS WHETHER A STOREY CAN BE REACHED, and it stops asking the moment
+    nothing serves that storey -- which is the hole a disabled ladder falls straight
+    through. Arena_Pirates had both halves of it at once and passed:
+
+      two ladders to the roof were switched off in the scene. Nothing else reached the
+      roof, so `served` said no ladder was meant to, and the pair was skipped entirely;
+
+      two more were three and a half metres in front of the fight, left behind when the
+      fighters moved. They bake, they are listed, and the motor reaches two metres in
+      depth to take hold of one.
+
+    And two of Dawid's own stairs missed the baker's plane band by three centimetres, so
+    the simulation never had them at all.
+
+    Every one of those is a ladder that is in the scene, looks right, and does nothing. So
+    this asks it of each ladder by name rather than of each storey: does it survive the
+    bake, and can a body on the floor under it take hold of it.
+    """
+    scene = G.Scene(path)
+    marked = []
+    for go in sorted(scene.gos):
+        body = scene.script(go, SIM_COLLIDER)
+        if body is None:
+            continue
+        kind = re.search(r"kind: (\d+)", body)
+        if not kind or int(kind.group(1)) != LADDER_KIND:
+            continue
+        # The name, and for a prefab instance that means the instance's own override:
+        # the GameObject document of an instanced object is stripped and carries none, so
+        # reading only that gave a fileID where a person needs "Ladder 3".
+        text = scene.docs[go][1]
+        named = re.search(r"^  m_Name: (.+)$", text, re.M)
+        if named is None:
+            owner = re.search(r"^  m_PrefabInstance: \{fileID: (-?\d+)\}", text, re.M)
+            if owner and int(owner.group(1)) in scene.docs:
+                named = re.search(r"propertyPath: m_Name\n      value: (.*)",
+                                  scene.docs[int(owner.group(1))][1])
+        label = named.group(1).strip() if named else str(go)
+        marked.append((label, scene.active(go), scene.bounds(go)))
+
+    if not marked:
+        return
+
+    baked = [(b[0], b[1], b[2], b[3]) for b in world.get("ladder", [])]
+
+    for label, live, box in marked:
+        if not live:
+            check(f"{name}: the ladder '{label}' is switched on", False,
+                  "it is off in the scene, so the simulation has not got it -- and the "
+                  "storey it was put there to reach may now have nothing serving it, "
+                  "which is a thing the test below stops asking about rather than reports")
+            continue
+        if box is None:
+            check(f"{name}: the ladder '{label}' has a shape the bake can read", False)
+            continue
+        lo, hi = box
+        near = [b for b in baked
+                if b[0] / ONE < hi[0] + 0.3 and b[2] / ONE > lo[0] - 0.3]
+        if not near:
+            check(f"{name}: the ladder '{label}' reached the simulation", False,
+                  f"it is at x {lo[0]:+.1f}..{hi[0]:+.1f} in the scene and nowhere in the "
+                  "bake. A marked collider that misses the plane band, or counts as "
+                  "backdrop, is dropped in silence -- what is left is a ladder a fighter "
+                  "walks straight through")
+
+
 def arena(path):
     name = os.path.basename(path)[:-6]
     try:
@@ -171,6 +245,8 @@ def arena(path):
     spawns = G.spawns(G.Scene(path))
     home = spawns[0][3] if spawns else 0.0
     C["HOME"] = int(home * ONE)
+
+    ladders_that_do_nothing(path, name, world, home)
 
     kept = floors_of(world)
     if len(kept) < 2:
