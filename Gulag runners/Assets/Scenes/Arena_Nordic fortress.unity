@@ -1186,9 +1186,8 @@ MonoBehaviour:
   result: {fileID: 157650455}
   recorder: {fileID: 1615960440}
   catchUpLimit: 6
-  substituteAfter: 2.5
+  waitForThem: 2.5
   firstContactSeconds: 12
-  waitingFor: "OPPONENT NOT RESPONDING\u2026 {0}"
   tick: 0
   state: not connected
   stalledFrames: 0
@@ -1276,7 +1275,6 @@ GameObject:
   - component: {fileID: 73288547}
   - component: {fileID: 73288546}
   - component: {fileID: 73288545}
-  - component: {fileID: 9223372036854780807}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -1840,7 +1838,6 @@ GameObject:
   - component: {fileID: 120882198}
   - component: {fileID: 120882197}
   - component: {fileID: 120882196}
-  - component: {fileID: 9223372036854780808}
   m_Layer: 0
   m_Name: Cube (2)
   m_TagString: Untagged
@@ -4829,12 +4826,10 @@ MonoBehaviour:
     frame: {fileID: 267849961}
     fill: {fileID: 1283770685}
     fillRect: {fileID: 1283770683}
-    pips:
   bar2:
     frame: {fileID: 1491134841}
     fill: {fileID: 1531650688}
     fillRect: {fileID: 1531650686}
-    pips:
   clock: {fileID: 1422766819}
   name1: {fileID: 2069028942}
   name2: {fileID: 439879706}
@@ -134866,7 +134861,6 @@ GameObject:
   - component: {fileID: 1550959805}
   - component: {fileID: 1550959804}
   - component: {fileID: 1550959803}
-  - component: {fileID: 9223372036854780809}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: Untagged
@@ -136434,7 +136428,6 @@ MonoBehaviour:
   seriesLocksPicked: 0
   seriesRoundsWon0: 0
   seriesRoundsWon1: 0
-  substituted: 0
 --- !u!1 &1620966614
 GameObject:
   m_ObjectHideFlags: 0
@@ -140421,6 +140414,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fb735a01db5fd4d499cb07444328ad88, type: 3}
   m_PrefabInstance: {fileID: 1898219147}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1900009500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343685000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7f41d6c2e84a9f8d05e1b47ac93f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.LocalCamera
+  matchState: {fileID: 2012403445}
+  cameras:
+  - {fileID: 1064138585}
+  - {fileID: 2110629161}
+  splitInTheEditor: 0
+  showing: 
+  logChanges: 1
 --- !u!1001 &1928356980
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -142336,7 +142348,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2006148348}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -144976,85 +144988,3 @@ SceneRoots:
   - {fileID: 254672494}
   - {fileID: 926056437}
   - {fileID: 1341062497}
---- !u!114 &1900009500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 343685000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b7f41d6c2e84a9f8d05e1b47ac93f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.LocalCamera
-  matchState: {fileID: 2012403445}
-  cameras:
-  - {fileID: 1064138585}
-  - {fileID: 2110629161}
-  splitInTheEditor: 0
-  logChanges: 1
-  showing: 
---- !u!65 &9223372036854780807
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 73288543}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!65 &9223372036854780808
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 120882194}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!65 &9223372036854780809
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1550959801}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
