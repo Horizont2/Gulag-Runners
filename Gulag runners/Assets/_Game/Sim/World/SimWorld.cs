@@ -254,6 +254,13 @@ namespace GulagRunners.Sim
             Fold(ref h, Ladders.Length);
             for (int i = 0; i < Ladders.Length; i++) Fold(ref h, in Ladders[i]);
 
+            // The depth of each box as well. SolidAt asks it every tick, so two arenas the
+            // same in x and y but not in z pass the handshake and part at the first step
+            // onto the box that differs -- the tick-60 desync, with nothing said at connect.
+            Fold(ref h, SolidZ);
+            Fold(ref h, OneWayZ);
+            Fold(ref h, LadderZ);
+
             // The things a round is dealt onto. A chest in a different place is a different
             // match even when the ground is identical.
             Fold(ref h, Chests.Length);
@@ -261,6 +268,16 @@ namespace GulagRunners.Sim
             Fold(ref h, Walls.Length);
 
             return h;
+        }
+
+        static void Fold(ref uint h, Span[] spans)
+        {
+            Fold(ref h, spans.Length);
+            for (int i = 0; i < spans.Length; i++)
+            {
+                Fold(ref h, spans[i].Min.Raw);
+                Fold(ref h, spans[i].Max.Raw);
+            }
         }
 
         static void Fold(ref uint h, in Aabb box)

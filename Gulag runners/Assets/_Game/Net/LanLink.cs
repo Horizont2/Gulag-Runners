@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using GulagRunners.Game;
 using GulagRunners.Sim;
 
 namespace GulagRunners.Net
@@ -507,7 +508,9 @@ namespace GulagRunners.Net
                                 + $"{WorldFingerprint:X8}). Playing anyway, but the two "
                                 + "are stepping the same inputs against different ground: "
                                 + "expect fighters walking through walls and falling "
-                                + "through floors.";
+                                + "through floors."
+                                + (SimWorldBaker.FirstDifference() is string d && d.Length > 0
+                                       ? " " + d : "");
                             state = "connected, but the two arenas do not match";
                         }
                     }

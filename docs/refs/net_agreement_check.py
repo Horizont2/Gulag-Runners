@@ -77,9 +77,31 @@ def fingerprint(baked):
         for box in boxes:
             for edge in box:
                 h = fold(h, raw(edge))
+    for key in ("solidz", "onewayz", "ladderz"):
+        spans = baked.get(key, ())
+        h = fold(h, len(spans))
+        for lo, hi in spans:
+            h = fold(h, lo)
+            h = fold(h, hi)
     for key in ("chest", "gate"):
         h = fold(h, len(baked.get(key, ())))
     return h
+
+
+def snaps_only_when_behind(problems):
+    """Two ticks in one frame is jitter, not a catch-up.
+
+    NetMatch snapped the presentation -- camera look-ahead and smoothing reset, the opening
+    held -- on every frame that ran two ticks. At sixty ticks a second that is any frame
+    over 17 ms, so the camera was being yanked several times a second, worst in the editor.
+    """
+    body = re.sub(r"^\s*//.*$", "", open(NETMATCH, encoding="utf-8", errors="ignore").read(),
+                  flags=re.M)
+    for line in body.splitlines():
+        if "SnapToNow()" in line and "ran ==" in line and "fellBehind" not in line:
+            problems.append(
+                "NetMatch.cs: `%s` snaps the camera on ordinary frame jitter. Snap only when "
+                "the frame arrived a whole catch-up limit behind." % line.strip())
 
 
 def never_started(problems, notes):
@@ -176,6 +198,7 @@ def main():
         seen[mark] = name
 
     never_started(problems, notes)
+    snaps_only_when_behind(problems)
 
     # ---- and the handshake actually uses it
     if not os.path.exists(LANLINK):

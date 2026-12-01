@@ -161,6 +161,14 @@ namespace GulagRunners.Net
             // Clamp deltaTime so a single frame hitch never bursts ticks unexpectedly.
             _accumulator += Mathf.Min(Time.deltaTime, 0.1f);
 
+            // A REAL catch-up is a backlog, not two ticks in one frame. At sixty ticks a
+            // second two in a frame is ordinary frame jitter -- any frame over 17 ms -- and
+            // snapping on it reset the camera's look-ahead and smoothing several times a
+            // second, which is most of what read as a jerky, laggy match. Only a frame that
+            // arrives a whole catch-up limit behind (a hitch, a return from the background)
+            // is one the presentation should jump to rather than glide through.
+            bool fellBehind = _accumulator >= PlayerController.SecondsPerTick * catchUpLimit;
+
             int ran = 0;
             while (_accumulator >= PlayerController.SecondsPerTick && ran < catchUpLimit)
             {
@@ -221,7 +229,7 @@ namespace GulagRunners.Net
                 _accumulator -= PlayerController.SecondsPerTick;
                 ran++;
 
-                if (ran == 2 && match != null) match.SnapToNow();
+                if (ran == 2 && fellBehind && match != null) match.SnapToNow();
 
                 if (link.TryRematch(tick, out uint again)) NewMatch(again);
 

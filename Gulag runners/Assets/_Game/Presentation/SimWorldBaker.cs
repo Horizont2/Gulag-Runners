@@ -394,6 +394,8 @@ namespace GulagRunners.Game
 
             if (Application.isPlaying)
             {
+                if (!rebakeEveryFrame) WriteDump();
+
                 if (World.Solids.Length == 0)
                     Debug.LogError($"{name}: baked no solid boxes.\n{LastReport}", this);
                 else if (World.Solids.Length < 4)
@@ -691,6 +693,104 @@ namespace GulagRunners.Game
                     ladders.Add(box); _gizmoLadder.Add(r); _ladderDepth.Add(depth); break;
                 default: solids.Add(box); _gizmoSolid.Add(r); break;
             }
+        }
+
+        // ------------------------------------------------------------------ bake dump
+        //
+        // The handshake can say two devices baked different arenas; it cannot say WHICH box.
+        // So every bake in play writes its boxes, in millimetres and with the object each came
+        // from, to persistentDataPath -- which the editor and a desktop player share -- and
+        // compares itself with the other side's file. Testing a build against the editor on
+        // one machine then names the object that differs instead of leaving it to be guessed.
+
+        static string _dumpMine, _dumpTheirs;
+
+        void WriteDump()
+        {
+            string scene = gameObject.scene.name;
+            string side = Application.isEditor ? "editor" : "player";
+            string other = Application.isEditor ? "player" : "editor";
+            string dir = Application.persistentDataPath;
+            _dumpMine = System.IO.Path.Combine(dir, $"bake {scene} {side}.txt");
+            _dumpTheirs = System.IO.Path.Combine(dir, $"bake {scene} {other}.txt");
+
+            var text = new System.Text.StringBuilder();
+            text.AppendLine($"{scene} {side} fingerprint {World.Fingerprint():X8} "
+                            + $"{System.DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+            DumpBoxes(text, "solid", World.Solids, World.SolidZ);
+            DumpBoxes(text, "oneway", World.OneWay, World.OneWayZ);
+            DumpBoxes(text, "ladder", World.Ladders, World.LadderZ);
+            text.AppendLine($"chests {World.Chests.Length} gates {World.Gates.Length} "
+                            + $"walls {World.Walls.Length}");
+
+            try
+            {
+                System.IO.File.WriteAllText(_dumpMine, text.ToString());
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning($"{name}: could not write {_dumpMine}: {e.Message}", this);
+                return;
+            }
+
+            string diff = FirstDifference();
+            if (diff == null)
+                Debug.Log($"{name}: bake written to {_dumpMine}", this);
+            else if (diff.Length == 0)
+                Debug.Log($"{name}: this {side} bakes {scene} exactly as the {other} did", this);
+            else
+                Debug.LogError($"{name}: the {side} and the {other} bake {scene} differently. {diff}",
+                               this);
+        }
+
+        void DumpBoxes(System.Text.StringBuilder text, string what, Aabb[] boxes, Span[] depth)
+        {
+            for (int i = 0; i < boxes.Length; i++)
+            {
+                Aabb b = boxes[i];
+                string z = depth != null && i < depth.Length
+                    ? $" z {depth[i].Min.ToMilli()}..{depth[i].Max.ToMilli()}"
+                    : "";
+                text.AppendLine($"{what} {i}: x {b.MinX.ToMilli()}..{b.MaxX.ToMilli()} "
+                                + $"y {b.MinY.ToMilli()}..{b.MaxY.ToMilli()}{z} <- {Blame(b)}");
+            }
+        }
+
+        /// <summary>
+        /// The first box the two sides disagree on, both versions with the object each came
+        /// from; empty when they agree; null when there is no other side to compare with.
+        /// Files only, no Unity calls, so the netcode can ask it from anywhere.
+        /// </summary>
+        public static string FirstDifference()
+        {
+            if (_dumpMine == null || _dumpTheirs == null) return null;
+            try
+            {
+                if (!System.IO.File.Exists(_dumpTheirs)) return null;
+                string[] mine = System.IO.File.ReadAllLines(_dumpMine);
+                string[] theirs = System.IO.File.ReadAllLines(_dumpTheirs);
+                string when = theirs.Length > 0 ? theirs[0] : "?";
+
+                int n = Mathf.Max(mine.Length, theirs.Length);
+                for (int i = 1; i < n; i++)
+                {
+                    string a = i < mine.Length ? mine[i] : "(nothing)";
+                    string b = i < theirs.Length ? theirs[i] : "(nothing)";
+                    if (Numbers(a) == Numbers(b)) continue;
+                    return $"First difference -- here: {a} | there: {b} | (other side: {when})";
+                }
+                return "";
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
+        static string Numbers(string line)
+        {
+            int cut = line.IndexOf(" <- ", System.StringComparison.Ordinal);
+            return cut < 0 ? line : line.Substring(0, cut);
         }
 
         public string Blame(Aabb box)
