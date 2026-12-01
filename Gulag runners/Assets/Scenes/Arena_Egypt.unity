@@ -14,7 +14,7 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 1
+  m_Fog: 0
   m_FogColor: {r: 0.222, g: 0.181, b: 0.274, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
@@ -1500,7 +1500,6 @@ MonoBehaviour:
   seriesLocksPicked: 0
   seriesRoundsWon0: 0
   seriesRoundsWon1: 0
-  substituted: 0
 --- !u!114 &328073707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5598,9 +5597,8 @@ MonoBehaviour:
   result: {fileID: 960000011}
   recorder: {fileID: 960000611}
   catchUpLimit: 6
-  substituteAfter: 2.5
+  waitForThem: 2.5
   firstContactSeconds: 12
-  waitingFor: "OPPONENT NOT RESPONDING\u2026 {0}"
   tick: 0
   state: not connected
   stalledFrames: 0
@@ -121419,12 +121417,10 @@ MonoBehaviour:
     frame: {fileID: 960000489}
     fill: {fileID: 960000750}
     fillRect: {fileID: 960000748}
-    pips:
   bar2:
     frame: {fileID: 960000620}
     fill: {fileID: 960000658}
     fillRect: {fileID: 960000656}
-    pips:
   clock: {fileID: 960000580}
   name1: {fileID: 960000666}
   name2: {fileID: 960000713}
@@ -126875,7 +126871,6 @@ GameObject:
   - component: {fileID: 1172239952}
   - component: {fileID: 1172239951}
   - component: {fileID: 1172239950}
-  - component: {fileID: 9223372036854780807}
   m_Layer: 0
   m_Name: Cube (3)
   m_TagString: Untagged
@@ -127517,7 +127512,6 @@ GameObject:
   - component: {fileID: 1306261156}
   - component: {fileID: 1306261155}
   - component: {fileID: 1306261154}
-  - component: {fileID: 9223372036854780808}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: Untagged
@@ -130312,7 +130306,6 @@ GameObject:
   - component: {fileID: 1748545006}
   - component: {fileID: 1748545005}
   - component: {fileID: 1748545004}
-  - component: {fileID: 9223372036854780809}
   m_Layer: 0
   m_Name: Cube (4)
   m_TagString: Untagged
@@ -131592,6 +131585,25 @@ Transform:
   - {fileID: 1660403554}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900009500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960000097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7f41d6c2e84a9f8d05e1b47ac93f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.LocalCamera
+  matchState: {fileID: 960000733}
+  cameras:
+  - {fileID: 960000470}
+  - {fileID: 960000781}
+  splitInTheEditor: 0
+  showing: 
+  logChanges: 1
 --- !u!114 &1908594148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147677,85 +147689,3 @@ SceneRoots:
   - {fileID: 1078853051}
   - {fileID: 121349279}
   - {fileID: 1402027665}
---- !u!114 &1900009500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 960000097}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b7f41d6c2e84a9f8d05e1b47ac93f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.LocalCamera
-  matchState: {fileID: 960000733}
-  cameras:
-  - {fileID: 960000470}
-  - {fileID: 960000781}
-  splitInTheEditor: 0
-  logChanges: 1
-  showing: 
---- !u!65 &9223372036854780807
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1172239949}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!65 &9223372036854780808
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1306261153}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!65 &9223372036854780809
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748545003}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
