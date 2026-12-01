@@ -37,6 +37,7 @@ namespace GulagRunners.Net
         NetworkConnection _peer;
         byte[] _in = new byte[1400];
         bool _open;
+        bool _linked;
         string _said = "off";
 
         /// <summary>
@@ -53,7 +54,27 @@ namespace GulagRunners.Net
 
         public event Action<byte[], int> Received;
 
-        public bool Ready => _open && _peer.IsCreated;
+        /// <summary>
+        /// Is there somebody on the other end RIGHT NOW?
+        ///
+        /// It used to be `_open && _peer.IsCreated`, and on the guest's side that is true
+        /// the instant Connect() is called -- before the relay has linked it to anything
+        /// and quite possibly before the host has allocated. The two ends therefore
+        /// disagreed about the same question: the host only has a _peer once Accept()
+        /// hands it one, so it knew the truth, while the guest said yes immediately.
+        ///
+        /// Everything above believes this. LanLink.Connected takes it as the wire being
+        /// up on an arranged match, NetMatch takes LanLink's word for it and starts the
+        /// clock, and a match then begins on a relay that is carrying nothing. What the
+        /// players see is a countdown, an arena, and an opponent who never moves -- which
+        /// is most of "the connection keeps breaking", and none of it looks like a
+        /// connection failure from inside.
+        ///
+        /// The driver already tells us: a Connect event arrives when the link is really
+        /// up, and a Disconnect when it goes. Reading those is the difference between
+        /// "connected" and "about to try".
+        /// </summary>
+        public bool Ready => _open && _peer.IsCreated && _linked;
         public string Describe => _said;
 
         public bool Open()
@@ -78,6 +99,7 @@ namespace GulagRunners.Net
                 else _peer = _driver.Connect();
 
                 _open = true;
+                _linked = false;
                 _said = _host ? "hosting through the relay" : "joining through the relay";
                 return true;
             }
@@ -107,7 +129,10 @@ namespace GulagRunners.Net
                 NetworkConnection arrived = _driver.Accept();
                 if (arrived.IsCreated)
                 {
+                    // Accept IS the host's connect: there is no separate event for the
+                    // end that was listening.
                     _peer = arrived;
+                    _linked = true;
                     _said = "connected through the relay";
                 }
             }
@@ -121,6 +146,7 @@ namespace GulagRunners.Net
                 {
                     case NetworkEvent.Type.Connect:
                         _peer = from;
+                        _linked = true;
                         _said = "connected through the relay";
                         break;
 
@@ -130,6 +156,7 @@ namespace GulagRunners.Net
 
                     case NetworkEvent.Type.Disconnect:
                         _peer = default;
+                        _linked = false;
                         _said = "the other player dropped";
                         break;
                 }
@@ -167,6 +194,7 @@ namespace GulagRunners.Net
         public void Close()
         {
             _open = false;
+            _linked = false;
             _peer = default;
 
             if (_driver.IsCreated)

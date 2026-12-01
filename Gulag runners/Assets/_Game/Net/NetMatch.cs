@@ -91,6 +91,14 @@ namespace GulagRunners.Net
                  "screen.")]
         [Range(1f, 30f)] public float firstContactSeconds = 12f;
 
+        [Tooltip("How long the \"never arrived\" line stays up before this device goes "
+                 + "back to the menu. Long enough to read, short enough that nobody "
+                 + "wonders whether the game has hung.")]
+        [Range(1f, 10f)] public float leaveAfterSeconds = 3.5f;
+
+        [Tooltip("The scene to go back to when a match never started. Empty stays put.")]
+        public string menuScene = "Menu";
+
         // NOTHING IS SAID ABOUT THE OTHER PLAYER'S CONNECTION. There was a line here
         // -- OPPONENT NOT RESPONDING, with a countdown -- and an event for a bot taking
         // their fighter over. Both are gone. It is their connection, not this player's,
@@ -131,6 +139,15 @@ namespace GulagRunners.Net
         /// </summary>
         bool _everHeard;
         bool _wasPaused;
+
+        /// <summary>Said once: a match that never started cannot start later.</summary>
+        bool _neverArrived;
+
+        /// <summary>How long the link has been up but not connected. Reset by connecting.</summary>
+        float _waiting;
+
+        /// <summary>When to leave, or never. Unscaled, because a result screen slows time.</summary>
+        float _leaveAt = -1f;
         TickInput _queued;
         PlayerController _controls;
 
@@ -192,6 +209,20 @@ namespace GulagRunners.Net
         {
             if (link == null || match == null) return;
 
+            // A match that never started is on its way out: let the refusal be read, then
+            // go. Nothing below it should run again in the meantime.
+            if (_neverArrived)
+            {
+                if (_leaveAt > 0f && Time.unscaledTime >= _leaveAt)
+                {
+                    _leaveAt = -1f;
+                    Time.timeScale = 1f;
+                    if (!string.IsNullOrEmpty(menuScene))
+                        UnityEngine.SceneManagement.SceneManager.LoadScene(menuScene);
+                }
+                return;
+            }
+
             TellTheLinkWhichArena();
 
             // Once this device has gone on without them the link may well be gone,
@@ -206,8 +237,23 @@ namespace GulagRunners.Net
 
                 ReleaseClock();
                 state = link.Role == LinkRole.Off ? "not connected" : "waiting for the other player";
+
+                // AND NOT FOR EVER. Now that the transport reports a real connection
+                // rather than an intention, this branch is where a relay that never links
+                // ends up -- and standing in it silently is the same failure the stall
+                // below used to have: an arena, a frozen opponent, and nothing saying why.
+                // A match arranged by the queue has a deadline from the moment the arena
+                // is up; one being arranged by hand on the connect screen does not, because
+                // there somebody is still choosing.
+                if (link.Arranged && link.Role != LinkRole.Off)
+                {
+                    _waiting += Time.unscaledDeltaTime;
+                    if (_waiting >= firstContactSeconds) NeverArrived(_waiting);
+                }
                 return;
             }
+
+            _waiting = 0f;
 
             TakeClock();
 
@@ -273,7 +319,23 @@ namespace GulagRunners.Net
                         ? waitForThem
                         : Mathf.Max(waitForThem, firstContactSeconds);
 
-                    if (_silent >= patience) { GoOnWithout(); return; }
+                    if (_silent >= patience)
+                    {
+                        // AND THE TWO ARE NOT THE SAME ENDING. A link that carried
+                        // something and then stopped is a player who has gone, and the
+                        // match is this one's to finish -- that is GoOnWithout below, and
+                        // it is deliberate. A link that never carried anything at all is
+                        // not an opponent who left; it is a MATCH THAT NEVER STARTED, and
+                        // playing it out alone is the worst of the two outcomes: a full
+                        // round against a fighter that cannot move, scored on the ladder
+                        // as a win, with nothing on screen ever saying the connection
+                        // failed. That is what "the connection keeps breaking" looks like
+                        // from inside -- it does not break loudly, it quietly becomes a
+                        // solo match.
+                        if (!_everHeard) { NeverArrived(patience); return; }
+                        GoOnWithout();
+                        return;
+                    }
 
                     // AND NOTHING IS SAID. There used to be a countdown on screen --
                     // OPPONENT NOT RESPONDING, 3, 2, 1 -- and it is the other player's
@@ -486,6 +548,39 @@ namespace GulagRunners.Net
         /// a socket that had been closed on them. Left open, the next packet that
         /// arrives is picked up by CameBack below and they simply resume.
         /// </summary>
+        /// <summary>
+        /// The relay never carried a single input, so there was never a match here.
+        ///
+        /// Everything stops: the clock goes back to the fighters, the link is shut rather
+        /// than left open for a return that cannot happen, and nothing is scored. The line
+        /// goes through LanLink's refusal, which is the one NetNotice already paints in
+        /// every arena and the one that means "there is no match" rather than "something
+        /// happened in this one".
+        ///
+        /// Then back to the menu, because the alternative is a player standing in an arena
+        /// with an opponent who will never move.
+        /// </summary>
+        void NeverArrived(float waited)
+        {
+            if (_neverArrived) return;
+            _neverArrived = true;
+            ReleaseClock();
+            state = "the other player never arrived";
+
+            if (link != null)
+            {
+                link.Refuse($"the other player never arrived -- nothing came through the "
+                            + $"relay in {waited:0.0}s. Nothing has been scored.");
+                link.Stop();
+            }
+
+            Debug.LogWarning($"{name}: no input from fighter "
+                             + ((link != null ? link.RemotePlayer : 1) + 1)
+                             + $" in {waited:0.0}s and none ever arrived, so this was never "
+                             + "a match. Going back to the menu with nothing scored.", this);
+            _leaveAt = Time.unscaledTime + leaveAfterSeconds;
+        }
+
         void GoOnWithout()
         {
             if (_aloneNow) return;

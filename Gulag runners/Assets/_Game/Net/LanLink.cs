@@ -168,6 +168,23 @@ namespace GulagRunners.Net
         public string Desync => _desync;
 
         /// <summary>
+        /// Say that there is no match, from outside the link.
+        ///
+        /// The refusal is the one line NetNotice paints in every arena without being
+        /// wired to anything, and it means exactly this: not "something happened in this
+        /// match" but "there is no match". NetMatch uses it for a relay that never
+        /// carried an input, which is the same news from a different direction.
+        ///
+        /// First one wins. A link that has already refused for one reason must not have
+        /// that reason replaced by a later consequence of it.
+        /// </summary>
+        public void Refuse(string why)
+        {
+            if (string.IsNullOrEmpty(_desync) && !string.IsNullOrEmpty(why))
+                _desync = why;
+        }
+
+        /// <summary>
         /// One number for the arena this device baked, compared at the handshake.
         ///
         /// Set it before hosting or joining -- NetMatch does, from SimWorld.Fingerprint --

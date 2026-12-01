@@ -40,10 +40,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
 LANLINK = os.path.join(HERE, "..", "..", "Gulag runners", "Assets",
                        "_Game", "Net", "LanLink.cs")
+NETMATCH = os.path.join(HERE, "..", "..", "Gulag runners", "Assets",
+                        "_Game", "Net", "NetMatch.cs")
+RELAY = os.path.join(HERE, "..", "..", "Gulag runners", "Assets",
+                     "_Game", "Net", "RelayTransport.cs")
 SIMWORLD = os.path.join(HERE, "..", "..", "Gulag runners", "Assets",
                         "_Game", "Sim", "World", "SimWorld.cs")
 
-ARENAS = ["Arena_Forest", "Arena_Mine", "Arena_Egypt", "Arena_Nordic fortress"]
+# The arenas a match can be dealt into, from the MAP POOL rather than from a list kept
+# here. A list kept here is a list that stops covering the game: this one was written when
+# there were four arenas and went on passing with six, so neither the sawmill nor the
+# pirate town was ever compared against the others -- and the whole point of the check is
+# that no two maps in the pool may fold to the same number.
+ARENAS = [name[:-6] if name.endswith(".unity") else name
+          for name in G.arena_scenes()]
 
 ONE = 65536          # Q16.16, the simulation's fixed point
 
@@ -70,6 +80,71 @@ def fingerprint(baked):
     for key in ("chest", "gate"):
         h = fold(h, len(baked.get(key, ())))
     return h
+
+
+def never_started(problems, notes):
+    """A match that never connected must not quietly become a solo match.
+
+    THIS IS THE ONE THE PLAYERS WERE LIVING WITH. Two patiences meet here: a link that
+    carried something and then stopped is an opponent who left, and going on without
+    them is deliberate -- their connection is their business. A link that never carried
+    anything is not that. It is a match that never started, and playing it out alone
+    means a full round against a fighter that cannot move, scored as a win, with
+    nothing on screen ever saying the connection failed. From inside, the connection
+    does not break loudly; it quietly becomes a solo match.
+
+    Two things have to hold, and each is one line somebody could delete as a tidy-up:
+
+      the transport reports a REAL connection. `_open && _peer.IsCreated` is true on
+      the guest the instant Connect() is called -- before the relay has linked it to
+      anything -- so the two ends disagreed about the same question. The driver's
+      Connect event is what makes it an answer.
+
+      NetMatch tells the two silences apart, and gives up on the first.
+    """
+    for path, what in ((RELAY, "RelayTransport.cs"), (NETMATCH, "NetMatch.cs")):
+        if not os.path.exists(path):
+            problems.append(f"{what} is gone; the connection cannot be checked.")
+            return
+
+    relay = open(RELAY, encoding="utf-8", errors="ignore").read()
+    body = re.sub(r"^\s*///.*$", "", relay, flags=re.M)
+    ready = re.search(r"public bool Ready =>([^;]*);", body)
+    if ready is None:
+        problems.append("RelayTransport.cs: no Ready, so nothing says whether the relay "
+                        "is carrying anything.")
+    elif "_linked" not in ready.group(1):
+        problems.append(
+            "RelayTransport.cs: Ready is `%s`, which on the GUEST is true the instant "
+            "Connect() is called -- before the relay has linked it to anything. LanLink "
+            "takes it as the wire being up and NetMatch starts the clock on it, so the "
+            "match begins on a relay carrying nothing: a countdown, an arena, and an "
+            "opponent who never moves. Read the driver's Connect event instead."
+            % ready.group(1).strip())
+    elif "NetworkEvent.Type.Connect" not in body or "_linked = true" not in body:
+        problems.append(
+            "RelayTransport.cs: Ready reads _linked but nothing sets it from the driver's "
+            "Connect event, so it can never become true.")
+
+    net = re.sub(r"^\s*///.*$", "", open(NETMATCH, encoding="utf-8", errors="ignore").read(),
+                 flags=re.M)
+    net = re.sub(r"^\s*//.*$", "", net, flags=re.M)
+    if "_everHeard" not in net:
+        problems.append("NetMatch.cs: nothing remembers whether this link ever carried "
+                        "an input, so a match that never started cannot be told from an "
+                        "opponent who left.")
+        return
+    gave_up = re.search(r"if \(_silent >= patience\)([\s\S]{0,400}?)\n\s{20}\}", net)
+    window = gave_up.group(1) if gave_up else net
+    if "_everHeard" not in window:
+        problems.append(
+            "NetMatch.cs: the silence that ends a match does not ask whether the link "
+            "ever carried anything, so a relay that never connected is played out as a "
+            "solo match and scored as a win. Before first contact the ending is 'there "
+            "was no match', not 'they left'.")
+    else:
+        notes.append("  note: a link that never carried an input ends the match rather "
+                     "than playing it out alone")
 
 
 def main():
@@ -99,6 +174,8 @@ def main():
                 f"handshake cannot tell them apart and would let a mismatched pair "
                 f"connect. That is worse than no check, because it looks like one.")
         seen[mark] = name
+
+    never_started(problems, notes)
 
     # ---- and the handshake actually uses it
     if not os.path.exists(LANLINK):
