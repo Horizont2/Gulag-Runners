@@ -1030,9 +1030,17 @@ def draw(theme, index, w, h):
         fill_below(px, w, h, line, colour)
 
         def bar(x0, span, top, thick, tone):
-            """A horizontal member: a yard across a mast, a gangway, a jetty."""
+            """A horizontal member: a yard across a mast, a gangway, a jetty.
+
+            Wrapped like every other shape here, through across(). Clipped instead, a yard
+            that ran off the right edge was cut in half and did not arrive on the left --
+            the tile stopped joining up with itself, and since each layer is drawn twice
+            across its quad that is a seam in shot twice per shot. backdrop_check measures
+            exactly that, and caught this one the moment the masts were thickened enough
+            for the mismatch to clear its threshold.
+            """
             r, g, b = tone
-            for x in range(max(0, int(x0)), min(w, int(x0 + span))):
+            for x in across(int(x0), int(x0 + span), w):
                 for y in range(max(0, int(top)), min(h, int(top + max(1, thick)))):
                     i = (y * w + x) * 4
                     px[i:i + 4] = bytes((r, g, b, 255))
@@ -1046,18 +1054,23 @@ def draw(theme, index, w, h):
                 tall = high((0.235, 0.175, 0.115)[index]
                             * scale * rng.between(0.7, 1.0))
                 top = base - tall
-                thin = max(1, wide(0.0040 - 0.0009 * index))
+                # THICKER THE FURTHER AWAY, which is the opposite of what distance would
+                # do and exactly what the soft focus needs. A mast a pixel wide under an
+                # eight-pixel blur is not a soft mast, it is nothing at all -- the first
+                # render of this had a far layer with the whole fleet wiped off it. A line
+                # has to be a couple of blur radii across to survive as a line.
+                thin = max(2, wide(0.0050 + 0.0012 * index))
                 column(px, w, h, x, thin, top, spar)
-                thick = max(1, int(thin * 0.9))
+                thick = max(2, int(thin * 1.15))
                 for k in range((3, 3, 2)[index]):
                     at = top + tall * (0.16 + 0.27 * k)
                     half = wide((0.044, 0.033, 0.022)[index]) * (1.0 - 0.21 * k)
                     bar(x + thin / 2 - half, half * 2, at, thick, spar)
                 # The hull, low and wide under it, so the mast is standing in something.
-                hull = wide((0.070, 0.052, 0.034)[index])
-                bar(x + thin / 2 - hull / 2, hull,
-                    base - max(2, high(0.016 - 0.004 * index)),
-                    max(2, high(0.016 - 0.004 * index)), lerp3(spar, ink, 0.25))
+                hull = wide((0.070, 0.058, 0.046)[index])
+                deep = max(3, high(0.020 + 0.002 * index))
+                bar(x + thin / 2 - hull / 2, hull, base - deep, deep,
+                    lerp3(spar, ink, 0.25))
 
         if index == 2:
             # The headland that closes the bay, once, on the far horizon. Nothing stands
@@ -1086,6 +1099,79 @@ def draw(theme, index, w, h):
     return px
 
 
+# How far each layer's PAINT is softened, in final pixels. Not its silhouette: the layers
+# are drawn by a shader that clips on alpha at 0.5 rather than blending, so a soft edge is
+# simply a hard edge somewhere slightly different -- and a wide alpha ramp is refused below
+# for exactly that reason. What this softens is what is INSIDE the shape.
+#
+# The reference is Worms, where the fight is sharp and everything behind it sits under a
+# soft focus: detailed, but never competing with the thing being played. A real lens blurs
+# with distance beyond its focal plane and so does this -- the near band is nearly in focus
+# and the far one is well out of it.
+#
+# In screen terms: the textures are 2048 across about 3.2 screen widths, so one texture
+# pixel is roughly 1.7 screen pixels on a 1080-wide phone. Three, six and ten texture
+# pixels are therefore about five, ten and seventeen on screen.
+SOFTEN = (3, 5, 8)
+
+
+def soften(px, w, h, radius):
+    """Blur the paint and leave the silhouette where it is.
+
+    Premultiplied, which is the part a plain blur gets wrong: outside the shape the buffer
+    is transparent BLACK, and averaging that into the edge drags every silhouette towards a
+    dark fringe -- the same mistake shrink() documents. Colour is weighted by the alpha
+    that carries it, and the alpha itself is put back untouched afterwards so the clip
+    lands exactly where it did before.
+    """
+    if radius < 1:
+        return px
+
+    # A gaussian, separable, normalised. sigma = radius / 2 puts the useful weight inside
+    # the kernel rather than clipping it at the ends.
+    sigma = radius / 2.0
+    half = int(radius)
+    kernel = [math.exp(-(k * k) / (2.0 * sigma * sigma)) for k in range(-half, half + 1)]
+    total = sum(kernel)
+    kernel = [k / total for k in kernel]
+
+    alpha = bytearray(px[3::4])                     # kept, and put back at the end
+
+    def pass_over(src, across):
+        out = bytearray(len(src))
+        for y in range(h):
+            for x in range(w):
+                r = g = b = 0.0
+                for k, weight in enumerate(kernel):
+                    if across:
+                        # WRAPPED, not clamped. Every layer is drawn twice across its
+                        # quad, so its left and right edges have to go on being the same
+                        # pixel after the blur as before it -- clamping made them differ
+                        # by eight levels and put a seam on screen twice per shot, which
+                        # backdrop_check caught and is the whole reason it measures this.
+                        sx = (x + k - half) % w; sy = y
+                    else:
+                        # Vertically it does not tile: top is sky and bottom is ground.
+                        sx = x; sy = min(h - 1, max(0, y + k - half))
+                    i = (sy * w + sx) * 4
+                    a = src[i + 3] / 255.0
+                    r += src[i] * a * weight
+                    g += src[i + 1] * a * weight
+                    b += src[i + 2] * a * weight
+                i = (y * w + x) * 4
+                here = src[i + 3] / 255.0
+                if here > 0.0:
+                    out[i] = min(255, int(r / here))
+                    out[i + 1] = min(255, int(g / here))
+                    out[i + 2] = min(255, int(b / here))
+                out[i + 3] = src[i + 3]
+        return out
+
+    px = pass_over(pass_over(px, True), False)
+    px[3::4] = alpha
+    return px
+
+
 def main(argv):
     os.makedirs(OUT, exist_ok=True)
     made = []
@@ -1100,6 +1186,7 @@ def main(argv):
             px = draw(theme, i, w * n, h * n)
             if n > 1:
                 px = shrink(px, w, h, n)
+            px = soften(px, w, h, SOFTEN[i])
 
             lit = sum(1 for k in range(3, len(px), 4) if px[k] > 8) / float(w * h)
             if not 0.05 < lit < 0.95:
