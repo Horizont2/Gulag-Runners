@@ -512,7 +512,12 @@ def scene_colliders(path):
 # from inside the build it is invisible collision where no art is. Twenty-eight pieces of
 # arena were in that state -- three floors in the sawmill, fourteen cages in the mine.
 #
-# A Collider fixes it because nothing in the build pipeline touches one. This says so.
+# A Collider fixes it, because LocalBox reads the collider first and nothing in the build
+# pipeline touches one -- a MeshCollider included, whose COLLISION mesh is not batched. That
+# last part was a hole in both the game and this check for a long time: LocalBox had no
+# MeshCollider branch at all, so every MeshCollider on the art fell through to the
+# MeshFilter and the build read the batch. local_box_is_batch_proof below is what keeps the
+# branch there, since this check's exemption rests on it.
 BATCHING_STATIC = 4
 SIM_COLLIDER_GUID = "a92ea500d0103a36b3143c8a534b18b2"
 
@@ -549,6 +554,45 @@ def batched_without_a_collider(path):
             continue
         name = re.search(r"^  m_Name: (.*)$", body, re.M)
         out.append(name.group(1).strip() if name else str(go))
+    return out
+
+
+SIM_COLLIDER_CS = os.path.join(ASSETS, "_Game", "Presentation", "SimCollider.cs")
+
+
+def local_box_is_batch_proof():
+    """The two lines in SimCollider.LocalBox the exemption above depends on."""
+    try:
+        src = open(SIM_COLLIDER_CS, encoding="utf-8").read()
+    except OSError:
+        return ["SimCollider.cs is not where this check expects it"]
+
+    start = src.find("public static Bounds LocalBox")
+    if start < 0:
+        return ["SimCollider.LocalBox is gone, so nothing here knows how a shape is read"]
+    body = src[start:src.find("\n        public ", start + 1)]
+
+    out = []
+    if "is MeshCollider" not in body:
+        out.append("SimCollider.LocalBox does not read a MeshCollider's own mesh, so every "
+                   "MeshCollider on the art falls through to MeshFilter.sharedMesh -- which "
+                   "in a player is the COMBINED static-batch mesh. One crate then bakes as a "
+                   "box the size of the whole batch, in the build and not in the editor.")
+    # The guard sits on the `if`, which is the line ABOVE the return -- so the window is
+    # that statement and no wider. Asking the whole method whether the word appears
+    # anywhere would pass on a guard that had been moved somewhere it does nothing.
+    lines = body.splitlines()
+    guarded = True
+    for i, ln in enumerate(lines):
+        if "mf.sharedMesh.bounds" not in ln:
+            continue
+        statement = " ".join(lines[max(0, i - 1):i + 1])
+        if "Batched(" not in statement:
+            guarded = False
+    if not guarded:
+        out.append("SimCollider.LocalBox falls back to MeshFilter.sharedMesh.bounds without "
+                   "asking whether that mesh is the one static batching combined the batch "
+                   "into. A batched object with no collider then bakes as the whole batch.")
     return out
 
 
@@ -589,6 +633,23 @@ def main(argv):
         notes.append(f"{name}: {len(found)} collider(s) on the art; {skipped} filtered out "
                      f"by the plane at z {plane:+.2f}, {len(baked)} reach the simulation"
                      + (f", {len(unreadable)} unreadable" if unreadable else ""))
+
+        # EVERY ONE OF THEM IS COLLISION NOBODY PLACED.
+        #
+        # This used to report only the two shapes that are obviously wrong -- a box a
+        # fighter spawns inside, and a box the size of the arena -- and pass the rest as
+        # scenery that happens to be solid. It is not scenery that happens to be solid; it
+        # is a wall. The arenas are authored with SimColliders, and the props came out of
+        # asset packs with their own colliders: 35 of them in the mine, 5 in Egypt, a
+        # shield on a wall across the middle of Arena_Nordic. Crates sitting on a walkway
+        # stop a fighter dead, a lantern bakes a box in mid-air, and all of it is invisible
+        # to the player because the art is behind the fight, not in it.
+        if baked:
+            problems.append(
+                f"{name}: Bake Unity Colliders is ON and {len(baked)} collider(s) that "
+                f"came with the ART reach the plane, so each bakes as a solid box nobody "
+                f"placed -- listed in the notes above. The arena's own shape is its "
+                f"SimColliders; turn Bake Unity Colliders off on the SimWorldBaker.")
         for who, lo, hi, what in sorted(baked, key=lambda r: -(r[2][0] - r[1][0])):
             notes.append(f"  {who[:26]:26s} {what:13s} "
                          f"x {lo[0]:+8.2f}..{hi[0]:+8.2f}  y {lo[1]:+7.2f}..{hi[1]:+7.2f}  "
@@ -616,6 +677,8 @@ def main(argv):
                     f"becomes its BOUNDS in the simulation, so a shape with a hole in it, "
                     f"or an arch, or a rock the arena sits inside, becomes solid all "
                     f"through. Mark it Ignore unless it is really meant to be a wall.")
+
+    problems += local_box_is_batch_proof()
 
     for name in wanted:
         path = os.path.join(SCENES, name)

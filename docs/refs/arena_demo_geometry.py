@@ -915,6 +915,7 @@ def bake(scene=None, report=False):
     filters_marked = _field(baker, 'planeFiltersMarked', int, 1)
     margin = _field(baker, 'hatchMargin', float, 0.1)
     min_overlap = _field(baker, 'hatchMinOverlap', float, 0.05)
+    bake_unity = _field(baker, 'bakeUnityColliders', int, 1)
     drop_backdrop = _field(baker, 'dropBackdrop', int, 1)
     backdrop_behind = _field(baker, 'backdropBehind', float, 0.5)
 
@@ -1007,8 +1008,16 @@ def bake(scene=None, report=False):
                            _field(body, 'contents', int, 0), sc.gos[go]['name']))
     chests += sc.prefab_chests()
 
-    # 3. Then every other collider in the scene.
-    for go in sorted(sc.gos):
+    # 3. Then every other collider in the scene -- and ONLY with Bake Unity Colliders on.
+    #
+    # It is off in every arena, and the reason is worth the line. The arenas are authored
+    # with SimColliders; the art that fills them came from asset packs and carries its own
+    # colliders, which this pass turned into collision nobody placed -- 35 boxes in the
+    # mine alone, crates across a walkway, lanterns in mid-air, a shield hung on a wall
+    # that reached far enough forward to block the middle of Arena_Nordic. None of it was
+    # visible to this harness either, because those colliders live inside prefab files;
+    # collider_check resolves them and now fails an arena that bakes any.
+    for go in (sorted(sc.gos) if bake_unity else ()):
         if go in handled or not sc.active(go):
             continue
         b = sc.bounds(go)

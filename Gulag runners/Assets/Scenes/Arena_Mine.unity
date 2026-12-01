@@ -127067,7 +127067,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbc7640cd37666d57e8cc1de33f92772, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bakeUnityColliders: 1
+  bakeUnityColliders: 0
   solidLayers:
     serializedVersion: 2
     m_Bits: 4294967295

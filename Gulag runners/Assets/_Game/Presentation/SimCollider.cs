@@ -47,8 +47,9 @@ namespace GulagRunners.Game
         public Bounds WorldBounds => WorldBox(transform, GetComponent<Collider>());
 
         /// <summary>
-        /// The box this object occupies in its OWN space: the BoxCollider's if it has one, the
-        /// mesh's own bounds if it has a mesh, a unit cube when it has neither.
+        /// The box this object occupies in its OWN space: the collider's if it has one -- a
+        /// MeshCollider's own collision mesh included -- the render mesh's bounds if it has
+        /// no collider, and a unit cube when it has neither.
         ///
         /// Asking the mesh is the whole point. This used to assume a unit cube at the pivot for
         /// anything without a BoxCollider, which is right for Unity's Cube and wrong for
@@ -78,11 +79,34 @@ namespace GulagRunners.Game
                 return new Bounds(capsule.center, size);
             }
 
+            // A MESH COLLIDER'S OWN MESH, and this branch is the whole reason a build and
+            // the editor used to bake different arenas.
+            //
+            // Without it a MeshCollider fell past every case here and the shape was read
+            // from the MeshFilter instead. Unity's static batching combines every Batching
+            // Static mesh into one and leaves MeshFilter.sharedMesh pointing at that
+            // COMBINED mesh, whose bounds span the entire batch -- so a crate became a box
+            // the size of the level, in the player and in the editor the moment you press
+            // Play, and never when you are only looking at the scene. The collision mesh is
+            // not batched, so it says what the editor says, everywhere.
+            if (collider is MeshCollider mesh && mesh.sharedMesh != null)
+                return mesh.sharedMesh.bounds;
+
             MeshFilter mf = owner != null ? owner.GetComponent<MeshFilter>() : null;
-            if (mf != null && mf.sharedMesh != null) return mf.sharedMesh.bounds;
+            if (mf != null && mf.sharedMesh != null && !Batched(mf.sharedMesh))
+                return mf.sharedMesh.bounds;
+
+            // Batched, so the mesh is no use. The renderer keeps its own local bounds
+            // through batching -- that is how per-object culling still works.
+            Renderer r = owner != null ? owner.GetComponent<Renderer>() : null;
+            if (r != null) return r.localBounds;
 
             return new Bounds(Vector3.zero, Vector3.one);
         }
+
+        /// <summary>Is this the single mesh Unity's static batching combined a batch into?</summary>
+        static bool Batched(Mesh mesh) =>
+            mesh.name.StartsWith("Combined Mesh", System.StringComparison.Ordinal);
 
         public Rect ToRect()
         {

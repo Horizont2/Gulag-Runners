@@ -1763,30 +1763,67 @@ namespace GulagRunners.Sim
             stuckIn = default;
             Aabb body = s.Body(in cfg);
 
+            // The widest box the body starts inside, which is the one worth naming: a spawn
+            // a few centimetres inside its own floor is a rounding error, and a spawn inside
+            // something the width of the arena is a bake fault somebody has to fix.
             bool inside = false;
-            Fix top = Fix.Zero;
+            Fix widest = Fix.Zero;
             for (int i = 0; i < world.Solids.Length; i++)
             {
                 Aabb solid = world.Solids[i];
                 if (!world.SolidAt(i, s.Depth, cfg.BodyDepth / 2)) continue;
                 if (!body.Overlaps(in solid)) continue;
-                if (!inside || solid.MaxY > top) { top = solid.MaxY; stuckIn = solid; }
+                Fix width = solid.MaxX - solid.MinX;
+                if (!inside || width > widest) { widest = width; stuckIn = solid; }
                 inside = true;
             }
             if (!inside) return false;
 
-            // Up and out, onto the thing it was inside. Only if there is room to stand there:
-            // lifting a body into a ceiling would trade one trap for another.
+            // A NUDGE OUT OF A FLOOR, NEVER A LAUNCH.
+            //
+            // This used to lift the body onto the HIGHEST box it overlapped, and in
+            // Arena_Nordic that was a piece of scenery whose collider bounds crossed the
+            // whole arena: both fighters started the round 21 m up, with the cameras
+            // following them into the sky, and it read as the netcode losing the match. The
+            // box is gone, but a lift of 21 m was never a sane answer to a spawn point a
+            // few centimetres out. So: the LOWEST top that frees the body, and only within
+            // a step of standing height. Past that the body is left where it is and the
+            // caller says so, because a fighter who can see he is in the floor is a better
+            // bug report than a fighter in orbit.
             Fix half = cfg.BodyWidth / 2;
-            Fix raised = top + Skin;
-            Aabb standing = new Aabb(s.Position.X - half, raised,
-                                     s.Position.X + half, raised + cfg.BodyHeight);
-            if (AnySolidOverlap(world, in standing, s.Depth, in cfg))
-                return true;                                   // stuck, and we said so
+            Fix reach = s.Position.Y + cfg.BodyHeight + cfg.StepUpHeight;
 
-            s.Position.Y = raised;
-            s.Velocity = FixVec2.Zero;
-            return true;
+            Fix last = Fix.Zero;
+            bool tried = false;
+            for (int round = 0; round < world.Solids.Length; round++)
+            {
+                Fix lowest = Fix.Zero;
+                bool found = false;
+                for (int i = 0; i < world.Solids.Length; i++)
+                {
+                    Aabb solid = world.Solids[i];
+                    if (!world.SolidAt(i, s.Depth, cfg.BodyDepth / 2)) continue;
+                    if (!body.Overlaps(in solid)) continue;
+                    if (tried && solid.MaxY <= last) continue;
+                    if (!found || solid.MaxY < lowest) { lowest = solid.MaxY; found = true; }
+                }
+                if (!found) break;
+                last = lowest;
+                tried = true;
+                if (lowest > reach) break;
+
+                // Room to stand there: lifting a body into a ceiling would trade one trap
+                // for another, and the next box up may still be a way out.
+                Fix raised = lowest + Skin;
+                Aabb standing = new Aabb(s.Position.X - half, raised,
+                                         s.Position.X + half, raised + cfg.BodyHeight);
+                if (AnySolidOverlap(world, in standing, s.Depth, in cfg)) continue;
+
+                s.Position.Y = raised;
+                s.Velocity = FixVec2.Zero;
+                return true;
+            }
+            return true;                                       // stuck, and we said so
         }
 
         /// <summary>
