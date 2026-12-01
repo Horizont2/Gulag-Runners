@@ -500,9 +500,19 @@ def main(argv):
             notes.append("  ambient: from the skybox, so not measured here")
 
         if not on:
-            problems.append(
-                f"{name}: fog is off, so the background is as sharp as the fight and a "
-                f"rail nine metres back reads as somewhere to stand")
+            # OFF IS NOW A DECISION, not a fault, and it stopped being one on the day the
+            # team switched it off in every arena at once. A rule that fails on all six
+            # for ever is a rule people learn to scroll past, and the cost of that is the
+            # rules below it -- the ones that catch fog laid ON the fight, which is a
+            # mistake rather than a preference.
+            #
+            # What is lost is still written down, because it is the reason the fog was
+            # there: these arenas are 2.5D, the background sits a few metres behind the
+            # fight plane at the same brightness, and a rail nine metres back reads as
+            # somewhere to stand. Without fog that has to be carried by the art.
+            notes.append(
+                f"  {name}: fog off by choice. The background then reads at the same "
+                f"distance as the fight, so depth is the art's job here")
             continue
 
         if mode != 1:
