@@ -407,6 +407,88 @@ def dealt():
     return out or None
 
 
+# Unity's serialised Light.lightmapBakeType: 1 Baked, 2 Mixed, 4 Realtime.
+BAKED, MIXED, REALTIME = 1, 2, 4
+
+
+# Pure Volumetric Fog (ThirdParty/BK), which renders its own fog and takes no notice of
+# RenderSettings.
+VOLUMETRIC_FOG = "7a8a4f589d342f24fbade49a21a154f2"
+
+
+def second_fog(name, text, problems):
+    """Fog off has to mean fog off, and there are two systems that can disagree.
+
+    RenderSettings fog is the one SceneLighting owns and the one everything here reads.
+    It was switched off in every arena -- and the Nordic fortress and the menu still had
+    Pure Volumetric Fog on them, enabled, at density 0.3. It draws its own fog in its own
+    pass and never looks at RenderSettings.fog, so turning that off did nothing to it and
+    nothing anywhere said why the fog was still there.
+
+    Two owners of one fact again: whichever is switched, the other still has a say.
+    """
+    for one in re.findall(r"--- !u!114 &\d+\n(?:(?!--- !u!)[\s\S])*", text):
+        if VOLUMETRIC_FOG not in one:
+            continue
+        on = re.search(r"^  m_Enabled: (\d)", one, re.M)
+        density = re.search(r"^  density: ([-\d.e+]+)", one, re.M)
+        if on and on.group(1) == "0":
+            continue
+        if density and float(density.group(1)) <= 0.0:
+            continue
+        problems.append(
+            f"{name}: Pure Volumetric Fog is on it"
+            + (f" at density {density.group(1)}" if density else "")
+            + ". That is a second fog system: it draws in its own pass and never reads "
+            "RenderSettings.fog, so switching the scene's fog off leaves it running and "
+            "nothing says why the fog is still there.")
+
+
+def nothing_at_all(name, text, problems, notes):
+    """A BAKED light in a scene with no lightmaps lights nothing whatsoever.
+
+    THIS IS WHY EVERY SCENE WAS DARK. Five arenas and the menu had their SUN set to
+    Baked, and not one scene in this project has ever been baked -- so the key light in
+    each of them contributed nothing: nothing to the static geometry, because there is
+    no lightmap to read it out of, and nothing to the fighters, because a Baked light
+    does no realtime work at all. What was left was the ambient alone, 0.19 to 0.32 of
+    linear grey, on every surface in the game.
+
+    Nothing anywhere says so. The light is in the scene, its gizmo points the right way,
+    its intensity reads 1.5, and the inspector shows it enabled.
+
+    Mixed is a different case and is not reported: the lighting mode here is Shadowmask,
+    under which a Mixed light's DIRECT light is realtime and only its shadows come from
+    the mask. The torches and lanterns work.
+    """
+    lights = re.findall(r"--- !u!108 &\d+\n(?:(?!--- !u!)[\s\S])*", text)
+    if not lights:
+        return
+    baked = []
+    for one in lights:
+        mode = re.search(r"^  m_Lightmapping: (\d)", one, re.M)
+        if mode is None or int(mode.group(1)) != BAKED:
+            continue
+        kind = re.search(r"^  m_Type: (\d)", one, re.M)
+        inten = re.search(r"^  m_Intensity: ([-\d.e+]+)", one, re.M)
+        baked.append(("the sun" if kind and kind.group(1) == "1" else "a lamp",
+                      float(inten.group(1)) if inten else 0.0))
+    if not baked:
+        return
+    if re.search(r"m_Lightmaps:\n  - ", text):
+        notes.append(f"  {name}: {len(baked)} baked light(s), and the scene has lightmaps")
+        return
+    sun = [b for b in baked if b[0] == "the sun"]
+    problems.append(
+        f"{name}: {len(baked)} light(s) are set to BAKED and this scene has no lightmaps, "
+        f"so they light nothing at all -- not the arena, because there is no lightmap to "
+        f"read them out of, and not the fighters, because Baked does no realtime work. "
+        + (f"One of them is the sun, at intensity {sun[0][1]:g}, which is most of the "
+           f"light in the scene. " if sun else "")
+        + "Either bake the scene or set them Realtime; what is in the file now is a light "
+        "that looks right in the inspector and does nothing.")
+
+
 def main(argv):
     wanted = argv or geometry.arena_scenes()
     problems, notes = [], []
@@ -439,6 +521,10 @@ def main(argv):
 
     for name in wanted:
         path = os.path.join(SCENES, name)
+        if os.path.exists(path):
+            scene_text = open(path, encoding="utf-8", errors="ignore").read()
+            nothing_at_all(name, scene_text, problems, notes)
+            second_fog(name, scene_text, problems)
         text = open(path, encoding="utf-8", errors="ignore").read()
         scene = geometry.Scene(path)
 
