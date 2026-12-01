@@ -781,6 +781,11 @@ THEMES = {
     # rather than as a forest with a pale filter on it. Lumps are low because snow fills
     # a landscape in: a drift has a softer horizon than a ridge of rock.
     "sawmill": ((0.09, 0.11, 0.15), (0.70, 0.76, 0.82), 0.9, True),   # overcast snow
+    # A harbour at the end of the day. The warmest haze in the set and nearly the darkest
+    # ink, because the thing being drawn is a town against a low sun: everything in front
+    # of it goes to silhouette and the sky behind it does all the lifting. Lumps are low --
+    # the sea is flat and the headland behind it is one long shoulder, not a ridge line.
+    "pirates": ((0.07, 0.07, 0.11), (0.74, 0.55, 0.40), 0.55, True),  # dusk over water
 }
 
 def frame(layer, w, h):
@@ -1013,6 +1018,61 @@ def draw(theme, index, w, h):
             stand(on, tone, (9, 7, 4)[index] - k * 2,
                   (1.1, 0.82, 0.55)[index] * (1.0 + 0.2 * k), 0.5 - 0.1 * k),
             piles(on, tone, max(1, (2, 1, 1)[index] - k), 0.45 - 0.1 * k))
+
+    elif theme == "pirates":
+        # A HARBOUR TOWN, and what says so is a TERRACE of roofs with masts behind it.
+        #
+        # The first draft drew houses and masts as separate posts and it came out as a
+        # field of fence pales: every helper here fills DOWNWARD from a top edge, so a
+        # mast drawn that way is a building, and a yard drawn that way is a wider
+        # building. A yard needs a bar of its own, and a roof has to be a real fraction
+        # of the wall under it or the eye never finds the pitch.
+        fill_below(px, w, h, line, colour)
+
+        def bar(x0, span, top, thick, tone):
+            """A horizontal member: a yard across a mast, a gangway, a jetty."""
+            r, g, b = tone
+            for x in range(max(0, int(x0)), min(w, int(x0 + span))):
+                for y in range(max(0, int(top)), min(h, int(top + max(1, thick)))):
+                    i = (y * w + x) * 4
+                    px[i:i + 4] = bytes((r, g, b, 255))
+
+        def rigging(on, tone, count, scale, mix):
+            """Ships at the quay: a thin mast, and the yards that name it."""
+            spar = lerp3(tone, ink, mix + 0.18)
+            for i in range(count):
+                x = int(w * (i + rng.between(-0.20, 1.20)) / count)
+                base = int(on(x / w))
+                tall = high((0.235, 0.175, 0.115)[index]
+                            * scale * rng.between(0.7, 1.0))
+                top = base - tall
+                thin = max(1, wide(0.0040 - 0.0009 * index))
+                column(px, w, h, x, thin, top, spar)
+                thick = max(1, int(thin * 0.9))
+                for k in range((3, 3, 2)[index]):
+                    at = top + tall * (0.16 + 0.27 * k)
+                    half = wide((0.044, 0.033, 0.022)[index]) * (1.0 - 0.21 * k)
+                    bar(x + thin / 2 - half, half * 2, at, thick, spar)
+                # The hull, low and wide under it, so the mast is standing in something.
+                hull = wide((0.070, 0.052, 0.034)[index])
+                bar(x + thin / 2 - hull / 2, hull,
+                    base - max(2, high(0.016 - 0.004 * index)),
+                    max(2, high(0.016 - 0.004 * index)), lerp3(spar, ink, 0.25))
+
+        if index == 2:
+            # The headland that closes the bay, once, on the far horizon. Nothing stands
+            # in front of it out there, so it is the only thing in the deepest layer with
+            # a shape of its own.
+            cape = lerp3(colour, ink, 0.34)
+            pyramid(px, w, h, int(w * 0.58), wide(0.78), int(row(0.345)), cape)
+
+        # A crowded anchorage rather than a few ships: the whole silhouette is masts, so
+        # there have to be enough of them to read as a fleet at its moorings.
+        rigging(line, colour, (16, 12, 8)[index], (1.0, 0.85, 0.60)[index], 0.40)
+
+        plant = lambda k, on, tone: rigging(
+            on, tone, max(2, (7, 5, 3)[index] - k * 2),
+            (0.95, 0.80, 0.56)[index] * (1.0 + 0.12 * k), 0.38 - 0.07 * k)
 
     # Last, so the near bands occlude the feet of everything standing behind them.
     near_bands(px, w, h, rng, row, high, colour, ink if sky else haze, lumps, index, plant)

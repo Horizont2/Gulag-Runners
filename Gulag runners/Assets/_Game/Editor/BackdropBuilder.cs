@@ -56,6 +56,9 @@ namespace GulagRunners.GameEditor
             // sat on disk unused, because this table is what says a scene HAS a backdrop --
             // so the arena opened straight onto the skybox.
             { "Arena_Sawmill", "sawmill" },
+            // Dawid's harbour. Dusk over water, and a fleet at its moorings on the
+            // horizon -- the town itself is in the arena's own art, in the foreground.
+            { "Arena_Pirates", "pirates" },
         };
 
         [Serializable]

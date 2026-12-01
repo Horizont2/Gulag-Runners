@@ -33,4 +33,8 @@ MonoBehaviour:
     shown: THE SAWMILL
     enabled: 1
     weight: 3
+  - scene: Arena_Pirates
+    shown: PIRATE CITY
+    enabled: 1
+    weight: 3
   fallback: Arena_Forest
