@@ -3076,6 +3076,7 @@ Transform:
   - {fileID: 1131008169}
   - {fileID: 1261299904}
   - {fileID: 1552969698}
+  - {fileID: 334806396}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &254078377
@@ -3987,7 +3988,7 @@ Transform:
   - {fileID: 316324716}
   - {fileID: 1631846758}
   - {fileID: 1411549265}
-  m_Father: {fileID: 1315465433}
+  m_Father: {fileID: 253413815}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &344427418
 PrefabInstance:
@@ -18461,7 +18462,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 334806396}
   - {fileID: 1026216986}
   - {fileID: 1900003001}
   m_Father: {fileID: 0}
