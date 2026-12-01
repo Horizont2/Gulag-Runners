@@ -22541,6 +22541,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 312328358}
     m_Modifications:
+    - target: {fileID: 8593737713897042403, guid: 4b19d86f3e0e9f344b600ca085cb5f75, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8593737713898898275, guid: 4b19d86f3e0e9f344b600ca085cb5f75, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.601406
@@ -109206,7 +109210,6 @@ GameObject:
   - component: {fileID: 394843770}
   - component: {fileID: 394843769}
   - component: {fileID: 394843772}
-  - component: {fileID: 9223372036854780807}
   m_Layer: 0
   m_Name: Cube (4)
   m_TagString: Untagged
@@ -159559,6 +159562,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 312328358}
     m_Modifications:
+    - target: {fileID: 8593737713897042403, guid: 4b19d86f3e0e9f344b600ca085cb5f75, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8593737713898898275, guid: 4b19d86f3e0e9f344b600ca085cb5f75, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.601406
@@ -165656,6 +165663,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 312328358}
     m_Modifications:
+    - target: {fileID: 8593737713897042403, guid: 4b19d86f3e0e9f344b600ca085cb5f75, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8593737713898898275, guid: 4b19d86f3e0e9f344b600ca085cb5f75, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.4785597
@@ -214995,6 +215006,8 @@ MonoBehaviour:
   catchUpLimit: 6
   waitForThem: 2.5
   firstContactSeconds: 12
+  leaveAfterSeconds: 3.5
+  menuScene: Menu
   tick: 0
   state: not connected
   stalledFrames: 0
@@ -402813,7 +402826,6 @@ GameObject:
   - component: {fileID: 1439758802}
   - component: {fileID: 1439758801}
   - component: {fileID: 1439758800}
-  - component: {fileID: 9223372036854780808}
   m_Layer: 0
   m_Name: Cube (57)
   m_TagString: Untagged
@@ -515959,7 +515971,6 @@ GameObject:
   - component: {fileID: 1804657371}
   - component: {fileID: 1804657370}
   - component: {fileID: 1804657369}
-  - component: {fileID: 9223372036854780809}
   m_Layer: 0
   m_Name: Cube (56)
   m_TagString: Untagged
@@ -607880,6 +607891,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 312328358}
     m_Modifications:
+    - target: {fileID: 8593737713897042403, guid: 4b19d86f3e0e9f344b600ca085cb5f75, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8593737713898898275, guid: 4b19d86f3e0e9f344b600ca085cb5f75, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.4785597
@@ -608258,66 +608273,3 @@ SceneRoots:
   - {fileID: 1819668077}
   - {fileID: 881068282}
   - {fileID: 1607144743}
---- !u!65 &9223372036854780807
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 394843767}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!65 &9223372036854780808
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1439758799}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!65 &9223372036854780809
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1804657368}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
