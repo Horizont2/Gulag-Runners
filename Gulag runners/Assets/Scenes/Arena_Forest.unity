@@ -90650,7 +90650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Net.LanLink
   matchPort: 47801
   beaconPort: 47802
-  inputDelay: 4
+  inputDelay: 2
   measureDelay: 1
   maxDelay: 12
   checkEvery: 60

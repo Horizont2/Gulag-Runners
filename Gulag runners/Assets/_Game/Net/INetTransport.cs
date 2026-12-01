@@ -53,6 +53,9 @@ namespace GulagRunners.Net
         /// </summary>
         void Pump();
 
+        /// <summary>Put everything queued by Send on the wire now, not at the next Pump.</summary>
+        void Flush();
+
         /// <summary>Done. Safe to call twice, and safe to call when never opened.</summary>
         void Close();
     }

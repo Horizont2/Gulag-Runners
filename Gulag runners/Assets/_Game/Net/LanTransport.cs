@@ -124,6 +124,8 @@ namespace GulagRunners.Net
             try { socket.Send(data, length, peer); } catch (Exception) { }
         }
 
+        public void Flush() { }
+
         public void Close()
         {
             _running = false;

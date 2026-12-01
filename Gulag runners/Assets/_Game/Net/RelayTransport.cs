@@ -138,6 +138,16 @@ namespace GulagRunners.Net
             Received?.Invoke(_in, length);
         }
 
+        // EndSend only QUEUES a packet. Unity Transport puts it on the wire at the next
+        // ScheduleUpdate, which is the next frame's Pump -- so every input and every pong
+        // waited a whole frame before it left the machine, both ways. LanLink flushes
+        // once a frame, after everything that frame wanted to say has been said.
+        public void Flush()
+        {
+            if (!_open || !_driver.IsCreated) return;
+            _driver.ScheduleFlushSend(default).Complete();
+        }
+
         public void Send(byte[] data, int length)
         {
             if (!Ready || data == null || length <= 0) return;

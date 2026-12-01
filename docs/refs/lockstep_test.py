@@ -254,10 +254,10 @@ for rtt in (2, 20, 60, 100, 140, 200, 400):
     d = suggested_delay(rtt)
     print(f"   {rtt:>9} ms  {d:>4} tk  {'yes' if covers(rtt, d) else 'NO':>10}")
 
-check("a LAN is left exactly as it was", suggested_delay(2) == 4 and suggested_delay(20) == 4,
-      "two milliseconds must not change a number that already works")
+check("a LAN gets the floor, two ticks", suggested_delay(2) == 2 and suggested_delay(20) == 2,
+      "four ticks on a two-millisecond link was 67 ms of input delay nobody needed")
 check("and nothing below the floor is ever asked for",
-      all(suggested_delay(r) >= 4 for r in range(0, 500)))
+      all(suggested_delay(r) >= 2 for r in range(0, 500)))
 
 short = [r for r in range(1, 300) if not covers(r, suggested_delay(r))]
 check("every trip up to the ceiling is actually covered", not short,
@@ -270,11 +270,13 @@ check("a trip too slow for lockstep is capped, not chased",
 check("the fault this replaces is caught", not covers(200, 4),
       "a fixed 4 ticks against a 200 ms trip is a stall on every tick")
 
-print("\n   Judged on the worst of the last few, because one late input stalls a tick.")
-check("a single bad trip moves the budget", worst_of([20, 20, 20, 180]) == 180)
-check("and the average would have hidden it", sum([20, 20, 20, 180]) / 4 < 180)
-check("but it ages out once the link settles",
-      worst_of([180] + [20] * 8) == 20, "eight good samples clear one bad one")
+print("\n   Judged on the second-worst of the last few: one hitch is noise, two are the link.")
+check("a single hitch does not set the budget", worst_of([20, 20, 20, 180]) == 20,
+      "one GC pause used to hold the delay at its worst for two seconds")
+check("two bad trips do", worst_of([20, 20, 180, 180]) == 180)
+check("and the average would have hidden them", sum([20, 20, 180, 180]) / 4 < 180)
+check("and they age out once the link settles",
+      worst_of([180, 180] + [20] * 8) == 20, "eight good samples clear two bad ones")
 
 print("\n   And the tick already sent is never un-sent when the budget shrinks.")
 sent = sent_ticks([8, 8, 4, 4, 4, 4, 4, 4, 4, 4])

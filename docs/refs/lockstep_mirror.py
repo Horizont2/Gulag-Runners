@@ -167,7 +167,7 @@ def step_order(local_player):
 TICK_MS = 1000.0 / 60.0
 
 
-def suggested_delay(rtt_ms, floor=4, ceiling=12, measure=True):
+def suggested_delay(rtt_ms, floor=2, ceiling=12, measure=True):
     """How far ahead input is sent, from the round trip actually measured.
 
     Mirrors LanLink.SuggestedDelay. Lockstep waits for the other player, so the budget
@@ -186,13 +186,18 @@ def covers(rtt_ms, delay):
 
 
 def worst_of(samples, keep=8):
-    """What the link is judged on: the worst of the last few, not the average.
+    """What the link is judged on: the SECOND-worst of the last few, not the average.
 
     One late input stalls the tick and both players see it, so a budget set from the
-    average is a budget that is wrong exactly when it matters.
+    average is wrong exactly when it matters. But the worst alone was too far the other
+    way: a single frame hitch -- a GC, the editor repainting -- set the delay for the
+    next two seconds, and on a machine that hitches every second it never came down.
+    Mirrors LanLink.TakePong.
     """
-    recent = samples[-keep:]
-    return max(recent) if recent else 0
+    recent = sorted(samples[-keep:])
+    if not recent:
+        return 0
+    return recent[-2] if len(recent) > 1 else recent[-1]
 
 
 def sent_ticks(delays, start_sent=3):

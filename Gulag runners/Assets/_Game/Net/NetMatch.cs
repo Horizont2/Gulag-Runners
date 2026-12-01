@@ -52,6 +52,8 @@ namespace GulagRunners.Net
         bool _neverArrived;
         float _waiting;
         float _leaveAt = -1f;
+        float _lowerDelayAt;
+        bool _pumpedThisFrame;
 
         TickInput _queued;
         PlayerController _controls;
@@ -170,9 +172,20 @@ namespace GulagRunners.Net
             bool fellBehind = _accumulator >= PlayerController.SecondsPerTick * catchUpLimit;
 
             int ran = 0;
+            _pumpedThisFrame = false;
             while (_accumulator >= PlayerController.SecondsPerTick && ran < catchUpLimit)
             {
-                delay = link.SuggestedDelay;
+                // Up at once, so the other side is never asked for an input before it can
+                // have arrived; down one tick at a time and at most twice a second, because
+                // each step down folds a tick of local input into its neighbour and a delay
+                // that wobbles with every ping makes the controls feel inconsistent.
+                int suggested = link.SuggestedDelay;
+                if (suggested > delay || delay <= 0) delay = suggested;
+                else if (suggested < delay && Time.unscaledTime >= _lowerDelayAt)
+                {
+                    delay--;
+                    _lowerDelayAt = Time.unscaledTime + 0.5f;
+                }
                 int want = tick + delay;
 
                 if (want > _sentTo)
@@ -193,6 +206,15 @@ namespace GulagRunners.Net
 
                 TickInput theirs;
                 bool gotRemote = link.TryRemote(tick, out theirs);
+
+                // Not here yet -- but it may have arrived since this frame's Pump. One more
+                // look costs a fraction of a millisecond; not looking costs the whole frame.
+                if (!gotRemote && !_pumpedThisFrame)
+                {
+                    _pumpedThisFrame = true;
+                    link.PumpNow();
+                    gotRemote = link.TryRemote(tick, out theirs);
+                }
 
                 if (gotRemote)
                 {

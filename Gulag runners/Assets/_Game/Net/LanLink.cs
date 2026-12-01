@@ -38,7 +38,7 @@ namespace GulagRunners.Net
         public int beaconPort = 47802;
 
         [Header("Lockstep")]
-        [Range(2, 20)] public int inputDelay = 4;
+        [Range(2, 20)] public int inputDelay = 2;
         public bool measureDelay = true;
         [Range(4, 20)] public int maxDelay = 12;
         [Range(0, 600)] public int checkEvery = 60;
@@ -335,10 +335,19 @@ namespace GulagRunners.Net
                 _trips[_tripAt] = trip;
                 _tripAt = (_tripAt + 1) % _trips.Length;
 
-                int worst = 0;
+                // The second-worst trip of the last eight, not the worst. One frame hitch
+                // -- a GC, the editor repainting, one late relay packet -- used to set the
+                // input delay for the next two seconds, and on a machine that hitches every
+                // second or so it never came down. Dropping the one outlier still covers
+                // ordinary jitter; the +2 ticks in SuggestedDelay cover the rest.
+                int worst = 0, second = 0;
                 for (int i = 0; i < _trips.Length; i++)
-                    if (_trips[i] > worst) worst = _trips[i];
-                _rtt = worst;
+                {
+                    int t = _trips[i];
+                    if (t > worst) { second = worst; worst = t; }
+                    else if (t > second) second = t;
+                }
+                _rtt = second > 0 ? second : worst;
             }
         }
 
@@ -427,6 +436,20 @@ namespace GulagRunners.Net
         }
 
         // -------------------------------------------------------------------- the wire
+
+        /// <summary>
+        /// Read the wire again, now. NetMatch asks when the other side's input for this tick
+        /// is not here yet: it may have arrived since this frame's Pump, and a second look
+        /// is cheaper than freezing the frame for it.
+        /// </summary>
+        public void PumpNow() => _wire?.Pump();
+
+        void LateUpdate()
+        {
+            // Everything this frame queued -- inputs from NetMatch, pongs, pings -- goes out
+            // now rather than with the next frame's Pump.
+            _wire?.Flush();
+        }
 
         void Update()
         {

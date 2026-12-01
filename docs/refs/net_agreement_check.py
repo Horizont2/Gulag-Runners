@@ -104,6 +104,30 @@ def snaps_only_when_behind(problems):
                 "the frame arrived a whole catch-up limit behind." % line.strip())
 
 
+def nothing_waits_a_frame(problems):
+    """An input leaves the machine the frame it is made, and is looked for twice.
+
+    Unity Transport's EndSend only queues; the packet goes at the next ScheduleUpdate,
+    which was the next frame's Pump -- a whole frame added to every input and every pong,
+    both ways. And a tick whose remote input had arrived just after this frame's Pump froze
+    the frame for it. Each fix is one line a tidy-up could take out.
+    """
+    relay = open(RELAY, encoding="utf-8", errors="ignore").read()
+    link = open(LANLINK, encoding="utf-8", errors="ignore").read()
+    net = re.sub(r"^\s*//.*$", "", open(NETMATCH, encoding="utf-8", errors="ignore").read(),
+                 flags=re.M)
+    if "ScheduleFlushSend" not in relay:
+        problems.append("RelayTransport.cs: nothing calls ScheduleFlushSend, so every packet "
+                        "waits for the next frame's Pump before it leaves the machine.")
+    late = re.search(r"void LateUpdate\(\)\s*\{[^}]*Flush\(\)", link)
+    if late is None:
+        problems.append("LanLink.cs: no LateUpdate flush, so the inputs NetMatch queued this "
+                        "frame go out a frame late.")
+    if "link.PumpNow()" not in net:
+        problems.append("NetMatch.cs: a missing remote input freezes the frame without "
+                        "reading the wire again, though it may have arrived since the Pump.")
+
+
 def never_started(problems, notes):
     """A match that never connected must not quietly become a solo match.
 
@@ -199,6 +223,7 @@ def main():
 
     never_started(problems, notes)
     snaps_only_when_behind(problems)
+    nothing_waits_a_frame(problems)
 
     # ---- and the handshake actually uses it
     if not os.path.exists(LANLINK):
