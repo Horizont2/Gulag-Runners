@@ -18,7 +18,7 @@ RenderSettings:
   m_FogColor: {r: 0.363, g: 0.403, b: 0.451, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
-  m_LinearFogStart: 4.65
+  m_LinearFogStart: 4.6499996
   m_LinearFogEnd: 16.65
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
@@ -528527,7 +528527,7 @@ Transform:
   m_GameObject: {fileID: 1863123811}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -21.63, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -539265,12 +539265,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6df01054ba947a78f1cac11f8f03408, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SceneLighting
-  fog: 1
+  fog: 0
   fogColour: {r: 0.363, g: 0.403, b: 0.451, a: 1}
   fogFromCamera: 0
   measureFrom: {fileID: 1830965423}
   fogBehindPlane: 1.2
-  fogStart: 4.65
+  fogStart: 4.6499996
   fogEnd: 16.65
   fogDepth: 12
   ambientFrom: 0

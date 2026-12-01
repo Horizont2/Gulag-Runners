@@ -13695,7 +13695,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6df01054ba947a78f1cac11f8f03408, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SceneLighting
-  fog: 1
+  fog: 0
   fogColour: {r: 0.25, g: 0.294, b: 0.366, a: 1}
   fogFromCamera: 1
   measureFrom: {fileID: 1064138585}
