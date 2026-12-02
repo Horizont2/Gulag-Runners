@@ -14,35 +14,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-Editor::GulagRunners.GameEditor.UiSpriteSet
   slots:
   - key: hud/slot/frame
-    sprite: {fileID: 21300000, guid: 4b67f34bfa4228349a5b589c16fc377f, type: 3}
+    sprite: {fileID: 21300000, guid: 156ba7bb6ab02154d9aff2608991f330, type: 3}
   - key: hud/slot/frame-dashed
-    sprite: {fileID: 21300000, guid: 79d1081ceb60e804787de00e56d209ca, type: 3}
+    sprite: {fileID: 21300000, guid: 3ec884139433e8745bee865c817870db, type: 3}
   - key: hud/slot/glow
-    sprite: {fileID: 21300000, guid: 906096623ac2b0844a11c940ee9beaf6, type: 3}
+    sprite: {fileID: 21300000, guid: 84b4420c247b28d4889b09c3dd6e991f, type: 3}
   - key: hud/slot/swap-arrow
-    sprite: {fileID: 21300000, guid: 4a54e9204dbbaee468422dff2e81db01, type: 3}
+    sprite: {fileID: 21300000, guid: e0af9fe0bcbcaab41b24dfd3ab1d8ad1, type: 3}
   - key: hud/bar/frame
-    sprite: {fileID: 21300000, guid: c7ed3141282380a4d87780d881a89652, type: 3}
+    sprite: {fileID: 21300000, guid: 875e5884d46b82d40a46bffec9610fd4, type: 3}
   - key: hud/bar/fill
-    sprite: {fileID: 21300000, guid: 2475045443bd4cf498e35659ae0d85f0, type: 3}
+    sprite: {fileID: 21300000, guid: ccf41e00bd0cf87448408e15d04e5d78, type: 3}
   - key: hud/pip
-    sprite: {fileID: 21300000, guid: 5f8f3c6a84a09ef458482c321d89a291, type: 3}
+    sprite: {fileID: 21300000, guid: 889383b7e05c8224ea0aea36916f669c, type: 3}
   - key: hud/button/ring-154
-    sprite: {fileID: 21300000, guid: a672385e0ea0be34b9d54cd6aa0b66f1, type: 3}
+    sprite: {fileID: 21300000, guid: ba8c5e2f1d4a6934eb7abee41ec67667, type: 3}
   - key: hud/button/ring-130
-    sprite: {fileID: 21300000, guid: 86adfb26d13560d4d9d3d7a9b8167e16, type: 3}
+    sprite: {fileID: 21300000, guid: 01f32921759dc834bb58a255d40018f3, type: 3}
   - key: hud/button/ring-101
-    sprite: {fileID: 21300000, guid: b239b6041cb7d8245b3176ccc7f20a53, type: 3}
+    sprite: {fileID: 21300000, guid: 322ed3fbdb0a5e347bde5f0ab777cccf, type: 3}
   - key: hud/button/glyph-block
-    sprite: {fileID: 21300000, guid: 4f3a09fe590795a4eb525693c36a9571, type: 3}
+    sprite: {fileID: 21300000, guid: 91ca5184b9985b64aa66906945f86f96, type: 3}
   - key: hud/button/glyph-action
-    sprite: {fileID: 21300000, guid: 4559a75408767ae40a064314d8aba4f1, type: 3}
+    sprite: {fileID: 21300000, guid: 248c8458e9d61844180dd1a1ba870b8e, type: 3}
   - key: hud/button/glyph-jump
-    sprite: {fileID: 21300000, guid: 74844f83a83638e48bd8094a7e9f2ff7, type: 3}
+    sprite: {fileID: 21300000, guid: 155946c73e0dff94f9377fb0f8c9232f, type: 3}
   - key: hud/joystick/ring
-    sprite: {fileID: 21300000, guid: 6668b94d0b7b4964da77508dee20b2fd, type: 3}
+    sprite: {fileID: 21300000, guid: 428d781c1a0c67c44b257050f8963867, type: 3}
   - key: hud/joystick/knob
-    sprite: {fileID: 21300000, guid: fac69a125f635da48824eeef31512cf7, type: 3}
+    sprite: {fileID: 21300000, guid: 7c459414df9bcfb4480b8da1abcf8676, type: 3}
   - key: hud/sound/arc
     sprite: {fileID: 21300000, guid: 0954569104bae6c4b8a520d85d1b1909, type: 3}
   - key: hud/sound/source-chest

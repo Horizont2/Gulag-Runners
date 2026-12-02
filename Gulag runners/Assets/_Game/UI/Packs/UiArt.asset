@@ -1,0 +1,335 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43d581ae4ade4fafa2d55a0a2480ef69, type: 3}
+  m_Name: UiArt
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.UiArt
+  sprites:
+  - key: panel
+    sprite: {fileID: 21300000, guid: 1ad1f1bb9bdc9514b8bd0df4de72ec9d, type: 3}
+  - key: card.free
+    sprite: {fileID: 21300000, guid: b6c341b3e2fc2d54581f18e258f3c4b0, type: 3}
+  - key: card.premium
+    sprite: {fileID: 21300000, guid: 9afad4ff5dc491f44853da50722b5cf4, type: 3}
+  - key: card.claimable
+    sprite: {fileID: 21300000, guid: 64fe2fd4828e1f84cb37d071a94a90a3, type: 3}
+  - key: card.selected
+    sprite: {fileID: 21300000, guid: 27f702f5c0ba8a345bf7048df7d1f273, type: 3}
+  - key: card.glow
+    sprite: {fileID: 21300000, guid: 2f382a2312af8aa4f9d6264db099fa66, type: 3}
+  - key: tile.free
+    sprite: {fileID: 21300000, guid: 5ffbbb3f61d7146439520862fd783aef, type: 3}
+  - key: tile.premium
+    sprite: {fileID: 21300000, guid: 2847178e1435a4b408ee1998b5c4c7ed, type: 3}
+  - key: btn.primary
+    sprite: {fileID: 21300000, guid: a398fb3c1b69af74087634a500259bba, type: 3}
+  - key: btn.secondary
+    sprite: {fileID: 21300000, guid: 7601a0e5064c28a4c924342fc42881cf, type: 3}
+  - key: btn.green
+    sprite: {fileID: 21300000, guid: b2b0bb256a2a4ef46b0364d4d6b16e2c, type: 3}
+  - key: btn.blue
+    sprite: {fileID: 21300000, guid: d7dfd34f58d513243980b883b559a6d1, type: 3}
+  - key: pill
+    sprite: {fileID: 21300000, guid: 9b0bccb50e687a84cbbc97d6fe2766ef, type: 3}
+  - key: tag.paper
+    sprite: {fileID: 21300000, guid: bd07f48cf26394c44832d8c7326f649b, type: 3}
+  - key: track
+    sprite: {fileID: 21300000, guid: c24f8279fa2bda343a8f245dd1f2db49, type: 3}
+  - key: fill
+    sprite: {fileID: 21300000, guid: 0e638bbb8e5d46e42872f598e8a0e902, type: 3}
+  - key: fill.blue
+    sprite: {fileID: 21300000, guid: a15ff33de0acf3a459c8be203c61cc35, type: 3}
+  - key: rarity
+    sprite: {fileID: 21300000, guid: 0ba16a94be63326488ba9565df9af162, type: 3}
+  - key: dot.reached
+    sprite: {fileID: 21300000, guid: 028ec4e6aa3023e4ba6df6c23d9db414, type: 3}
+  - key: dot.next
+    sprite: {fileID: 21300000, guid: d95c80d1274270f4787276a3c98f19d6, type: 3}
+  - key: dot.locked
+    sprite: {fileID: 21300000, guid: ce160dba88949584093d630c03a121d5, type: 3}
+  - key: dot.white
+    sprite: {fileID: 21300000, guid: ffa88ac7d9cbd524ea61458befb3a6e2, type: 3}
+  - key: badge.check
+    sprite: {fileID: 21300000, guid: 66677bd23d86297468c1599bad468552, type: 3}
+  - key: badge.new
+    sprite: {fileID: 21300000, guid: c89d603f7458bea428fe15277eb68163, type: 3}
+  - key: stamp.victory
+    sprite: {fileID: 21300000, guid: ce6c5ab9b7d5e324b9f8f68e8d5bc437, type: 3}
+  - key: stamp.defeat
+    sprite: {fileID: 21300000, guid: e2501eafff09f1b4b91731ff84cef6b2, type: 3}
+  - key: stamp.draw
+    sprite: {fileID: 21300000, guid: c1f024f958a018e49addc6b330511b1b, type: 3}
+  - key: stamp.rankup
+    sprite: {fileID: 21300000, guid: 0de5fe94d5e853549a4c825a50842b52, type: 3}
+  - key: stamp.rankdown
+    sprite: {fileID: 21300000, guid: edc682f7e92a1ac4f9e8fb2b621c0523, type: 3}
+  - key: glyph.check
+    sprite: {fileID: 21300000, guid: 334500395dbb05043996cdc99f6eb3a6, type: 3}
+  - key: glyph.arrow-left
+    sprite: {fileID: 21300000, guid: 921f42a0bc81b11438868bc1ca6544c0, type: 3}
+  - key: glyph.chevron-right
+    sprite: {fileID: 21300000, guid: 69c85c3c5df72de40adf1ee02b78410d, type: 3}
+  - key: glyph.plus
+    sprite: {fileID: 21300000, guid: bc3cb9cae9a28bb4aa6abc8d18035a85, type: 3}
+  - key: glyph.clock
+    sprite: {fileID: 21300000, guid: 482561495a00465429da237884ffccfa, type: 3}
+  - key: glyph.lock
+    sprite: {fileID: 21300000, guid: e7047dc915d0ea64e8bcaf92dcf618b4, type: 3}
+  - key: glyph.crown
+    sprite: {fileID: 21300000, guid: 17d2cda70a8c53c4687042f75348e1f7, type: 3}
+  - key: glyph.x
+    sprite: {fileID: 21300000, guid: 9e1a31c3a2cbf8447a7d88ea7cc14637, type: 3}
+  - key: glyph.play
+    sprite: {fileID: 21300000, guid: b60d403a785d48a4c91867f8e8d92b05, type: 3}
+  - key: glyph.gear
+    sprite: {fileID: 21300000, guid: 7646f059e4c1b4c4598875f1d05bdb91, type: 3}
+  - key: glyph.shield
+    sprite: {fileID: 21300000, guid: 3524ea6d2f667d0468c2193d6ac6ea16, type: 3}
+  - key: glyph.key
+    sprite: {fileID: 21300000, guid: 39798b7107f9be348af14a6ad69799e4, type: 3}
+  - key: glyph.jump
+    sprite: {fileID: 21300000, guid: 04665c25c79732f49849b680f1cd2ea0, type: 3}
+  - key: glyph.bag
+    sprite: {fileID: 21300000, guid: d266e3f00e515ae4296b7e3bee531abd, type: 3}
+  - key: glyph.user
+    sprite: {fileID: 21300000, guid: caed001282a07a54faff46b0ff6f8199, type: 3}
+  - key: glyph.trophy
+    sprite: {fileID: 21300000, guid: aced758a7f252ba43a2f09006e8960a6, type: 3}
+  - key: switch.on
+    sprite: {fileID: 21300000, guid: 5e9a3868408d28746baccdc9d2ff56aa, type: 3}
+  - key: switch.off
+    sprite: {fileID: 21300000, guid: 7ad8715855d674c4c8375ea11bfac785, type: 3}
+  - key: knob
+    sprite: {fileID: 21300000, guid: a619ff0f23349ce4e8ce0427128a3031, type: 3}
+  - key: seg.on
+    sprite: {fileID: 21300000, guid: 2bfe0722c099a314a973859c33014458, type: 3}
+  - key: seg.off
+    sprite: {fileID: 21300000, guid: f2505cca2414b7c489bd606fa8e6fd70, type: 3}
+  - key: edgefade
+    sprite: {fileID: 21300000, guid: 84c0003cd1cf459408ec6ec46f079799, type: 3}
+  - key: shade
+    sprite: {fileID: 21300000, guid: 0b19bd8854d33dd4992e844df46816a5, type: 3}
+  - key: shade.bottom
+    sprite: {fileID: 21300000, guid: 72940a0ff76989d4f9bf41ef5bd2724c, type: 3}
+  - key: vignette
+    sprite: {fileID: 21300000, guid: 29190aafffa1caf42a36fcc8cc2b8b08, type: 3}
+  - key: bg.hall
+    sprite: {fileID: 21300000, guid: 3fc0483075a9d754db23c22dec804b96, type: 3}
+  - key: icon.chest
+    sprite: {fileID: 21300000, guid: 5446e5801db8b7b4e9316481fb0227b8, type: 3}
+  - key: icon.chest.royal
+    sprite: {fileID: 21300000, guid: 10cb3cee6a31bbe429c435b25ee97297, type: 3}
+  - key: icon.coins
+    sprite: {fileID: 21300000, guid: 37465713f66d50043accf0e41fa840e1, type: 3}
+  - key: icon.crystals
+    sprite: {fileID: 21300000, guid: bf13166cacc0af9419d012e98e3698de, type: 3}
+  - key: icon.helm
+    sprite: {fileID: 21300000, guid: 7ddcec31d41489f428539107d89ea2ee, type: 3}
+  - key: icon.swords
+    sprite: {fileID: 21300000, guid: c001014d7b9079c48aca9bf4f8975c73, type: 3}
+  - key: icon.axe
+    sprite: {fileID: 21300000, guid: 319759a2f8b8c54478e49493c523eb09, type: 3}
+  - key: icon.shield
+    sprite: {fileID: 21300000, guid: 267fb3793f0cbb5498cbca1e2b542c11, type: 3}
+  - key: icon.key
+    sprite: {fileID: 21300000, guid: 1c64b3ffb6b1a2543a7c3728a36531fa, type: 3}
+  - key: icon.pouch
+    sprite: {fileID: 21300000, guid: 51f6161999968a24db759ed9268f98d7, type: 3}
+  - key: icon.cup
+    sprite: {fileID: 21300000, guid: df5e1596c981faf41951964ff58a517f, type: 3}
+  - key: icon.banner
+    sprite: {fileID: 21300000, guid: b629d57534f8e4445a360f1b871b9354, type: 3}
+  - key: icon.runner
+    sprite: {fileID: 21300000, guid: 3d0ad0059861c0643833556ea54b02b6, type: 3}
+  - key: icon.knockout
+    sprite: {fileID: 21300000, guid: da3ae578633fe544cb669c30c0e5a0f3, type: 3}
+  - key: icon.padlock
+    sprite: {fileID: 21300000, guid: e56ba365c32cf0e418c81b59d7ff0cd6, type: 3}
+  - key: icon.scroll
+    sprite: {fileID: 21300000, guid: 2d33d15be2f9f3d43baefbd476afc75c, type: 3}
+  - key: icon.shop
+    sprite: {fileID: 21300000, guid: 9bd0f2ae4a56ca44c8a4ea7f7d9ac214, type: 3}
+  - key: icon.bag
+    sprite: {fileID: 21300000, guid: 470f529f607add7458cc3625711031b6, type: 3}
+  - key: icon.cog
+    sprite: {fileID: 21300000, guid: ae842a535e998ee48a6d37bbbe5d57ca, type: 3}
+  - key: icon.handcuffs
+    sprite: {fileID: 21300000, guid: 71f76c453e6e25e4f813c0f975ce9b26, type: 3}
+  - key: icon.prisoner
+    sprite: {fileID: 21300000, guid: 900a2b4c0a9105f4c836f96edff2e8a6, type: 3}
+  - key: icon.sprint
+    sprite: {fileID: 21300000, guid: e0ddfef28f44b174b932cbe2b8b33a49, type: 3}
+  - key: icon.open-chest
+    sprite: {fileID: 21300000, guid: b442dfeb2891fc14a8ab1f0ba4ff4181, type: 3}
+  - key: icon.crate.cell
+    sprite: {fileID: 21300000, guid: 28fd17e455a602e46a88b22800acc8a9, type: 3}
+  - key: icon.crate.contraband
+    sprite: {fileID: 21300000, guid: 696a6ff586f81b34bb3833e2cb09980b, type: 3}
+  - key: icon.crate.strongbox
+    sprite: {fileID: 21300000, guid: f79de14a7ca37f54ca6b9a3995bc2062, type: 3}
+  - key: icon.present
+    sprite: {fileID: 21300000, guid: 789eccbb927f9f846b8da169ed2a625c, type: 3}
+  - key: icon.price-tag
+    sprite: {fileID: 21300000, guid: b26014e8e3315fb4dbd1a745161ad3b8, type: 3}
+  - key: icon.money-stack
+    sprite: {fileID: 21300000, guid: 54f7a69b15918fe4ea3b7ec2d0691769, type: 3}
+  - key: rank.bronze
+    sprite: {fileID: 21300000, guid: 3cb37e79c6b63164ba6d6162f82ca22f, type: 3}
+  - key: rank.silver
+    sprite: {fileID: 21300000, guid: d5450c25a8f883546b31072b94c0a286, type: 3}
+  - key: rank.gold
+    sprite: {fileID: 21300000, guid: a14d9f5e582981341b584b75555202f5, type: 3}
+  - key: rank.platinum
+    sprite: {fileID: 21300000, guid: 7d6927479dfae2b43b6f912a38dc237d, type: 3}
+  - key: rank.diamond
+    sprite: {fileID: 21300000, guid: 2b90f9ad255e8d141a58b56116e56e0b, type: 3}
+  - key: rank.master
+    sprite: {fileID: 21300000, guid: 3c53ef0d43a222f4a8bfaca7e3ca2dcd, type: 3}
+  - key: rank.grandmaster
+    sprite: {fileID: 21300000, guid: dc3c6b9bcd54e3a4a93dbaf4a7124898, type: 3}
+  - key: rank.champion
+    sprite: {fileID: 21300000, guid: bbfd8933ae5a8f24bbd6adb3b251a2e3, type: 3}
+  - key: plate.default
+    sprite: {fileID: 21300000, guid: b2416297647516a49b1d3f41686fc2c6, type: 3}
+  - key: plate.tally
+    sprite: {fileID: 21300000, guid: 6b6f91da96db59d4faf39374dac99745, type: 3}
+  - key: plate.crown
+    sprite: {fileID: 21300000, guid: 4dbfb72aacf62f04ab687bb9ce3daec8, type: 3}
+  - key: plate.sector
+    sprite: {fileID: 21300000, guid: 69a13e9b9b29ba84eb9dbea9d04e6760, type: 3}
+  - key: plate.banner.silver
+    sprite: {fileID: 21300000, guid: 73c12a98c701f124e8765d60e8ce1a31, type: 3}
+  - key: plate.banner.gold
+    sprite: {fileID: 21300000, guid: 8ee6825581d35b547a7287f3aa33f821, type: 3}
+  - key: plate.banner.platinum
+    sprite: {fileID: 21300000, guid: 9d671bd390c77f3409f7303c5be7bb1a, type: 3}
+  - key: plate.banner.diamond
+    sprite: {fileID: 21300000, guid: ff3195aa6bcfe6743b1469d23b205bc2, type: 3}
+  - key: plate.banner.master
+    sprite: {fileID: 21300000, guid: 3948d3afd9491f447bb7848380cdcf9c, type: 3}
+  - key: plate.banner.grandmaster
+    sprite: {fileID: 21300000, guid: 49de9d92b4cd4ba4ba9f9ce7a448d52d, type: 3}
+  - key: plate.banner.champion
+    sprite: {fileID: 21300000, guid: 48671b3b70fbf1f488edc47fd52672c0, type: 3}
+  - key: plate.banner.stripes
+    sprite: {fileID: 21300000, guid: 67a64f7135cfb6548895797609937129, type: 3}
+  - key: plate.banner.brick
+    sprite: {fileID: 21300000, guid: 01edf169ab41ecb4c8ce9691aa1bead4, type: 3}
+  - key: plate.banner.hazard
+    sprite: {fileID: 21300000, guid: fb87351c66ef8b948a57a0e4c8b62c34, type: 3}
+  - key: plate.banner.wanted
+    sprite: {fileID: 21300000, guid: 1f90ee89fab842a42a1cd52a4b80228b, type: 3}
+  - key: plate.banner.firstnight
+    sprite: {fileID: 21300000, guid: 3014389e6f733f24582d99bea5d28c60, type: 3}
+  - key: plate.frame.plain
+    sprite: {fileID: 21300000, guid: 8f562f4bcdf8b9f44af8f8fb2baded4d, type: 3}
+  - key: plate.frame.rivets
+    sprite: {fileID: 21300000, guid: 23e668495fb5f93488f809bc60172c5b, type: 3}
+  - key: plate.frame.rope
+    sprite: {fileID: 21300000, guid: 3317652b561f121449104428b00d263a, type: 3}
+  - key: plate.frame.silver
+    sprite: {fileID: 21300000, guid: 7a04ec43b03d15c41a8e15c2676a790a, type: 3}
+  - key: plate.frame.gold
+    sprite: {fileID: 21300000, guid: 305b9a849891db349bc2e24d412c0f14, type: 3}
+  - key: plate.frame.platinum
+    sprite: {fileID: 21300000, guid: d9c79f1a5ad428442a54da22d7283a3f, type: 3}
+  - key: plate.frame.diamond
+    sprite: {fileID: 21300000, guid: f1a190390bfb08648bafebde29abd5e7, type: 3}
+  - key: plate.frame.master
+    sprite: {fileID: 21300000, guid: f616fe8965be16446988e84a833c3bda, type: 3}
+  - key: plate.frame.grandmaster
+    sprite: {fileID: 21300000, guid: c01f52659d272364f937ef3d61be278a, type: 3}
+  - key: plate.frame.laurel
+    sprite: {fileID: 21300000, guid: 43f69e251fdfed74cb9bc187c9f3a2d2, type: 3}
+  - key: plate.frame.chain
+    sprite: {fileID: 21300000, guid: bfcf734da594387429e07b5022165f25, type: 3}
+  - key: plate.frame.barbed
+    sprite: {fileID: 21300000, guid: 0362597db7bdb244483bd70178181dc2, type: 3}
+  - key: plate.frame.brass
+    sprite: {fileID: 21300000, guid: e911e1c18961a4843a027ef5d8403daf, type: 3}
+  - key: hud/slot/frame
+    sprite: {fileID: 21300000, guid: 156ba7bb6ab02154d9aff2608991f330, type: 3}
+  - key: hud/slot/frame-dashed
+    sprite: {fileID: 21300000, guid: 3ec884139433e8745bee865c817870db, type: 3}
+  - key: hud/slot/glow
+    sprite: {fileID: 21300000, guid: 84b4420c247b28d4889b09c3dd6e991f, type: 3}
+  - key: hud/slot/swap-arrow
+    sprite: {fileID: 21300000, guid: e0af9fe0bcbcaab41b24dfd3ab1d8ad1, type: 3}
+  - key: hud/bar/frame
+    sprite: {fileID: 21300000, guid: 875e5884d46b82d40a46bffec9610fd4, type: 3}
+  - key: hud/bar/fill
+    sprite: {fileID: 21300000, guid: ccf41e00bd0cf87448408e15d04e5d78, type: 3}
+  - key: hud/pip
+    sprite: {fileID: 21300000, guid: 889383b7e05c8224ea0aea36916f669c, type: 3}
+  - key: hud/button/ring-154
+    sprite: {fileID: 21300000, guid: ba8c5e2f1d4a6934eb7abee41ec67667, type: 3}
+  - key: hud/button/ring-130
+    sprite: {fileID: 21300000, guid: 01f32921759dc834bb58a255d40018f3, type: 3}
+  - key: hud/button/ring-101
+    sprite: {fileID: 21300000, guid: 322ed3fbdb0a5e347bde5f0ab777cccf, type: 3}
+  - key: hud/button/glyph-block
+    sprite: {fileID: 21300000, guid: 91ca5184b9985b64aa66906945f86f96, type: 3}
+  - key: hud/button/glyph-action
+    sprite: {fileID: 21300000, guid: 248c8458e9d61844180dd1a1ba870b8e, type: 3}
+  - key: hud/button/glyph-jump
+    sprite: {fileID: 21300000, guid: 155946c73e0dff94f9377fb0f8c9232f, type: 3}
+  - key: hud/joystick/ring
+    sprite: {fileID: 21300000, guid: 428d781c1a0c67c44b257050f8963867, type: 3}
+  - key: hud/joystick/knob
+    sprite: {fileID: 21300000, guid: 7c459414df9bcfb4480b8da1abcf8676, type: 3}
+  - key: loading.Arena_Egypt
+    sprite: {fileID: 21300000, guid: 5a1e599f99b7c6e4f99eba582e594bae, type: 3}
+  - key: loading.Arena_Forest
+    sprite: {fileID: 21300000, guid: f030712c997ef9044990a08fb11d969e, type: 3}
+  - key: loading.Arena_Mine
+    sprite: {fileID: 21300000, guid: c2f93c0ecfd59c6428b38c81b8014412, type: 3}
+  - key: loading.Arena_Nordic fortress
+    sprite: {fileID: 21300000, guid: f1be4c8b12789bb408d9683fe6e64f16, type: 3}
+  - key: loading.Arena_Pirates
+    sprite: {fileID: 21300000, guid: f9962b1264580e74a936c714ea7d9b30, type: 3}
+  - key: loading.Arena_Sawmill
+    sprite: {fileID: 21300000, guid: 66865f76d3b0adc4c9f913b9912452bd, type: 3}
+  colours:
+  - key: text
+    colour: {r: 0.9254902, g: 0.90588236, b: 0.85490197, a: 1}
+  - key: muted
+    colour: {r: 0.654902, g: 0.6392157, b: 0.58431375, a: 1}
+  - key: faint
+    colour: {r: 0.43529412, g: 0.42352942, b: 0.3882353, a: 1}
+  - key: amber
+    colour: {r: 0.92156863, g: 0.41568628, b: 0.16862746, a: 1}
+  - key: amberInk
+    colour: {r: 0.11764706, g: 0.050980393, b: 0.015686275, a: 1}
+  - key: claimed
+    colour: {r: 0.49803922, g: 0.6901961, b: 0.4117647, a: 1}
+  - key: common
+    colour: {r: 0.7254902, g: 0.70980394, b: 0.65882355, a: 1}
+  - key: rare
+    colour: {r: 0.43529412, g: 0.7176471, b: 0.8392157, a: 1}
+  - key: legendary
+    colour: {r: 0.8862745, g: 0.63529414, b: 0.23137255, a: 1}
+  - key: premiumStroke
+    colour: {r: 0.8862745, g: 0.63529414, b: 0.23137255, a: 1}
+  - key: danger
+    colour: {r: 0.8235294, g: 0.27450982, b: 0.12156863, a: 1}
+  - key: scrim
+    colour: {r: 0.02745098, g: 0.03529412, b: 0.050980393, a: 1}
+  - key: paper
+    colour: {r: 0.9137255, g: 0.8862745, b: 0.8117647, a: 1}
+  - key: ink
+    colour: {r: 0.08627451, g: 0.09411765, b: 0.101960786, a: 1}
+  - key: brass
+    colour: {r: 0.8509804, g: 0.6431373, b: 0.25490198, a: 1}
+  - key: crystal
+    colour: {r: 0.3882353, g: 0.78039217, b: 0.827451, a: 1}
+  display: {fileID: 11400000, guid: 8d41a987f81e41647aba0191ecc08016, type: 2}
+  bold: {fileID: 11400000, guid: 7551382ca19de5749982d2ab05f77b72, type: 2}
+  body: {fileID: 11400000, guid: 73615074c5699184a94c3450c97aaf0e, type: 2}
