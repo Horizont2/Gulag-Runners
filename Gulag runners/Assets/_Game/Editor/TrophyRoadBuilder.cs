@@ -45,6 +45,7 @@ namespace GulagRunners.GameEditor
             screen.art = art;
             screen.group = group;
             screen.sheet = sheet;
+            screen.reveal = FindInScene<CrateReveal>(scene);
 
             TitleBar(sheet, art, "Trophy road", "Win ranked matches to climb. What you reach is yours for good.", screen.Close);
             screen.crystals = Wallet(sheet, art, "Crystals", "icon.crystals", -40f);

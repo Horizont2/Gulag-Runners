@@ -29,7 +29,7 @@ SOURCES = [os.path.join(GAME, *p) for p in [
     ("Menu", "Road", "TrophyRoadScreen.cs"), ("Menu", "Road", "RewardArt.cs"), ("Menu", "Road", "NameplateView.cs"),
     ("Menu", "Road", "RewardCardView.cs"), ("Menu", "SettingsScreen.cs"), ("Menu", "LoadingScreen.cs"),
     ("Menu", "ShopScreen.cs"), ("Menu", "ShopCardView.cs"), ("Menu", "MainMenuScreen.cs"),
-    ("Presentation", "TrophyResult.cs"),
+    ("Presentation", "ResultScreen.cs"), ("Menu", "CrateReveal.cs"),
 ]]
 PACK_NAMES = ["Core", "Hud", "Loading", "Settings", "TrophyRoad", "Shop", "MainMenu"]
 ARENAS = ["Arena_Egypt", "Arena_Forest", "Arena_Mine", "Arena_Nordic fortress", "Arena_Pirates", "Arena_Sawmill"]

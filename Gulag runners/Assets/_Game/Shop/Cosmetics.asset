@@ -889,3 +889,388 @@ MonoBehaviour:
     tint: {r: 0.96, g: 0.73, b: 0.3, a: 1}
     platePart: 0
     earned: 1
+  - id: runner.orange
+    shown: JUMPSUIT ORANGE
+    slot: 0
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.92, g: 0.45, b: 0.2, a: 1}
+    platePart: 0
+    earned: 0
+  - id: runner.wool
+    shown: WOOL GREY
+    slot: 0
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.55, g: 0.56, b: 0.58, a: 1}
+    platePart: 0
+    earned: 0
+  - id: runner.tar
+    shown: TAR
+    slot: 0
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.14, g: 0.14, b: 0.16, a: 1}
+    platePart: 0
+    earned: 0
+  - id: runner.nightshift
+    shown: NIGHT SHIFT
+    slot: 0
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.2, g: 0.26, b: 0.42, a: 1}
+    platePart: 0
+    earned: 0
+  - id: runner.bone
+    shown: BONE WHITE
+    slot: 0
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.86, g: 0.83, b: 0.74, a: 1}
+    platePart: 0
+    earned: 0
+  - id: runner.bloodstone
+    shown: BLOODSTONE
+    slot: 0
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.55, g: 0.1, b: 0.12, a: 1}
+    platePart: 0
+    earned: 0
+  - id: weapon.rusted
+    shown: RUSTED
+    slot: 1
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.62, g: 0.36, b: 0.2, a: 1}
+    platePart: 0
+    earned: 0
+  - id: weapon.copper
+    shown: COPPERED
+    slot: 1
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.8, g: 0.5, b: 0.3, a: 1}
+    platePart: 0
+    earned: 0
+  - id: weapon.blued
+    shown: BLUED STEEL
+    slot: 1
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.32, g: 0.42, b: 0.62, a: 1}
+    platePart: 0
+    earned: 0
+  - id: weapon.bloodsteel
+    shown: BLOOD STEEL
+    slot: 1
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.62, g: 0.12, b: 0.14, a: 1}
+    platePart: 0
+    earned: 0
+  - id: plate.banner.stripes
+    shown: PRISON STRIPES
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: plate.banner.brick
+    shown: RED BRICK
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: plate.banner.hazard
+    shown: HAZARD
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: plate.banner.wanted
+    shown: MOST WANTED
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: plate.banner.firstnight
+    shown: FIRST NIGHT
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 1
+  - id: plate.frame.chain
+    shown: CHAIN LINK
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 0
+  - id: plate.frame.barbed
+    shown: BARBED WIRE
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 0
+  - id: plate.frame.brass
+    shown: BRASS PLATE
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 0
+  - id: plate.title.lifer
+    shown: LIFER
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 0
+  - id: plate.title.shank
+    shown: SHANK
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 0
+  - id: plate.title.cell7
+    shown: CELL 7
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 0
+  - id: plate.title.tunnelrat
+    shown: TUNNEL RAT
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 0
+  - id: plate.title.nightowl
+    shown: NIGHT OWL
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 0
+  - id: plate.title.shotcaller
+    shown: SHOT CALLER
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 0
+  - id: plate.title.ghost
+    shown: THE GHOST
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 0
+  - id: plate.title.kingpin
+    shown: KINGPIN
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 0
+  - id: plate.ink.sodium
+    shown: SODIUM
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 0.62, b: 0.25, a: 1}
+    platePart: 3
+    earned: 0
+  - id: plate.ink.ivory
+    shown: IVORY
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.95, g: 0.92, b: 0.84, a: 1}
+    platePart: 3
+    earned: 0
+  - id: plate.ink.teal
+    shown: TEAL
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 0.3, g: 0.8, b: 0.78, a: 1}
+    platePart: 3
+    earned: 0
+  - id: plate.ink.neon
+    shown: NEON
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 0.36, b: 0.62, a: 1}
+    platePart: 3
+    earned: 0
+  - id: plate.badge.handcuffs
+    shown: HANDCUFFS
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 0
+  - id: plate.badge.sprint
+    shown: ON THE RUN
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 0
+  - id: plate.badge.padlock
+    shown: PADLOCK
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 0
+  - id: plate.badge.prisoner
+    shown: BEHIND BARS
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 0
+  - id: plate.badge.knockout
+    shown: SEEING STARS
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies:
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 0

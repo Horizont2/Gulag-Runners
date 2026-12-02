@@ -200,6 +200,11 @@ BANNERS = {
     "plate.banner.master":    ("#43306A", "#140E22", 0.12, "runes"),
     "plate.banner.grandmaster": ("#66141C", "#1A0507", 0.12, "filigree"),
     "plate.banner.champion":  ("#F5C86A", "#9A5A12", 0.30, "sunburst"),
+    "plate.banner.stripes":   ("#3B3F46", "#202328", 0.06, "stripes"),
+    "plate.banner.brick":     ("#6A3424", "#2E140C", 0.06, "brick"),
+    "plate.banner.hazard":    ("#4A4030", "#211C12", 0.06, "hazard"),
+    "plate.banner.wanted":    ("#5A4630", "#261C12", 0.08, "wanted"),
+    "plate.banner.firstnight": ("#24324F", "#0B101C", 0.10, "moon"),
 }
 
 FRAMES = {
@@ -213,6 +218,9 @@ FRAMES = {
     "plate.frame.master":      ("spikes", "#9C7BE0", "#2E2050"),
     "plate.frame.grandmaster": ("spikes", "#F0C062", "#7A1018"),
     "plate.frame.laurel":      ("laurel", "#FFE08A", "#9A6418"),
+    "plate.frame.chain":       ("chain", "#9AA0A8", "#3A3F46"),
+    "plate.frame.barbed":      ("barbed", "#8C9096", "#2C2F33"),
+    "plate.frame.brass":       ("rivets", "#E2B45A", "#7A5418"),
 }
 
 
@@ -270,6 +278,29 @@ def banner(key, top, bottom, sheen, motif):
         for cx in (34 * SS, W - 34 * SS):
             for r in (18, 28, 38):
                 d.arc((cx - r * SS, H // 2 - r * SS, cx + r * SS, H // 2 + r * SS), 0, 360, fill=(240, 190, 90, 40), width=2 * SS)
+    elif motif == "stripes":
+        for y in range(0, H, 22 * SS):
+            d.rectangle((0, y, W, y + 11 * SS), fill=(0, 0, 0, 60))
+    elif motif == "brick":
+        for row, y in enumerate(range(0, H, 26 * SS)):
+            d.line((0, y, W, y), fill=(0, 0, 0, 70), width=2 * SS)
+            for x in range(-(row % 2) * 30 * SS, W, 60 * SS):
+                d.line((x, y, x, y + 26 * SS), fill=(0, 0, 0, 70), width=2 * SS)
+    elif motif == "hazard":
+        for x in range(-H, W, 44 * SS):
+            d.polygon([(x, H), (x + 22 * SS, H), (x + 22 * SS + H, 0), (x + H, 0)], fill=(232, 190, 58, 70))
+    elif motif == "wanted":
+        from PIL import ImageFont
+        f = ImageFont.truetype(os.path.join(SRC, "Oswald-Bold.ttf"), int(H * 0.62))
+        d.text((W - 300 * SS, H * 0.12), "WANTED", font=f, fill=(255, 235, 200, 34))
+        for x, y in [(14 * SS, 14 * SS), (W - 14 * SS, 14 * SS), (14 * SS, H - 14 * SS), (W - 14 * SS, H - 14 * SS)]:
+            d.ellipse((x - 4 * SS, y - 4 * SS, x + 4 * SS, y + 4 * SS), fill=(20, 12, 6, 160))
+    elif motif == "moon":
+        cx, cy, r = W - 90 * SS, H // 2 - 6 * SS, 34 * SS
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(240, 232, 200, 70))
+        d.ellipse((cx - r + 14 * SS, cy - r - 6 * SS, cx + r + 14 * SS, cy + r - 6 * SS), fill=(0, 0, 0, 0))
+        for x in range(W - 170 * SS, W - 10 * SS, 22 * SS):
+            d.rectangle((x, 0, x + 5 * SS, H), fill=(0, 0, 0, 90))
     elif motif == "sunburst":
         cx, cy = W // 2, H + 40 * SS
         for i in range(24):
@@ -296,7 +327,8 @@ def banner(key, top, bottom, sheen, motif):
 
 def frame(key, style, light, dark):
     W, H, R = PLATE_W * SS, PLATE_H * SS, PLATE_R * SS
-    thick = {"line": 3, "rivets": 10, "rope": 10, "metal": 9, "gems": 11, "spikes": 10, "laurel": 9}[style]
+    thick = {"line": 3, "rivets": 10, "rope": 10, "metal": 9, "gems": 11, "spikes": 10, "laurel": 9,
+             "chain": 10, "barbed": 4}[style]
     outer = mask_chamfer(W, H, R)
     inner = mask_chamfer(W, H, R, inset=thick * SS)
     ring = ImageChops.subtract(outer, inner)
@@ -320,6 +352,25 @@ def frame(key, style, light, dark):
         for x in range(24 * SS, W - 20 * SS, 46 * SS):
             for y in (thick * SS // 2, H - thick * SS // 2):
                 d.ellipse((x - 4 * SS, y - 4 * SS, x + 4 * SS, y + 4 * SS), fill=hexc("#A9AFB8"))
+    if style == "chain":
+        out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(out, "RGBA")
+        e = thick * SS // 2
+        def link(x, y, horiz):
+            a, b = (16 * SS, 7 * SS) if horiz else (7 * SS, 16 * SS)
+            d.ellipse((x - a, y - b, x + a, y + b), outline=hexc(dark), width=6 * SS)
+            d.ellipse((x - a, y - b, x + a, y + b), outline=hexc(light), width=3 * SS)
+        for i, x in enumerate(range(R, W - R, 26 * SS)):
+            link(x, e, i % 2 == 0); link(x, H - e, i % 2 == 0)
+        for i, y in enumerate(range(R, H - R, 26 * SS)):
+            link(e, y, i % 2 == 1); link(W - e, y, i % 2 == 1)
+    if style == "barbed":
+        d.line([(R, 3 * SS), (W - R, 3 * SS)], fill=hexc(light), width=2 * SS)
+        d.line([(R, H - 3 * SS), (W - R, H - 3 * SS)], fill=hexc(light), width=2 * SS)
+        for x in range(R + 10 * SS, W - R, 40 * SS):
+            for y in (3 * SS, H - 3 * SS):
+                d.line((x - 6 * SS, y - 6 * SS, x + 6 * SS, y + 6 * SS), fill=hexc(light), width=2 * SS)
+                d.line((x - 6 * SS, y + 6 * SS, x + 6 * SS, y - 6 * SS), fill=hexc(light), width=2 * SS)
     if style == "gems":
         for x, y in [(W // 2, 0), (W // 2, H), (0, H // 2), (W, H // 2)]:
             s = 12 * SS
@@ -481,7 +532,9 @@ def paper_tag(w, h, c=5):
     return img.resize((w, h), Image.LANCZOS)
 
 
-def stamp(text, w=200, h=110, colour=(208, 70, 31)):
+def stamp(text, w=200, h=110, colour=(208, 70, 31), tilt=None):
+    """A rubber stamp: double box, grit, a tilt. Rotated with room to spare, so nothing is cut."""
+    tilt = tilt if tilt is not None else (-11 if w < 300 else -5)
     W, H = w * SS, h * SS
     ov = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(ov)
@@ -496,8 +549,8 @@ def stamp(text, w=200, h=110, colour=(208, 70, 31)):
     ov = ImageChops.multiply(ov, grit)
     img = Image.new("RGBA", (W, H), colour + (0,))
     img.putalpha(ov.point(lambda v: v * 225 // 255))
-    img = img.rotate(-11, resample=Image.BICUBIC, expand=False)
-    return img.resize((w, h), Image.LANCZOS)
+    img = img.rotate(tilt, resample=Image.BICUBIC, expand=True)
+    return img.resize((img.width // SS, img.height // SS), Image.LANCZOS)
 
 
 def nut(size, face_top, face_bottom, hole=True, ring=None, ring_w=0):
@@ -662,6 +715,9 @@ ICONS = {   # key -> (game-icons file, colour)
     "shop": ("delapouite_shop", PAPER), "bag": ("lorc_knapsack", PAPER), "cog": ("lorc_cog", PAPER),
     "handcuffs": ("lorc_handcuffs", PAPER), "prisoner": ("delapouite_prisoner", PAPER),
     "sprint": ("lorc_sprint", PAPER), "open-chest": ("skoll_open-treasure-chest", PAPER),
+    "crate.cell": ("delapouite_wooden-crate", "#C8975A"), "crate.contraband": ("delapouite_cargo-crate", "#6FB7D6"),
+    "crate.strongbox": ("delapouite_strongbox", "#E2A23B"), "present": ("delapouite_present", "#E2A23B"),
+    "price-tag": ("delapouite_price-tag", PAPER), "money-stack": ("delapouite_money-stack", "#D9A441"),
 }
 
 
@@ -716,6 +772,12 @@ def core():
     p.put("dot.locked", nut(56, hexc("#202326"), hexc("#16181A")))
     p.put("dot.white", disc(56, hexc("#FFFFFF"), hexc("#E6E6E6"), None, 0))
     p.put("badge.check", stamp("TAKEN"))
+    p.put("badge.new", stamp("NEW", 190, 104, (235, 106, 43)))
+    p.put("stamp.victory", stamp("VICTORY", 620, 190, (235, 106, 43)))
+    p.put("stamp.defeat", stamp("DEFEAT", 620, 190, (178, 44, 30)))
+    p.put("stamp.draw", stamp("DRAW", 520, 190, (214, 205, 182)))
+    p.put("stamp.rankup", stamp("RANK UP", 360, 120, (127, 176, 105)))
+    p.put("stamp.rankdown", stamp("RANK DOWN", 400, 120, (178, 44, 30)))
     for name, (paths, circles) in GLYPHS.items():
         if name in GLYPH_ICONS:
             p.put("glyph." + name, svg_icon(GLYPH_ICONS[name], "#FFFFFF", 96, shadow=False))

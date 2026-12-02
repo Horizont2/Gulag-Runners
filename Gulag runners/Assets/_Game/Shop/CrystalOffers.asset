@@ -43,6 +43,17 @@ MonoBehaviour:
     fallbackPrice: $49.99
     ribbon: BEST VALUE
     art: icon.crystals
+  - productId: gr.starter
+    crystals: 300
+    bonus: 0
+    fallbackPrice: $2.99
+    ribbon: ONCE ONLY
+    art: icon.present
+    once: 1
+    gold: 3000
+    cosmetics:
+    - plate.banner.firstnight
+    shown: STARTER PACK
   gold:
   - gold: 1000
     crystals: 100

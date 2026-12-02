@@ -23,6 +23,8 @@ namespace GulagRunners.GameEditor
         public const string RootName = "Shop UI";
         const string CatalogueAsset = "Assets/_Game/Shop/Cosmetics.asset";
         const string OffersAsset = "Assets/_Game/Shop/CrystalOffers.asset";
+        const string SalesAsset = "Assets/_Game/Shop/ShopOffers.asset";
+        public const string RevealName = "Crate Reveal UI";
 
         const float BlockW = 1300f, BlockH = 910f, TabH = 84f, Body = 100f;
         const float CardW = 200f, CardH = 250f, Gap = 20f, GridW = 4 * CardW + 3 * Gap, DetailW = 420f;
@@ -36,6 +38,7 @@ namespace GulagRunners.GameEditor
             A = art;
             CosmeticCatalogue catalogue = AssetDatabase.LoadAssetAtPath<CosmeticCatalogue>(CatalogueAsset);
             CrystalOffers offers = AssetDatabase.LoadAssetAtPath<CrystalOffers>(OffersAsset);
+            ShopOffers sales = AssetDatabase.LoadAssetAtPath<ShopOffers>(SalesAsset);
             if (catalogue == null) return $"stopped: {CatalogueAsset} is missing";
 
             Scene scene = OpenMenu(scenePath);
@@ -59,6 +62,8 @@ namespace GulagRunners.GameEditor
             screen.shop = shop;
             screen.art = art;
             screen.offers = offers;
+            screen.sales = sales;
+            screen.reveal = Reveal(scene, art, catalogue);
             MenuUI ui = FindInScene<MenuUI>(scene);
             screen.menu = ui;
             UnityEventTools.AddPersistentListener(shop.saidChanged, screen.Said);
@@ -100,9 +105,16 @@ namespace GulagRunners.GameEditor
 
             RectTransform block = Pin(Rect("Block", root), new Vector2(1f, 1f), new Vector2(-40f, -130f), new Vector2(BlockW, BlockH));
             Tabs(block, screen, catalogue);
+            Window(block, screen, offers, sales);
             int pool = Grid(block, screen, catalogue);
             Detail(block, screen);
             Treasury(block, screen, offers);
+
+            TextMeshProUGUI notice = Txt("Notice", root, "", A.display, 30, C("amber"));
+            Pin(notice.rectTransform, new Vector2(1f, 0f), new Vector2(-40f - BlockW / 2f, 6f), new Vector2(BlockW, 40f));
+            notice.rectTransform.pivot = new Vector2(0.5f, 0f);
+            notice.gameObject.SetActive(false);
+            screen.notice = notice;
 
             if (ui != null)
             {
@@ -121,29 +133,31 @@ namespace GulagRunners.GameEditor
 
         static void Tabs(RectTransform block, ShopScreen screen, CosmeticCatalogue catalogue)
         {
-            int n = CosmeticCatalogue.Slots.Length + 1;
+            int slots = CosmeticCatalogue.Slots.Length, n = slots + 2;
             float w = (BlockW - (n - 1) * 8f) / n;
             screen.tabs = new Image[n];
             screen.tabIcons = new Image[n];
             screen.tabNames = new TMP_Text[n];
-            screen.tabCounts = new TMP_Text[n - 1];
+            screen.tabCounts = new TMP_Text[n];
             for (int i = 0; i < n; i++)
             {
-                bool vault = i == n - 1;
-                string name = vault ? "Treasury" : CosmeticCatalogue.Name(CosmeticCatalogue.Slots[i]);
+                bool shopWindow = i == 0, vault = i == n - 1;
+                int s = i - 1;
+                string name = shopWindow ? "Window" : vault ? "Treasury" : CosmeticCatalogue.Name(CosmeticCatalogue.Slots[s]);
+                string ic = shopWindow ? "icon.price-tag" : vault ? "icon.crystals" : s < TabIcon.Length ? TabIcon[s] : "icon.chest";
                 Image tab = Img(name, block, S(i == 0 ? "seg.on" : "seg.off"), null, true);
                 At(tab.rectTransform, i * (w + 8f), 0, w, TabH);
-                Image icon = Pic("Icon", tab.transform, S(vault ? "icon.crystals" : i < TabIcon.Length ? TabIcon[i] : "icon.chest"));
-                At(icon.rectTransform, 12, 18, 48, 48);
-                TextMeshProUGUI label = Txt("Name", tab.transform, name, A.display, 20, C("text"), TextAlignmentOptions.Left);
-                At(label.rectTransform, 66, vault ? 26 : 12, w - 72f, 30);
+                Image icon = Pic("Icon", tab.transform, S(ic));
+                At(icon.rectTransform, 10, 20, 44, 44);
+                TextMeshProUGUI label = Txt("Name", tab.transform, name, A.display, 19, C("text"), TextAlignmentOptions.Left);
+                At(label.rectTransform, 60, shopWindow || vault ? 26 : 12, w - 66f, 30);
                 label.enableAutoSizing = true;
-                label.fontSizeMin = 13;
-                label.fontSizeMax = 20;
-                if (!vault)
+                label.fontSizeMin = 12;
+                label.fontSizeMax = 19;
+                if (!shopWindow && !vault)
                 {
-                    TextMeshProUGUI count = Txt("Count", tab.transform, "0/0", A.bold, 17, C("muted"), TextAlignmentOptions.Left, false);
-                    At(count.rectTransform, 66, 44, w - 72f, 26);
+                    TextMeshProUGUI count = Txt("Count", tab.transform, "0/0", A.bold, 16, C("muted"), TextAlignmentOptions.Left, false);
+                    At(count.rectTransform, 60, 44, w - 66f, 26);
                     screen.tabCounts[i] = count;
                 }
                 Wire(Press(tab.gameObject, tab), screen.Tab, i);
@@ -151,6 +165,209 @@ namespace GulagRunners.GameEditor
                 screen.tabIcons[i] = icon;
                 screen.tabNames[i] = label;
             }
+        }
+
+        // ------------------------------------------------------------------ the window
+
+        static void Window(RectTransform block, ShopScreen screen, CrystalOffers offers, ShopOffers sales)
+        {
+            RectTransform win = At(Rect("Window", block), 0, Body, BlockW, BlockH - Body);
+            screen.window = win.gameObject;
+
+            // ---- the day's deals: six cards, the first one featured
+            Section(win, "Today's deals", "icon.price-tag", 0);
+            screen.dealsClock = Txt("Clock", win, "New deals in 00:00:00", A.bold, 20, C("muted"), TextAlignmentOptions.Right, false);
+            At(screen.dealsClock.rectTransform, BlockW - 420f, 6, 420, 30);
+            int n = sales != null ? sales.dealsPerDay : 6;
+            float dw = (BlockW - (n - 1) * Gap) / n;
+            screen.deals = new ShopCardView[n];
+            for (int i = 0; i < n; i++)
+            {
+                RectTransform slot = At(Rect($"Deal {i + 1}", win), i * (dw + Gap), 46, dw, CardH);
+                ShopCardView c = Card(slot, screen, i);
+                Fill((RectTransform)c.transform);
+                c.deal = true;
+                if (i == 0) c.background.sprite = S("card.premium");
+
+                Image tag = Img("Sale", c.transform, S("tag.paper"));
+                RectTransform tr = tag.rectTransform;
+                tr.anchorMin = tr.anchorMax = tr.pivot = new Vector2(1f, 1f);
+                tr.anchoredPosition = new Vector2(8f, 12f);
+                tr.sizeDelta = new Vector2(78f, 34f);
+                tr.localEulerAngles = new Vector3(0f, 0f, -6f);
+                c.saleText = Txt("Label", tag.transform, "-20%", A.display, 22, C("danger"), TextAlignmentOptions.Center, false);
+                Fill(c.saleText.rectTransform, 0, 0, 0, 2);
+                c.saleTag = tag.gameObject;
+
+                c.oldPrice = Txt("Was", c.priceRow.transform, "800", A.bold, 16, C("faint"), TextAlignmentOptions.Right, false);
+                At(c.oldPrice.rectTransform, 112, -14, 64, 22);
+                c.oldPrice.fontStyle = FontStyles.Strikethrough;
+            }
+
+            // ---- crates, and the starter pack beside them
+            Section(win, "Crates", "icon.crate.cell", 318);
+            TextMeshProUGUI rule = Txt("Rule", win, "Gold only. Never a duplicate. The odds are on the box.", A.body, 17, C("muted"),
+                                       TextAlignmentOptions.Right, false);
+            At(rule.rectTransform, BlockW - 620f, 324, 620, 28);
+            const float bw = (BlockW - 2 * Gap) / 3f;
+            System.Collections.Generic.List<int> sold = new System.Collections.Generic.List<int>();
+            if (sales != null)
+                for (int i = 0; i < sales.crates.Length; i++)
+                    if (sales.crates[i] != null && sales.crates[i].gold > 0 && sold.Count < 2) sold.Add(i);
+            screen.crateIndex = sold.ToArray();
+            screen.crateName = new TMP_Text[sold.Count];
+            screen.crateOdds = new TMP_Text[sold.Count];
+            screen.cratePrice = new TMP_Text[sold.Count];
+            screen.crateIcon = new Image[sold.Count];
+            for (int i = 0; i < sold.Count; i++)
+            {
+                Image card = Img($"Crate {i + 1}", win, S(i == 0 ? "card.free" : "card.premium"));
+                RectTransform cr = At(card.rectTransform, i * (bw + Gap), 364, bw, 200);
+                screen.crateIcon[i] = Pic("Icon", cr, S("icon." + sales.crates[sold[i]].id));
+                At(screen.crateIcon[i].rectTransform, 16, 20, 160, 160);
+                screen.crateName[i] = Txt("Name", cr, sales.crates[sold[i]].shown, A.display, 30, C("text"), TextAlignmentOptions.Left);
+                At(screen.crateName[i].rectTransform, 188, 18, bw - 204f, 40);
+                screen.crateName[i].enableAutoSizing = true;
+                screen.crateName[i].fontSizeMin = 18;
+                screen.crateName[i].fontSizeMax = 30;
+                screen.crateOdds[i] = Txt("Odds", cr, "", A.body, 14, C("muted"), TextAlignmentOptions.TopLeft, false);
+                At(screen.crateOdds[i].rectTransform, 188, 60, bw - 204f, 40);
+                screen.crateOdds[i].textWrappingMode = TextWrappingModes.Normal;
+                Image btn = Img("Open", cr, S("btn.primary"), null, true);
+                At(btn.rectTransform, 188, 116, bw - 206f, 64);
+                At(Pic("Coin", btn.transform, S("icon.coins")).rectTransform, 18, 12, 40, 40);
+                screen.cratePrice[i] = Txt("Price", btn.transform, "0", A.display, 30, C("amberInk"), TextAlignmentOptions.Left, false);
+                At(screen.cratePrice[i].rectTransform, 66, 6, bw - 290f, 50);
+                Wire(Press(btn.gameObject, btn), screen.OpenCrate, i);
+            }
+
+            int starter = -1;
+            if (offers != null)
+                for (int i = 0; i < offers.packs.Length; i++)
+                    if (offers.packs[i] != null && offers.packs[i].once) { starter = i; break; }
+            screen.starterIndex = starter;
+            if (starter >= 0)
+            {
+                Image card = Img("Starter pack", win, S("card.premium"));
+                RectTransform cr = At(card.rectTransform, 2 * (bw + Gap), 364, bw, 200);
+                Image rib = Img("Ribbon", cr, S("tag.paper"));
+                RectTransform rr = rib.rectTransform;
+                rr.anchorMin = rr.anchorMax = rr.pivot = new Vector2(1f, 1f);
+                rr.anchoredPosition = new Vector2(10f, 14f);
+                rr.sizeDelta = new Vector2(130f, 34f);
+                rr.localEulerAngles = new Vector3(0f, 0f, 4f);
+                Fill(Txt("Label", rib.transform, "Once only", A.bold, 18, C("danger")).rectTransform, 0, 0, 0, 2);
+                At(Pic("Icon", cr, S("icon.present")).rectTransform, 16, 20, 150, 150);
+                At(Txt("Name", cr, offers.packs[starter].shown.Length > 0 ? offers.packs[starter].shown : "Starter pack",
+                       A.display, 30, C("brass"), TextAlignmentOptions.Left).rectTransform, 180, 18, bw - 196f, 40);
+                screen.starterContents = Txt("Contents", cr, "", A.body, 15, C("text"), TextAlignmentOptions.TopLeft, false);
+                At(screen.starterContents.rectTransform, 180, 60, bw - 196f, 50);
+                screen.starterContents.textWrappingMode = TextWrappingModes.Normal;
+                Button buy = Btn("Buy", cr, A, "btn.blue", "$2.99", 30, C("ink"));
+                At((RectTransform)buy.transform, 180, 116, bw - 198f, 64);
+                screen.starterPrice = buy.GetComponentInChildren<TMP_Text>();
+                Wire(buy, screen.BuyPack, starter);
+                screen.starter = card.gameObject;
+            }
+
+            // ---- sets, for crystals
+            Section(win, "Sets", "icon.crystals", 584);
+            int b = sales != null ? Mathf.Min(3, sales.bundles.Length) : 3;
+            screen.bundleName = new TMP_Text[b];
+            screen.bundleSaving = new TMP_Text[b];
+            screen.bundlePrice = new TMP_Text[b];
+            screen.bundleArt = new Image[b];
+            for (int i = 0; i < b; i++)
+            {
+                Image card = Img($"Set {i + 1}", win, S("card.free"));
+                RectTransform cr = At(card.rectTransform, i * (bw + Gap), 626, bw, 180);
+                screen.bundleArt[i] = Img("Banner", cr, S("plate.default"));
+                screen.bundleArt[i].type = Image.Type.Simple;
+                screen.bundleArt[i].preserveAspect = true;
+                At(screen.bundleArt[i].rectTransform, 16, 18, bw - 32f, (bw - 32f) / 4f);
+                screen.bundleName[i] = Txt("Name", cr, "Set", A.display, 26, C("text"), TextAlignmentOptions.Left);
+                At(screen.bundleName[i].rectTransform, 18, 18 + (bw - 32f) / 4f + 6f, bw - 190f, 34);
+                screen.bundleSaving[i] = Txt("Saving", cr, "Save 30%", A.bold, 18, C("claimed"), TextAlignmentOptions.Left);
+                At(screen.bundleSaving[i].rectTransform, 18, 18 + (bw - 32f) / 4f + 40f, bw - 190f, 26);
+                Image btn = Img("Buy", cr, S("btn.blue"), null, true);
+                At(btn.rectTransform, bw - 166f, 18 + (bw - 32f) / 4f + 10f, 150, 60);
+                At(Pic("Crystal", btn.transform, S("icon.crystals")).rectTransform, 14, 10, 40, 40);
+                screen.bundlePrice[i] = Txt("Price", btn.transform, "0", A.display, 28, C("ink"), TextAlignmentOptions.Left, false);
+                At(screen.bundlePrice[i].rectTransform, 58, 6, 86, 48);
+                Wire(Press(btn.gameObject, btn), screen.BuyBundle, i);
+            }
+            win.gameObject.SetActive(true);
+        }
+
+        // ------------------------------------------------------------------ the crate reveal
+
+        static CrateReveal Reveal(Scene scene, UiArt art, CosmeticCatalogue catalogue)
+        {
+            GameObject rootGo = Overlay(scene, RevealName, art, 150, out CanvasGroup group, out RectTransform sheet, false);
+            CrateReveal r = rootGo.AddComponent<CrateReveal>();
+            r.art = art;
+            r.catalogue = catalogue;
+            r.group = group;
+
+            Image dim = Img("Dim", rootGo.transform, null, new Color(0.02f, 0.025f, 0.03f, 0.88f), true);
+            Fill(dim.rectTransform);
+            dim.transform.SetAsFirstSibling();
+
+            RectTransform crate = Pin(Rect("Crate", sheet), new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(320f, 320f));
+            r.crate = crate;
+            r.crateIcon = Pic("Icon", crate, S("icon.crate.cell"));
+            Fill(r.crateIcon.rectTransform);
+
+            RectTransform card = Pin(Rect("Card", sheet), new Vector2(0.5f, 0.5f), new Vector2(0f, 40f), new Vector2(420f, 500f));
+            r.card = card;
+            r.glow = Img("Glow", card, S("card.glow"));
+            Fill(r.glow.rectTransform, -90, -90, -90, -90);
+            Fill(Img("Background", card, S("card.premium")).rectTransform);
+            Image tile = Img("Tile", card, S("tile.premium"));
+            RectTransform tr = At(tile.rectTransform, 24, 24, 372, 300);
+            r.icon = Pic("Icon", tr, null);
+            At(r.icon.rectTransform, 46, 24, 280, 252);
+            r.overlay = Pic("Overlay", tr, null);
+            At(r.overlay.rectTransform, 46, 24, 280, 252);
+            r.big = Txt("Big", tr, "", A.display, 60, C("text"), TextAlignmentOptions.Center, false);
+            Fill(r.big.rectTransform, 16, 16, 16, 16);
+            r.big.textWrappingMode = TextWrappingModes.Normal;
+            r.big.enableAutoSizing = true;
+            r.big.fontSizeMin = 20;
+            r.big.fontSizeMax = 64;
+            r.stripe = Img("Stripe", card, S("rarity"));
+            At(r.stripe.rectTransform, 24, 324, 372, 6);
+            r.itemName = Txt("Name", card, "Item", A.display, 40, C("text"), TextAlignmentOptions.Center, false);
+            At(r.itemName.rectTransform, 20, 346, 380, 54);
+            r.itemName.enableAutoSizing = true;
+            r.itemName.fontSizeMin = 20;
+            r.itemName.fontSizeMax = 40;
+            r.rarity = Txt("Rarity", card, "Rare", A.bold, 24, C("rare"));
+            At(r.rarity.rectTransform, 20, 404, 380, 32);
+
+            Image stamp = Pic("New", card, S("badge.new"));
+            RectTransform sr = stamp.rectTransform;
+            sr.anchorMin = sr.anchorMax = sr.pivot = new Vector2(1f, 1f);
+            sr.anchoredPosition = new Vector2(70f, 46f);
+            sr.sizeDelta = new Vector2(190f, 104f);
+            r.stamp = sr;
+            stamp.color = Color.white;
+            r.stampText = null;
+
+            Button take = Btn("Take", sheet, A, "btn.primary", "Take it", 32, C("amberInk"));
+            RectTransform tk = (RectTransform)take.transform;
+            Pin(tk, new Vector2(0.5f, 0.5f), new Vector2(0f, -280f), new Vector2(360f, 90f));
+            r.take = take.gameObject;
+            r.takeLabel = take.GetComponentInChildren<TMP_Text>();
+            Wire(take, r.Take);
+            r.count = Txt("Count", sheet, "", A.bold, 22, C("muted"));
+            Pin(r.count.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 330f), new Vector2(300f, 34f));
+
+            Image flash = Img("Flash", rootGo.transform, null, new Color(1f, 1f, 1f, 0f));
+            Fill(flash.rectTransform);
+            r.flash = flash;
+            rootGo.SetActive(false);
+            return r;
         }
 
         // ------------------------------------------------------------------ the grid

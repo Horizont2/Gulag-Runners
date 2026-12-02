@@ -38,9 +38,9 @@ MonoBehaviour:
       more: []
   - trophies: 300
     free:
-      kind: 0
-      amount: 120
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.cell
       more: []
     premium:
       kind: 1
@@ -142,9 +142,9 @@ MonoBehaviour:
       cosmetic: plate.title.lockpick
       more: []
     premium:
-      kind: 0
-      amount: 300
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.cell
       more: []
   - trophies: 1300
     free:
@@ -170,9 +170,9 @@ MonoBehaviour:
       more: []
   - trophies: 1500
     free:
-      kind: 0
-      amount: 250
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.cell
       more: []
     premium:
       kind: 1
@@ -214,9 +214,9 @@ MonoBehaviour:
       more: []
   - trophies: 1900
     free:
-      kind: 0
-      amount: 250
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.cell
       more: []
     premium:
       kind: 1
@@ -252,9 +252,9 @@ MonoBehaviour:
       cosmetic: lock.glow.ember
       more: []
     premium:
-      kind: 0
-      amount: 450
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.contraband
       more: []
   - trophies: 2300
     free:
@@ -291,9 +291,9 @@ MonoBehaviour:
       more: []
   - trophies: 2600
     free:
-      kind: 0
-      amount: 350
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.cell
       more: []
     premium:
       kind: 1
@@ -357,9 +357,9 @@ MonoBehaviour:
       more: []
   - trophies: 3200
     free:
-      kind: 0
-      amount: 400
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.contraband
       more: []
     premium:
       kind: 1
@@ -373,9 +373,9 @@ MonoBehaviour:
       cosmetic: lock.keys.bone
       more: []
     premium:
-      kind: 0
-      amount: 600
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.contraband
       more: []
   - trophies: 3400
     free:
@@ -439,9 +439,9 @@ MonoBehaviour:
       cosmetic: lock.body.bone
       more: []
     premium:
-      kind: 0
-      amount: 750
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.strongbox
       more: []
   - trophies: 4000
     free:
@@ -478,9 +478,9 @@ MonoBehaviour:
       more: []
   - trophies: 4300
     free:
-      kind: 0
-      amount: 550
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.contraband
       more: []
     premium:
       kind: 2
@@ -489,9 +489,9 @@ MonoBehaviour:
       more: []
   - trophies: 4400
     free:
-      kind: 0
-      amount: 600
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.contraband
       more: []
     premium:
       kind: 1
@@ -516,20 +516,20 @@ MonoBehaviour:
       cosmetic: 
       more: []
     premium:
-      kind: 0
-      amount: 900
-      cosmetic: 
+      kind: 3
+      amount: 2
+      cosmetic: crate.contraband
       more: []
   - trophies: 4700
     free:
-      kind: 0
-      amount: 650
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.strongbox
       more: []
     premium:
-      kind: 0
-      amount: 850
-      cosmetic: 
+      kind: 3
+      amount: 1
+      cosmetic: crate.strongbox
       more: []
   - trophies: 4800
     free:
@@ -568,3 +568,4 @@ MonoBehaviour:
       more:
       - runner.champion
       - weapon.champion
+  offers: {fileID: 11400000, guid: b1d3f5a7c9e2468ab0c2d4e6f8a1b3c5, type: 2}

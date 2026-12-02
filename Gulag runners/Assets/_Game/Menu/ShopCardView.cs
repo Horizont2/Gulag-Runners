@@ -10,6 +10,8 @@ namespace GulagRunners.Game
     {
         public ShopScreen screen;
         public int index;
+        [Tooltip("One of the day's deals rather than a card in the grid.")]
+        public bool deal;
 
         [Header("Parts")]
         public Image background;
@@ -24,6 +26,11 @@ namespace GulagRunners.Game
         public TMP_Text price;
         public GameObject ownedTag;
         public TMP_Text ownedText;
+
+        [Header("A deal's extras (optional)")]
+        public TMP_Text oldPrice;
+        public GameObject saleTag;
+        public TMP_Text saleText;
 
         public void Show(RewardLook look, int cost, bool owned, bool worn, bool picked, bool affordable, UiArt art)
         {
@@ -52,7 +59,9 @@ namespace GulagRunners.Game
 
         public void Press()
         {
-            if (screen != null) screen.Tap(index);
+            if (screen == null) return;
+            if (deal) screen.TapDeal(index);
+            else screen.Tap(index);
         }
     }
 }

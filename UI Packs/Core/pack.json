@@ -315,6 +315,66 @@
       ]
     },
     {
+      "key": "badge.new",
+      "file": "sprites/badge.new.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "stamp.victory",
+      "file": "sprites/stamp.victory.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "stamp.defeat",
+      "file": "sprites/stamp.defeat.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "stamp.draw",
+      "file": "sprites/stamp.draw.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "stamp.rankup",
+      "file": "sprites/stamp.rankup.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "stamp.rankdown",
+      "file": "sprites/stamp.rankdown.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
       "key": "glyph.check",
       "file": "sprites/glyph.check.png",
       "border": [
@@ -805,6 +865,66 @@
       ]
     },
     {
+      "key": "icon.crate.cell",
+      "file": "sprites/icon.crate.cell.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.crate.contraband",
+      "file": "sprites/icon.crate.contraband.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.crate.strongbox",
+      "file": "sprites/icon.crate.strongbox.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.present",
+      "file": "sprites/icon.present.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.price-tag",
+      "file": "sprites/icon.price-tag.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.money-stack",
+      "file": "sprites/icon.money-stack.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
       "key": "rank.bronze",
       "file": "sprites/rank.bronze.png",
       "border": [
@@ -995,6 +1115,56 @@
       ]
     },
     {
+      "key": "plate.banner.stripes",
+      "file": "sprites/plate.banner.stripes.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.brick",
+      "file": "sprites/plate.banner.brick.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.hazard",
+      "file": "sprites/plate.banner.hazard.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.wanted",
+      "file": "sprites/plate.banner.wanted.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.firstnight",
+      "file": "sprites/plate.banner.firstnight.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
       "key": "plate.frame.plain",
       "file": "sprites/plate.frame.plain.png",
       "border": [
@@ -1087,6 +1257,36 @@
     {
       "key": "plate.frame.laurel",
       "file": "sprites/plate.frame.laurel.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.chain",
+      "file": "sprites/plate.frame.chain.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.barbed",
+      "file": "sprites/plate.frame.barbed.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.brass",
+      "file": "sprites/plate.frame.brass.png",
       "border": [
         0,
         0,

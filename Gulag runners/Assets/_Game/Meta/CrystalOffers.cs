@@ -22,7 +22,18 @@ namespace GulagRunners.Meta
             [Tooltip("The art key for its picture.")]
             public string art = "icon.crystals";
 
+            [Header("A pack with more than crystals in it")]
+            [Tooltip("Sold once per player: the starter pack.")]
+            public bool once;
+            [Tooltip("Gold that comes with it.")]
+            public int gold;
+            [Tooltip("Cosmetics that come with it, by id. May be ones sold nowhere else.")]
+            public string[] cosmetics = Array.Empty<string>();
+            [Tooltip("The name on the card when it is more than crystals: STARTER PACK.")]
+            public string shown = "";
+
             public int Total => crystals + bonus;
+            public bool IsBundle => once || gold > 0 || (cosmetics != null && cosmetics.Length > 0);
         }
 
         [Serializable]
@@ -35,6 +46,10 @@ namespace GulagRunners.Meta
 
         public Pack[] packs = Array.Empty<Pack>();
         public GoldDeal[] gold = Array.Empty<GoldDeal>();
+
+        /// <summary>The packs this player may still buy: a once-only pack disappears once bought.</summary>
+        public bool Available(Pack p, PlayerProgress progress) =>
+            p != null && !(p.once && progress != null && progress.boughtOnce.Contains(p.productId));
 
         public Pack Find(string productId)
         {
@@ -50,11 +65,24 @@ namespace GulagRunners.Meta
         public static void Buy(PlayerProgress progress, CrystalOffers.Pack pack, Action<bool, string> done)
         {
             if (progress == null || pack == null) { done?.Invoke(false, "Nothing to buy."); return; }
+            if (pack.once && progress.boughtOnce.Contains(pack.productId)) { done?.Invoke(false, "Already bought."); return; }
             Store.Current.Buy(pack.productId, (ok, why) =>
             {
-                if (ok) progress.AddCrystals(pack.Total);
+                if (ok) Grant(progress, pack);
                 done?.Invoke(ok, why);
             });
+        }
+
+        /// <summary>Everything a paid pack holds, at once, saved once.</summary>
+        public static void Grant(PlayerProgress progress, CrystalOffers.Pack pack)
+        {
+            progress.crystals += Math.Max(0, pack.Total);
+            progress.gold += Math.Max(0, pack.gold);
+            if (pack.cosmetics != null)
+                foreach (string id in pack.cosmetics)
+                    if (!string.IsNullOrEmpty(id) && !progress.owned.Contains(id)) progress.owned.Add(id);
+            if (pack.once && !progress.boughtOnce.Contains(pack.productId)) progress.boughtOnce.Add(pack.productId);
+            if (progress.persist) progress.Save();
         }
 
         /// <summary>Gold for crystals, at the deal's rate.</summary>

@@ -41,6 +41,18 @@ namespace GulagRunners.Game
                 return look;
             }
 
+            if (r.kind == RewardKind.Crate)
+            {
+                // A crate's art is keyed by its id: "crate.strongbox" is drawn with "icon.crate.strongbox".
+                look.icon = art.Get("icon." + r.cosmetic);
+                if (look.icon == null) look.icon = art.Get("icon.chest");
+                string id = r.cosmetic ?? "";
+                look.name = id.Contains("strongbox") ? "STRONGBOX" : id.Substring(id.LastIndexOf('.') + 1).ToUpperInvariant() + " CRATE";
+                look.amount = r.amount > 1 ? "×" + r.amount : "";
+                look.rarity = id.Contains("strongbox") ? 2 : id.Contains("contraband") ? 1 : 0;
+                return look;
+            }
+
             if (r.kind == RewardKind.Gold)
             {
                 look.icon = art.Get(r.amount >= 500 ? "icon.pouch" : "icon.coins");

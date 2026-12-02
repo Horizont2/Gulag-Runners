@@ -91,6 +91,19 @@ namespace GulagRunners.Meta
         [Tooltip("The premium row is unlocked, for good.")]
         public bool hasRoadPremium;
 
+        [Header("Shop")]
+        [Tooltip("Today's deals, rolled once a day and kept, so buying one does not reshuffle the rest.")]
+        public List<string> deals = new List<string>();
+        [Tooltip("The day the deals were rolled (PlayerProgress.Today).")]
+        public int dealsDay = -1;
+        [Tooltip("Crates opened in a row with nothing better than common -- the pity count.")]
+        public int cratesSinceRare;
+        [Tooltip("One-time offers already bought, by product id: the starter pack.")]
+        public List<string> boughtOnce = new List<string>();
+
+        /// <summary>What the last crates opened gave, newest last, for the screen to reveal. Not saved.</summary>
+        [System.NonSerialized] public List<CrateDraw> lastDraws = new List<CrateDraw>();
+
         [Header("History")]
         public int matchesPlayed;
         public int matchesWon;
@@ -181,7 +194,7 @@ namespace GulagRunners.Meta
         /// are the wrong two. Today's progress starts again instead, which is what it does
         /// every morning in any case.
         /// </summary>
-        const int Version = 7;
+        const int Version = 8;
 
         /// <summary>Days of play in a row that earn docs/09's weekly streak.</summary>
         public const int DaysInAStreak = 7;
@@ -427,8 +440,11 @@ namespace GulagRunners.Meta
         /// <summary>Takes one reward off the trophy road.</summary>
         public Claim ClaimRoad(TrophyRoad road, CosmeticCatalogue catalogue, int tier, Lane lane)
         {
+            List<string> crates = new List<string>();
+            lastDraws.Clear();
             Claim done = Road.Take(road, catalogue, tier, lane, bestTrophies, ref roadFree,
-                                   ref roadPremium, hasRoadPremium, ref gold, ref crystals, owned);
+                                   ref roadPremium, hasRoadPremium, ref gold, ref crystals, owned, crates);
+            OpenGiven(road, catalogue, crates);
             if (done == Claim.Claimed && persist) Save();
             return done;
         }
@@ -437,12 +453,15 @@ namespace GulagRunners.Meta
         public int ClaimAllRoad(TrophyRoad road, CosmeticCatalogue catalogue)
         {
             int n = 0;
+            List<string> crates = new List<string>();
+            lastDraws.Clear();
             int count = road != null ? Mathf.Min(road.Count, Road.MaxTiers) : 0;
             for (int i = 0; i < count; i++)
                 foreach (Lane lane in new[] { Lane.Free, Lane.Premium })
                     if (Road.Take(road, catalogue, i, lane, bestTrophies, ref roadFree,
-                                  ref roadPremium, hasRoadPremium, ref gold, ref crystals, owned)
+                                  ref roadPremium, hasRoadPremium, ref gold, ref crystals, owned, crates)
                         == Claim.Claimed) n++;
+            OpenGiven(road, catalogue, crates);
             if (n > 0 && persist) Save();
             return n;
         }
@@ -457,6 +476,98 @@ namespace GulagRunners.Meta
             hasRoadPremium = true;
             if (persist) Save();
             return Claim.Unlocked;
+        }
+
+        /// <summary>Crates the road handed over, opened now. Nothing left to give pays gold instead.</summary>
+        void OpenGiven(TrophyRoad road, CosmeticCatalogue catalogue, List<string> crates)
+        {
+            if (crates.Count == 0) return;
+            System.Random rnd = new System.Random(System.Environment.TickCount ^ matchesPlayed * 31 ^ bestTrophies);
+            foreach (string id in crates)
+            {
+                ShopOffers.Crate crate = road != null && road.offers != null ? road.offers.FindCrate(id) : null;
+                CrateDraw d = Commerce.Draw(catalogue, owned, crate, cratesSinceRare, rnd);
+                if (d.result == Sale.Bought) owned.Add(d.item);
+                else if (d.result == Sale.NothingLeft) gold += GiftValue(crate);
+                lastDraws.Add(d);
+            }
+        }
+
+        /// <summary>What a given crate pays when there is nothing left in it to give.</summary>
+        static int GiftValue(ShopOffers.Crate crate) =>
+            crate == null ? 500 : crate.gold > 0 ? crate.gold : Prices.Legendary / 2;
+
+        // ------------------------------------------------------------------ the shop
+
+        /// <summary>Today's deals: rolled on the first look of the day, then the same all day.</summary>
+        public List<string> TodaysDeals(CosmeticCatalogue catalogue, ShopOffers offers, int today)
+        {
+            if (dealsDay != today || deals == null)
+            {
+                deals = Commerce.RollDeals(catalogue, owned, today, PlayerSeed, offers != null ? offers.dealsPerDay : 6);
+                dealsDay = today;
+                if (persist) Save();
+            }
+            return deals;
+        }
+
+        int PlayerSeed
+        {
+            get
+            {
+                int h = 17;
+                foreach (char c in playerName ?? "") h = h * 31 + c;
+                return h;
+            }
+        }
+
+        /// <summary>Buys deal number `index` of today's at its deal price, and puts it on.</summary>
+        public Sale BuyDeal(CosmeticCatalogue catalogue, ShopOffers offers, int index, int today)
+        {
+            List<string> today_ = TodaysDeals(catalogue, offers, today);
+            if (index < 0 || index >= today_.Count) return Sale.NoSuchOffer;
+            Cosmetic item = catalogue != null ? catalogue.Find(today_[index]) : null;
+            if (item == null) return Sale.NoSuchOffer;
+            if (Wardrobe.Owns(catalogue, owned, item.id)) return Sale.AlreadyOwned;
+            int price = Commerce.DealPrice(item, index == 0, offers);
+            if (gold < price) return Sale.NotEnoughGold;
+            gold -= price;
+            owned.Add(item.id);
+            Wardrobe.Equip(catalogue, owned, equipped, parts, item.id);
+            if (persist) Save();
+            return Sale.Bought;
+        }
+
+        /// <summary>Opens a crate for its gold. The draw is in lastDraws for the reveal.</summary>
+        public CrateDraw OpenCrate(CosmeticCatalogue catalogue, ShopOffers.Crate crate, System.Random rnd = null)
+        {
+            lastDraws.Clear();
+            CrateDraw d = new CrateDraw { result = Sale.NoSuchOffer, crate = crate != null ? crate.id : "" };
+            if (crate == null || crate.gold <= 0) return d;
+            if (gold < crate.gold) { d.result = Sale.NotEnoughGold; return d; }
+            d = Commerce.Draw(catalogue, owned, crate, cratesSinceRare,
+                              rnd ?? new System.Random(System.Environment.TickCount ^ gold));
+            if (d.result != Sale.Bought) return d;
+            gold -= crate.gold;
+            owned.Add(d.item);
+            cratesSinceRare = d.tier == Tier.Common ? cratesSinceRare + 1 : 0;
+            lastDraws.Add(d);
+            if (persist) Save();
+            return d;
+        }
+
+        /// <summary>Buys whatever of a set is not owned yet, for crystals.</summary>
+        public Sale BuyBundle(CosmeticCatalogue catalogue, ShopOffers.Bundle bundle)
+        {
+            if (bundle == null || catalogue == null) return Sale.NoSuchOffer;
+            int price = Commerce.BundlePrice(catalogue, owned, bundle);
+            if (price <= 0) return Sale.AlreadyOwned;
+            if (crystals < price) return Sale.NotEnoughCrystals;
+            crystals -= price;
+            foreach (string id in bundle.items)
+                if (catalogue.Find(id) != null && !Wardrobe.Owns(catalogue, owned, id)) owned.Add(id);
+            if (persist) Save();
+            return Sale.Bought;
         }
 
         public int RoadWaiting(TrophyRoad road) =>
@@ -503,6 +614,10 @@ namespace GulagRunners.Meta
             trophies = bestTrophies = lastTrophyChange = 0;
             roadFree = roadPremium = 0UL;
             hasRoadPremium = false;
+            deals = new List<string>();
+            dealsDay = -1;
+            cratesSinceRare = 0;
+            boughtOnce = new List<string>();
             if (persist) Save();
             saveState = "wiped";
         }
@@ -548,6 +663,10 @@ namespace GulagRunners.Meta
             PlayerPrefs.SetString(Key + "owned", string.Join("|", owned ?? new List<string>()));
             PlayerPrefs.SetString(Key + "worn", string.Join("|", equipped ?? new List<string>()));
             PlayerPrefs.SetString(Key + "parts", string.Join("|", parts ?? new List<string>()));
+            PlayerPrefs.SetString(Key + "deals", string.Join("|", deals ?? new List<string>()));
+            PlayerPrefs.SetInt(Key + "deals.day", dealsDay);
+            PlayerPrefs.SetInt(Key + "crates.pity", cratesSinceRare);
+            PlayerPrefs.SetString(Key + "once", string.Join("|", boughtOnce ?? new List<string>()));
             PlayerPrefs.Save();
 
             saveState = $"saved v{Version}: {gold}g, {matchesPlayed} played, "
@@ -621,6 +740,10 @@ namespace GulagRunners.Meta
             daysInARow = Mathf.Max(0, PlayerPrefs.GetInt(Key + "inarow", daysInARow));
 
             owned = Split(PlayerPrefs.GetString(Key + "owned", ""));
+            deals = Split(PlayerPrefs.GetString(Key + "deals", ""));
+            dealsDay = PlayerPrefs.GetInt(Key + "deals.day", -1);
+            cratesSinceRare = Mathf.Max(0, PlayerPrefs.GetInt(Key + "crates.pity", 0));
+            boughtOnce = Split(PlayerPrefs.GetString(Key + "once", ""));
             equipped = Positional(PlayerPrefs.GetString(Key + "worn", ""));
             parts = Positional(PlayerPrefs.GetString(Key + "parts", ""));
 

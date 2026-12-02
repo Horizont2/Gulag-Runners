@@ -9,6 +9,8 @@ namespace GulagRunners.Meta
         Gold = 0,
         Cosmetic = 1,
         Crystals = 2,
+        /// <summary>A crate from ShopOffers, by id in `cosmetic`; `amount` of them. Opened on the spot.</summary>
+        Crate = 3,
     }
 
     /// <summary>The two rows of the road: one everybody has, one that is unlocked.</summary>
@@ -70,6 +72,9 @@ namespace GulagRunners.Meta
 
         public RoadTier[] tiers = Array.Empty<RoadTier>();
 
+        [Tooltip("Where the road's crates are defined.")]
+        public ShopOffers offers;
+
         public int Count => tiers?.Length ?? 0;
 
         public RoadTier At(int index) =>
@@ -123,7 +128,18 @@ namespace GulagRunners.Meta
         /// </summary>
         public static Claim Take(TrophyRoad road, CosmeticCatalogue catalogue, int tier, Lane lane,
                                  int best, ref ulong free, ref ulong premium, bool hasPremium,
-                                 ref int gold, ref int crystals, List<string> owned)
+                                 ref int gold, ref int crystals, List<string> owned) =>
+            Take(road, catalogue, tier, lane, best, ref free, ref premium, hasPremium, ref gold, ref crystals,
+                 owned, null);
+
+        /// <summary>
+        /// The same, with somewhere to put crates: their ids go into `crates`, once per crate,
+        /// for the caller to open. Without a list a crate is still marked taken -- so a road
+        /// that gives crates must be claimed through PlayerProgress, which opens them.
+        /// </summary>
+        public static Claim Take(TrophyRoad road, CosmeticCatalogue catalogue, int tier, Lane lane,
+                                 int best, ref ulong free, ref ulong premium, bool hasPremium,
+                                 ref int gold, ref int crystals, List<string> owned, List<string> crates)
         {
             Claim can = Check(road, tier, lane, best, free, premium, hasPremium);
             if (can != Claim.Claimed) return can;
@@ -138,6 +154,10 @@ namespace GulagRunners.Meta
                 else if (r.kind == RewardKind.Crystals)
                 {
                     crystals += Math.Max(0, r.amount);
+                }
+                else if (r.kind == RewardKind.Crate)
+                {
+                    for (int i = 0; i < Math.Max(1, r.amount); i++) crates?.Add(r.cosmetic);
                 }
                 else
                 {

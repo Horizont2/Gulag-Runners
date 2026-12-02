@@ -15,6 +15,8 @@ ROAD = os.path.join(GAME, "Shop", "TrophyRoad.asset")
 CAT = os.path.join(GAME, "Shop", "Cosmetics.asset")
 TROPHIES = os.path.join(GAME, "Meta", "Trophies.cs")
 ROAD_CS = os.path.join(GAME, "Meta", "TrophyRoad.cs")
+OFFERS = os.path.join(GAME, "Shop", "ShopOffers.asset")
+PACKS = os.path.join(GAME, "Shop", "CrystalOffers.asset")
 
 PRICES = {0: 800, 1: 1600, 2: 3000}       # Prices.Common / Rare / Legendary
 GOLD_PER_CRYSTAL = 10                     # the treasury's 1000 gold for 100 crystals
@@ -37,6 +39,28 @@ def catalogue():
             problems.append(f"catalogue: '{item['id']}' is listed twice")
         items[item["id"]] = item
     return items
+
+
+def crates():
+    """Crate id -> what one is worth in gold: its odds against the price of each tier."""
+    if not os.path.exists(OFFERS):
+        return {}
+    text = open(OFFERS, encoding="utf-8").read()
+    out = {}
+    for block in re.split(r"\n  - id: ", text.split("  bundles:")[0])[1:]:
+        cid = block.split("\n")[0].strip()
+        odds = [int(re.search(r"    %s: (\d+)" % k, block).group(1)) for k in ("common", "rare", "legendary")]
+        total = max(1, sum(odds))
+        out[cid] = sum(o * PRICES[i] for i, o in enumerate(odds)) / total
+    return out
+
+
+def pack_items():
+    """Cosmetics a paid pack hands over: allowed to be found nowhere on the road."""
+    if not os.path.exists(PACKS):
+        return set()
+    lists = re.findall(r"    cosmetics:\n((?:    - \S+\n)+)", open(PACKS, encoding="utf-8").read())
+    return set(re.findall(r"    - (\S+)", "".join(lists)))
 
 
 def road():
@@ -80,8 +104,16 @@ def main():
 
     given, gold, value = {}, {"free": 0, "premium": 0}, {"free": 0, "premium": 0}
     crystals = {"free": 0, "premium": 0}
+    boxes, boxed = crates(), {"free": 0, "premium": 0}
     for t, lanes in tiers:
         for lane, (kind, amount, cosmetic, more) in lanes.items():
+            if kind == 3:
+                if cosmetic not in boxes:
+                    problems.append(f"tier {t} {lane}: crate '{cosmetic}' is not in ShopOffers")
+                    continue
+                boxed[lane] += max(1, amount)
+                value[lane] += boxes[cosmetic] * max(1, amount)
+                continue
             if kind == 2:
                 if amount <= 0:
                     problems.append(f"tier {t} {lane}: a crystal reward of {amount}")
@@ -106,8 +138,9 @@ def main():
                 value[lane] += PRICES[int(items[cid]["tier"])]
 
     earned = [i for i, it in items.items() if it.get("earned") == "1"]
+    packed = pack_items()
     for cid in earned:
-        if cid not in given:
+        if cid not in given and cid not in packed:
             problems.append(f"'{cid}' is road-only and nowhere on the road -- nobody can get it")
         if items[cid].get("isDefault") == "1":
             problems.append(f"'{cid}' is both road-only and a default")
@@ -130,8 +163,9 @@ def main():
 
     notes.append(f"{len(tiers)} tiers to {marks[-1] if marks else '-'}, {len(given)} cosmetics "
                  f"({len(earned)} road-only), gold {gold['free']}/{gold['premium']}, crystals "
-                 f"{crystals['free']}/{crystals['premium']} (free/premium), pass {price} crystals, "
-                 f"premium worth {value['premium']} gold")
+                 f"{crystals['free']}/{crystals['premium']} (free/premium), crates {boxed['free']}/{boxed['premium']}, "
+                 f"pass {price} crystals, "
+                 f"premium worth {value['premium']:.0f} gold, free worth {value['free']:.0f}")
     for n in notes:
         print("  note: " + n)
     for p in problems:

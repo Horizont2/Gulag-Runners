@@ -46,7 +46,7 @@ namespace GulagRunners.GameEditor
                 HudView view = Object.FindFirstObjectByType<HudView>(FindObjectsInactive.Include);
                 if (view == null) continue;
                 Controls(view);
-                Result(view.transform, art);
+                Result(view, art);
                 Save(scene);
                 done.Add(scene.name);
             }
@@ -100,90 +100,196 @@ namespace GulagRunners.GameEditor
 
         // ------------------------------------------------------------------ the result screen
 
-        static void Result(Transform hud, UiArt art)
+        /// <summary>
+        /// The result panel's content, rebuilt: MatchResultView stays where it is (NetMatch
+        /// and the recorder hold it), everything under it is replaced by the animated screen.
+        /// </summary>
+        static void Result(HudView hud, UiArt art)
         {
-            Transform result = hud.Find("Result");
-            if (result == null) return;
-
-            Color text = art.Colour("text", Color.white);
-            foreach (Image img in result.GetComponentsInChildren<Image>(true))
+            MatchResultView rv = Object.FindFirstObjectByType<MatchResultView>(FindObjectsInactive.Include);
+            if (rv == null)
             {
-                switch (img.name)
-                {
-                    case "Dimmer":
-                        img.sprite = null;
-                        img.color = new Color(0.03f, 0.035f, 0.05f, 0.82f);
-                        break;
-                    case "Plate":
-                        Sliced(img, art.Get("panel"));
-                        break;
-                    case "Banner":
-                        img.gameObject.SetActive(false);
-                        break;
-                    case "Divider":
-                        img.sprite = null;
-                        img.color = new Color(1f, 1f, 1f, 0.08f);
-                        break;
-                    case "Gold mark":
-                        Picture(img, art.Get("icon.coins"));
-                        break;
-                    case "League mark":
-                        img.gameObject.SetActive(false);
-                        break;
-                }
-                if (img.name.StartsWith("Button / "))
-                {
-                    bool primary = img.name.EndsWith("Rematch");
-                    Sliced(img, art.Get(primary ? "btn.primary" : "btn.secondary"));
-                    img.color = Color.white;
-                    foreach (TMP_Text t in img.GetComponentsInChildren<TMP_Text>(true))
-                        t.color = primary ? art.Colour("amberInk", Color.black) : text;
-                }
+                ResultBuilder.Build(null);
+                rv = Object.FindFirstObjectByType<MatchResultView>(FindObjectsInactive.Include);
             }
-            foreach (TMP_Text t in result.GetComponentsInChildren<TMP_Text>(true))
+            if (rv == null) return;
+
+            Transform root = rv.transform;
+            for (int i = root.childCount - 1; i >= 0; i--) Object.DestroyImmediate(root.GetChild(i).gameObject);
+            Clean(rv.HeadlineChanged);
+            Clean(rv.ScoreChanged);
+            Clean(rv.Shown);
+            Clean(rv.Hidden);
+            MatchRecorder rec = Object.FindFirstObjectByType<MatchRecorder>(FindObjectsInactive.Include);
+            if (rec != null) { Clean(rec.GoldChanged); Clean(rec.LeagueChanged); }
+            Fill((RectTransform)root);
+
+            ResultScreen screen = root.GetComponent<ResultScreen>();
+            if (screen == null) screen = root.gameObject.AddComponent<ResultScreen>();
+            screen.art = art;
+            screen.match = rv.match != null ? rv.match : Object.FindFirstObjectByType<MatchState>(FindObjectsInactive.Include);
+            screen.recorder = rec;
+            screen.road = AssetDatabase.LoadAssetAtPath<GulagRunners.Meta.TrophyRoad>("Assets/_Game/Shop/TrophyRoad.asset");
+
+            RectTransform frame = Fill(Rect("Screen", root));
+            screen.group = frame.gameObject.AddComponent<CanvasGroup>();
+            Image dim = Img("Dim", frame, null, new Color(0.02f, 0.025f, 0.03f, 0.88f), true);
+            Fill(dim.rectTransform);
+            Button skip = Press(dim.gameObject, dim);
+            skip.transition = Selectable.Transition.None;
+            Object.DestroyImmediate(dim.GetComponent<UiPress>());
+            Wire(skip, screen.Skip);
+            Image vig = Img("Vignette", frame, art.Get("vignette"));
+            Fill(vig.rectTransform);
+            RectTransform shake = Fill(Rect("Shake", frame));
+            screen.shake = shake;
+
+            // ---- the stamp and the score
+            screen.stamp = Pic("Stamp", shake, art.Get("stamp.victory"));
+            Pin(screen.stamp.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(680f, 210f));
+            screen.score = Txt("Score", shake, "2 — 1", art.display, 76, art.Colour("text", Color.white), TextAlignmentOptions.Center, false);
+            Pin(screen.score.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -246f), new Vector2(300f, 84f));
+            screen.youName = Txt("You", shake, "You", art.display, 34, art.Colour("text", Color.white), TextAlignmentOptions.Right, false);
+            RectTransform yn = Pin(screen.youName.rectTransform, new Vector2(0.5f, 1f), new Vector2(-170f, -258f), new Vector2(560f, 46f));
+            yn.pivot = new Vector2(1f, 1f);
+            screen.themName = Txt("Them", shake, "Them", art.display, 34, art.Colour("muted", Color.grey), TextAlignmentOptions.Left, false);
+            RectTransform tn = Pin(screen.themName.rectTransform, new Vector2(0.5f, 1f), new Vector2(170f, -258f), new Vector2(560f, 46f));
+            tn.pivot = new Vector2(0f, 1f);
+            screen.youPips = Pips(shake, art, "You marks", -170f, true);
+            screen.themPips = Pips(shake, art, "Their marks", 170f, false);
+
+            // ---- the trophies
+            RectTransform tb = Block(shake, "Trophies", new Vector2(-330f, -70f), out RectTransform ti);
+            screen.trophyBlock = tb;
+            Fill(Img("Plate", ti, art.Get("panel")).rectTransform);
+            screen.rank = Pic("Rank", ti, art.Get("rank.silver"));
+            At(screen.rank.rectTransform, 24, 40, 150, 150);
+            At(Txt("Caption", ti, "Trophies", art.bold, 16, art.Colour("faint", Color.grey), TextAlignmentOptions.Left).rectTransform, 196, 14, 300, 22);
+            screen.rankName = Txt("Rank name", ti, "Silver II", art.display, 32, art.Colour("text", Color.white), TextAlignmentOptions.Left);
+            At(screen.rankName.rectTransform, 196, 34, 400, 42);
+            At(Pic("Cup", ti, art.Get("icon.cup")).rectTransform, 196, 86, 44, 44);
+            screen.trophies = Txt("Count", ti, "0", art.display, 52, art.Colour("amber", Color.white), TextAlignmentOptions.Left, false);
+            At(screen.trophies.rectTransform, 248, 76, 220, 62);
+            screen.delta = Txt("Change", ti, "+0", art.display, 40, art.Colour("claimed", Color.green), TextAlignmentOptions.Right, false);
+            At(screen.delta.rectTransform, 430, 82, 166, 50);
+            Image track = Img("Bar", ti, art.Get("track"));
+            At(track.rectTransform, 196, 160, 400, 18);
+            RectTransform inner = Fill(Rect("Inner", track.rectTransform), 2, 2, 2, 2);
+            Image fill = Img("Fill", inner, art.Get("fill"));
+            RectTransform fr = fill.rectTransform;
+            fr.anchorMin = Vector2.zero;
+            fr.anchorMax = new Vector2(0.4f, 1f);
+            fr.offsetMin = fr.offsetMax = Vector2.zero;
+            screen.rankFill = fr;
+            screen.toNext = Txt("Next", ti, "", art.bold, 18, art.Colour("muted", Color.grey), TextAlignmentOptions.Left);
+            At(screen.toNext.rectTransform, 196, 186, 400, 26);
+            screen.rankStamp = Pic("Rank stamp", ti, art.Get("stamp.rankup"));
+            At(screen.rankStamp.rectTransform, 250, 206, 340, 110);
+            screen.rankStamp.gameObject.SetActive(false);
+
+            // ---- the gold
+            RectTransform gb = Block(shake, "Gold", new Vector2(330f, -70f), out RectTransform gi);
+            screen.goldBlock = gb;
+            Fill(Img("Plate", gi, art.Get("panel")).rectTransform);
+            At(Pic("Coin", gi, art.Get("icon.coins")).rectTransform, 24, 16, 34, 34);
+            At(Txt("Header", gi, "Gold earned", art.display, 26, art.Colour("amber", Color.white), TextAlignmentOptions.Left).rectTransform, 66, 14, 300, 36);
+            screen.contracts = Txt("Contracts", gi, "Contracts 0/3", art.bold, 17, art.Colour("muted", Color.grey), TextAlignmentOptions.Right);
+            At(screen.contracts.rectTransform, 340, 20, 256, 26);
+            RectTransform list = At(Rect("Rows", gi), 24, 58, 572, 200);
+            VerticalLayoutGroup v = list.gameObject.AddComponent<VerticalLayoutGroup>();
+            v.childControlWidth = v.childControlHeight = true;
+            v.childForceExpandWidth = true;
+            v.childForceExpandHeight = false;
+            v.spacing = 2f;
+            screen.rows = new RectTransform[5];
+            screen.rowLabel = new TMP_Text[5];
+            screen.rowAmount = new TMP_Text[5];
+            for (int i = 0; i < 5; i++)
             {
-                bool big = t.name == "Headline" || t.name == "Score" || t.transform.parent.name.StartsWith("Button / ");
-                if (big ? art.display != null : art.bold != null) t.font = big ? art.display : art.bold;
+                RectTransform row = Rect($"Row {i + 1}", list);
+                row.gameObject.AddComponent<CanvasGroup>();
+                LayoutElement le = row.gameObject.AddComponent<LayoutElement>();
+                le.preferredHeight = 38f;
+                RectTransform ri = Fill(Rect("Inner", row));
+                screen.rowLabel[i] = Txt("Label", ri, "Match", art.bold, 22, art.Colour("text", Color.white), TextAlignmentOptions.Left);
+                Fill(screen.rowLabel[i].rectTransform, 0, 0, 160, 0);
+                Image coin = Pic("Coin", ri, art.Get("icon.coins"));
+                Pin(coin.rectTransform, new Vector2(1f, 0.5f), new Vector2(-118f, 0f), new Vector2(28f, 28f));
+                screen.rowAmount[i] = Txt("Amount", ri, "+0", art.display, 26, art.Colour("amber", Color.white), TextAlignmentOptions.Right, false);
+                Pin(screen.rowAmount[i].rectTransform, new Vector2(1f, 0.5f), Vector2.zero, new Vector2(110f, 36f));
+                screen.rows[i] = row;
             }
+            At(Img("Rule", gi, null, new Color(1f, 1f, 1f, 0.1f)).rectTransform, 24, 260, 572, 2);
+            At(Txt("Total label", gi, "Total", art.display, 24, art.Colour("text", Color.white), TextAlignmentOptions.Left).rectTransform, 24, 264, 200, 32);
+            At(Pic("Coin", gi, art.Get("icon.coins")).rectTransform, 424, 266, 30, 30);
+            screen.total = Txt("Total", gi, "0", art.display, 32, art.Colour("amber", Color.white), TextAlignmentOptions.Right, false);
+            At(screen.total.rectTransform, 460, 260, 136, 38);
 
-            Transform league = FindDeep(result, "League");
-            Transform oldBlock = result.Find("Trophies");
-            if (oldBlock != null) Object.DestroyImmediate(oldBlock.gameObject);
-            if (league == null) return;
-            league.gameObject.SetActive(false);
+            // ---- the trophy road, and the way out
+            Image nudge = Img("Road nudge", shake, art.Get("tag.paper"));
+            Pin(nudge.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 150f), new Vector2(660f, 46f));
+            nudge.rectTransform.localEulerAngles = new Vector3(0f, 0f, -1.5f);
+            screen.roadText = Txt("Label", nudge.transform, "", art.bold, 20, art.Colour("ink", Color.black));
+            Fill(screen.roadText.rectTransform, 0, 0, 0, 2);
+            screen.roadNudge = nudge.gameObject;
 
-            RectTransform lr = (RectTransform)league;
-            RectTransform block = Rect("Trophies", result);
-            block.anchorMin = lr.anchorMin;
-            block.anchorMax = lr.anchorMax;
-            block.pivot = lr.pivot;
-            block.anchoredPosition = lr.anchoredPosition + new Vector2(0f, 6f);
-            block.sizeDelta = new Vector2(Mathf.Max(lr.sizeDelta.x, 600f), 64f);
+            RectTransform buttons = Pin(Rect("Buttons", shake), new Vector2(0.5f, 0f), new Vector2(0f, 36f), new Vector2(720f, 96f));
+            buttons.gameObject.AddComponent<CanvasGroup>();
+            screen.buttons = buttons;
+            Button rematch = Btn("Rematch", buttons, art, "btn.primary", "Rematch", 34, art.Colour("amberInk", Color.black));
+            At((RectTransform)rematch.transform, 0, 0, 390, 96);
+            Wire(rematch, rv.Rematch);
+            Button menu = Btn("Menu", buttons, art, "btn.secondary", "Menu", 30, art.Colour("text", Color.white));
+            At((RectTransform)menu.transform, 410, 0, 310, 96);
+            Wire(menu, rv.ToMenu);
 
-            TrophyResult tr = block.gameObject.AddComponent<TrophyResult>();
-            tr.art = art;
-            tr.rank = Pic("Rank", block, art.Get("rank.silver"));
-            Pin(tr.rank.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-230f, 0f), new Vector2(64f, 64f));
-            tr.count = Txt("Count", block, "0", art.display, 44, art.Colour("amber", Color.white), TextAlignmentOptions.Left, false);
-            Pin(tr.count.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-90f, 2f), new Vector2(200f, 60f));
-            Image cup = Pic("Cup", block, art.Get("icon.cup"));
-            Pin(cup.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-170f, 0f), new Vector2(40f, 40f));
-            tr.change = Txt("Change", block, "+0", art.display, 32, art.Colour("claimed", Color.green), TextAlignmentOptions.Left, false);
-            Pin(tr.change.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(60f, 0f), new Vector2(140f, 50f));
-            tr.rankName = Txt("Rank name", block, "Silver", art.bold, 24, art.Colour("muted", Color.grey), TextAlignmentOptions.Left);
-            Pin(tr.rankName.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(200f, 0f), new Vector2(220f, 40f));
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(rv.Shown, screen.Play);
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(rv.Hidden, screen.Hide);
+            if (rec != null) UnityEditor.Events.UnityEventTools.AddPersistentListener(rv.Hidden, rec.Rearm);
+            rv.panel = root.gameObject;
+            EditorUtility.SetDirty(rv);
+            EditorUtility.SetDirty(screen);
+            root.gameObject.SetActive(false);
+        }
 
-            Image stamp = Img("Rank stamp", block, null);
-            stamp.color = new Color(0f, 0f, 0f, 0f);
-            Pin(stamp.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 96f), new Vector2(360f, 90f));
-            stamp.rectTransform.localEulerAngles = new Vector3(0f, 0f, -8f);
-            tr.stampText = Txt("Label", stamp.transform, "Rank up", art.display, 64, art.Colour("danger", Color.red));
-            Fill(tr.stampText.rectTransform);
-            ((TextMeshProUGUI)tr.stampText).outlineWidth = 0.12f;
-            ((TextMeshProUGUI)tr.stampText).outlineColor = new Color32(20, 8, 4, 255);
-            tr.stamp = stamp.rectTransform;
-            stamp.gameObject.SetActive(false);
-            EditorUtility.SetDirty(tr);
+        /// <summary>A block that slides: a CanvasGroup on the outside, everything inside "Inner".</summary>
+        static RectTransform Block(RectTransform parent, string name, Vector2 at, out RectTransform inner)
+        {
+            RectTransform b = Pin(Rect(name, parent), new Vector2(0.5f, 0.5f), at, new Vector2(620f, 300f));
+            b.gameObject.AddComponent<CanvasGroup>();
+            inner = Fill(Rect("Inner", b));
+            return b;
+        }
+
+        static Image[] Pips(RectTransform parent, UiArt art, string name, float x, bool mine)
+        {
+            RectTransform row = Pin(Rect(name, parent), new Vector2(0.5f, 1f), new Vector2(x, -308f), new Vector2(5 * 40f, 36f));
+            row.pivot = new Vector2(mine ? 1f : 0f, 1f);
+            HorizontalLayoutGroup h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            h.childAlignment = mine ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
+            h.spacing = 6f;
+            h.childControlWidth = h.childControlHeight = false;
+            h.reverseArrangement = mine;
+            Image[] pips = new Image[5];
+            for (int i = 0; i < 5; i++)
+            {
+                pips[i] = Img($"Mark {i + 1}", row, art.Get("dot.locked"));
+                pips[i].type = Image.Type.Simple;
+                pips[i].rectTransform.sizeDelta = new Vector2(34f, 34f);
+            }
+            return pips;
+        }
+
+        /// <summary>Takes off listeners whose target is gone or is one of the old labels.</summary>
+        static void Clean(UnityEngine.Events.UnityEventBase ev)
+        {
+            if (ev == null) return;
+            for (int i = ev.GetPersistentEventCount() - 1; i >= 0; i--)
+            {
+                Object target = ev.GetPersistentTarget(i);
+                if (target == null || target is MenuLabel || target is ResultScreen || target is MatchRecorder)
+                    UnityEditor.Events.UnityEventTools.RemovePersistentListener(ev, i);
+            }
         }
 
         static void Sliced(Image img, Sprite s)

@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e4b2c7d1a3f4b6e8c0d2f4a6b8c0e13, type: 3}
+  m_Name: ShopOffers
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Meta.ShopOffers
+  crates:
+  - id: crate.cell
+    shown: CELL CRATE
+    art: icon.crate.cell
+    gold: 750
+    common: 85
+    rare: 13
+    legendary: 2
+    pity: 10
+  - id: crate.contraband
+    shown: CONTRABAND CRATE
+    art: icon.crate.contraband
+    gold: 1500
+    common: 0
+    rare: 85
+    legendary: 15
+    pity: 0
+  - id: crate.strongbox
+    shown: WARDEN'S STRONGBOX
+    art: icon.crate.strongbox
+    gold: 0
+    common: 0
+    rare: 0
+    legendary: 100
+    pity: 0
+  bundles:
+  - id: set.yarddog
+    shown: YARD DOG
+    art: plate.banner.stripes
+    items:
+    - plate.banner.stripes
+    - plate.frame.chain
+    - plate.title.lifer
+    - plate.ink.sodium
+    crystals: 220
+  - id: set.nightshift
+    shown: NIGHT SHIFT
+    art: plate.banner.brick
+    items:
+    - runner.nightshift
+    - weapon.blued
+    - plate.banner.brick
+    - plate.badge.prisoner
+    crystals: 450
+  - id: set.wanted
+    shown: MOST WANTED
+    art: plate.banner.wanted
+    items:
+    - plate.banner.wanted
+    - plate.frame.barbed
+    - plate.title.ghost
+    - plate.ink.ivory
+    - plate.badge.handcuffs
+    crystals: 640
+  dealsPerDay: 6
+  dealDiscount: 20
+  featuredDiscount: 40

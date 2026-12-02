@@ -121,8 +121,8 @@ namespace GulagRunners.Game
 
         public void OpenShop() => Shop(0, -1);
         public void OpenInventory() => Shop(1, -1);
-        public void OpenTreasury() => Shop(0, CosmeticCatalogue.Slots.Length);
-        public void OpenPlates() => Shop(1, System.Array.IndexOf(CosmeticCatalogue.Slots, Slot.Plate));
+        public void OpenTreasury() => Shop(0, CosmeticCatalogue.Slots.Length + 1);
+        public void OpenPlates() => Shop(1, System.Array.IndexOf(CosmeticCatalogue.Slots, Slot.Plate) + 1);
 
         public void OpenContracts()
         {

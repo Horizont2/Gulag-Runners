@@ -18,6 +18,8 @@ namespace GulagRunners.Game
         public TrophyRoad road;
         public CosmeticCatalogue catalogue;
         public UiArt art;
+        [Tooltip("Plays the road's crates as they are opened. Optional.")]
+        public CrateReveal reveal;
         [Tooltip("Found at runtime when empty.")]
         public PlayerProgress progress;
 
@@ -197,8 +199,10 @@ namespace GulagRunners.Game
                     {
                         Say(r != null && r.kind == RewardKind.Gold ? $"+{r.amount:N0} GOLD"
                             : r != null && r.kind == RewardKind.Crystals ? $"+{r.amount:N0} CRYSTALS"
+                            : r != null && r.kind == RewardKind.Crate ? "OPENING " + RewardArt.Look(r, catalogue, art).name
                             : "NEW: " + RewardArt.Look(r, catalogue, art).name);
                         StartCoroutine(Pop(card.transform));
+                        if (reveal != null) reveal.Show(p.lastDraws);
                     }
                     break;
                 case RewardCardView.State.NeedsPremium:
@@ -217,6 +221,7 @@ namespace GulagRunners.Game
             if (p == null) return;
             int n = p.ClaimAllRoad(road, catalogue);
             if (n > 0) Say($"{n} REWARDS CLAIMED");
+            if (reveal != null) reveal.Show(p.lastDraws);
             Refresh();
         }
 

@@ -215,6 +215,7 @@ namespace UnityEngine.UI
         public bool childForceExpandHeight;
         public bool childControlWidth;
         public bool childControlHeight;
+        public bool reverseArrangement;
     }
 
     public class HorizontalLayoutGroup : HorizontalOrVerticalLayoutGroup { }
