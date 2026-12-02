@@ -297,6 +297,38 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: f9962b1264580e74a936c714ea7d9b30, type: 3}
   - key: loading.Arena_Sawmill
     sprite: {fileID: 21300000, guid: 66865f76d3b0adc4c9f913b9912452bd, type: 3}
+  - key: stamp.done
+    sprite: {fileID: 21300000, guid: cbb5b979036ad3e48b30ca72b7ef1d05, type: 3}
+  - key: glyph.arrow-right
+    sprite: {fileID: 21300000, guid: 60cca5ddb7910464c82f26cb10bff8fb, type: 3}
+  - key: icon.person
+    sprite: {fileID: 21300000, guid: 25c85699f8db132458544c147b2dec26, type: 3}
+  - key: icon.histogram
+    sprite: {fileID: 21300000, guid: 91d21e76c2230f4419b95e3345075fd5, type: 3}
+  - key: icon.medal
+    sprite: {fileID: 21300000, guid: d7cb78de5b5c63742b9481fe4bbd195e, type: 3}
+  - key: icon.calendar
+    sprite: {fileID: 21300000, guid: 513129f598f493948a7ad382f0e2cf49, type: 3}
+  - key: icon.stopwatch
+    sprite: {fileID: 21300000, guid: 1b3210f06741bd24faeec1555d168378, type: 3}
+  - key: icon.contract
+    sprite: {fileID: 21300000, guid: 207da78fed53ff7468f02cede6582a60, type: 3}
+  - key: hud/icon/coif
+    sprite: {fileID: 21300000, guid: e8af04edee46c7f4eaafe07400a27777, type: 3}
+  - key: hud/icon/great-helm
+    sprite: {fileID: 21300000, guid: dc4aefe9aabcbc4468ff2064b1091cf0, type: 3}
+  - key: hud/icon/chainmail
+    sprite: {fileID: 21300000, guid: cf8bc8f1c7265f942bdb3ebcbc40e0be, type: 3}
+  - key: hud/icon/plate
+    sprite: {fileID: 21300000, guid: 8ce98daa51b692f40ad33b280a018f53, type: 3}
+  - key: hud/icon/club
+    sprite: {fileID: 21300000, guid: 63a274ac86e61bb45980c7f11fea544e, type: 3}
+  - key: hud/icon/sword
+    sprite: {fileID: 21300000, guid: c28f0a8e68754e24d9532244b410c030, type: 3}
+  - key: hud/icon/belt
+    sprite: {fileID: 21300000, guid: 3d813a3acf863f849af2a951ad6c1340, type: 3}
+  - key: hud/icon/bandage
+    sprite: {fileID: 21300000, guid: 88bcb197a46f0a748a71b1bfd514cc09, type: 3}
   colours:
   - key: text
     colour: {r: 0.9254902, g: 0.90588236, b: 0.85490197, a: 1}
