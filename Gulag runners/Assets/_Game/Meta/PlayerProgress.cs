@@ -78,6 +78,9 @@ namespace GulagRunners.Meta
         [Tooltip("What the last ranked match did to the trophies, for the result screen.")]
         public int lastTrophyChange;
 
+        /// <summary>Whether the last match recorded counted for the ladder. Not saved.</summary>
+        [System.NonSerialized] public bool lastWasRanked;
+
         [Header("Trophy road")]
         [Tooltip("Free-row rewards taken: tier n is bit n.")]
         public ulong roadFree;
@@ -260,6 +263,11 @@ namespace GulagRunners.Meta
         public Reward RecordMatch(Rating opponent, int today, in MatchFacts facts)
         {
             bool firstToday = today != lastPlayedDay;
+
+            // What this match did to the ladder, for the result screen. A bot match moves
+            // nothing, and must not show the previous match's change as its own.
+            lastTrophyChange = 0;
+            lastWasRanked = !facts.AgainstBot;
 
             // docs/09 keeps bots out of the ladder, and not only the first five of them.
             // Matches 1-5 are bots "чесно підписані «ТРЕНУВАННЯ»", and a match labelled

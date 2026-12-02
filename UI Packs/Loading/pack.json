@@ -1,0 +1,70 @@
+{
+  "name": "Loading",
+  "kind": "loading",
+  "version": 1,
+  "scene": "Assets/Scenes/Menu.unity",
+  "fonts": [],
+  "colors": [],
+  "sprites": [
+    {
+      "key": "loading.Arena_Egypt",
+      "file": "sprites/loading.Arena_Egypt.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "loading.Arena_Forest",
+      "file": "sprites/loading.Arena_Forest.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "loading.Arena_Mine",
+      "file": "sprites/loading.Arena_Mine.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "loading.Arena_Nordic fortress",
+      "file": "sprites/loading.Arena_Nordic fortress.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "loading.Arena_Pirates",
+      "file": "sprites/loading.Arena_Pirates.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "loading.Arena_Sawmill",
+      "file": "sprites/loading.Arena_Sawmill.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

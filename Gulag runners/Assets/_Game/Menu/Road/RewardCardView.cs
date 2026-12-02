@@ -65,7 +65,9 @@ namespace GulagRunners.Game
             rarity.SetActive(look.rarity >= 0);
             if (look.rarity >= 0)
             {
-                rarityPill.color = RewardArt.RarityColour(look.rarity, art);
+                Color tone = RewardArt.RarityColour(look.rarity, art);
+                rarityPill.color = tone;
+                rarityText.color = tone;
                 rarityText.text = ((Tier)look.rarity).ToString().ToUpperInvariant();
             }
 
@@ -78,7 +80,7 @@ namespace GulagRunners.Game
             lockBadge.SetActive(state == State.NotReached || state == State.NeedsPremium);
 
             // What is already taken, and what is not yet within reach, step back.
-            float a = state == State.Claimed ? 0.45f : state == State.NotReached ? 0.6f : 1f;
+            float a = state == State.Claimed ? 0.3f : state == State.NotReached ? 0.6f : 1f;
             Color c = icon.color; c.a = a * look.iconTint.a; icon.color = c;
             Color o = overlay.color; o.a = a; overlay.color = o;
             Color b = bigText.color; b.a = a; bigText.color = b;

@@ -20,14 +20,23 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 GAME = os.path.join(ROOT, "Gulag runners", "Assets", "_Game")
-PACKS = {
-    "TrophyRoad": [
-        os.path.join(GAME, "Editor", "TrophyRoadBuilder.cs"),
-        os.path.join(GAME, "Menu", "Road", "TrophyRoadScreen.cs"),
-        os.path.join(GAME, "Menu", "Road", "RewardArt.cs"),
-        os.path.join(GAME, "Menu", "Road", "NameplateView.cs"),
-    ],
-}
+# Every screen reads one shared UiArt that all the packs fill, so what a screen asks for has to
+# be in SOME pack -- Core, mostly. The screens and the code that looks art up at runtime:
+SOURCES = [os.path.join(GAME, *p) for p in [
+    ("Editor", "UiPackInstaller.cs"), ("Editor", "TrophyRoadBuilder.cs"), ("Editor", "SettingsBuilder.cs"),
+    ("Editor", "LoadingBuilder.cs"), ("Editor", "ShopScreenBuilder.cs"), ("Editor", "MainMenuBuilder.cs"),
+    ("Editor", "HudSkin.cs"),
+    ("Menu", "Road", "TrophyRoadScreen.cs"), ("Menu", "Road", "RewardArt.cs"), ("Menu", "Road", "NameplateView.cs"),
+    ("Menu", "Road", "RewardCardView.cs"), ("Menu", "SettingsScreen.cs"), ("Menu", "LoadingScreen.cs"),
+    ("Menu", "ShopScreen.cs"), ("Menu", "ShopCardView.cs"), ("Menu", "MainMenuScreen.cs"),
+    ("Presentation", "TrophyResult.cs"),
+]]
+PACK_NAMES = ["Core", "Hud", "Loading", "Settings", "TrophyRoad", "Shop", "MainMenu"]
+ARENAS = ["Arena_Egypt", "Arena_Forest", "Arena_Mine", "Arena_Nordic fortress", "Arena_Pirates", "Arena_Sawmill"]
+HUD_KEYS = ["hud/slot/frame", "hud/slot/frame-dashed", "hud/slot/glow", "hud/slot/swap-arrow", "hud/bar/frame",
+            "hud/bar/fill", "hud/pip", "hud/button/ring-154", "hud/button/ring-130", "hud/button/ring-101",
+            "hud/button/glyph-block", "hud/button/glyph-action", "hud/button/glyph-jump", "hud/joystick/ring",
+            "hud/joystick/knob"]
 RANKS = ["bronze", "silver", "gold", "platinum", "diamond", "master", "grandmaster", "champion"]
 
 problems = []
@@ -47,62 +56,89 @@ def catalogue():
     return items
 
 
+def calls(src, name):
+    """The string literals anywhere inside the arguments of every call to `name`, so that
+    S(on ? "seg.on" : "seg.off") asks for both."""
+    out = set()
+    for m in re.finditer(r"\b%s\(" % name, src):
+        depth, i = 1, m.end()
+        while i < len(src) and depth:
+            depth += {"(": 1, ")": -1}.get(src[i], 0)
+            i += 1
+        out |= set(re.findall(r'"([\w.\-/]+)"', src[m.end():i - 1]))
+    return out
+
+
 def asked(sources):
     keys, colours = set(), set()
     for path in sources:
         src = open(path, encoding="utf-8").read()
         src = re.sub(r"^\s*//.*$", "", src, flags=re.M)      # a key named in a comment is not asked for
-        keys |= set(re.findall(r'\bS\("([\w.\-]+)"\)', src))
-        keys |= set(re.findall(r'\.Get\("([\w.\-]+)"\)', src))
-        keys |= {k for k in re.findall(r'"((?:dot|icon|rank|plate|glyph|btn|card|tile)\.[\w.\-]+)"', src)}
-        colours |= set(re.findall(r'\bC\("(\w+)"\)', src))
-        colours |= set(re.findall(r'Colour\("(\w+)"', src))
+        keys |= calls(src, "S") | calls(src, "Get")
+        keys |= set(re.findall(r'"((?:dot|icon|rank|plate|glyph|btn|card|tile|seg|switch|tag|shade|bg)\.[\w.\-]+)"', src))
+        colours |= calls(src, "C") | calls(src, "Colour")
+    keys = {k for k in keys if re.match(r"^[a-z]", k) and k not in ("loading.",)}
+    colours = {c for c in colours if re.match(r"^[a-z]\w*$", c)}
     return keys, colours
 
 
 def main():
-    print("ui_pack_check: every pack has what its screen asks for")
+    print("ui_pack_check: the packs together have everything the screens ask for")
     items = catalogue()
-    for name, sources in PACKS.items():
+    have, tones, fonts = {}, set(), []
+    for name in PACK_NAMES:
         folder = os.path.join(ROOT, "UI Packs", name)
         manifest = os.path.join(folder, "pack.json")
         if not os.path.exists(manifest):
             problems.append(f"{name}: no pack.json -- run docs/refs/build_ui_pack.py")
             continue
         pack = json.load(open(manifest))
-        have = {s["key"]: s for s in pack["sprites"]}
-        tones = {c["key"] for c in pack.get("colors", [])}
-
-        keys, colours = asked(sources)
-        keys |= {"rank." + r for r in RANKS}
-        for it in items:
-            if it.get("slot") != "3":
-                continue
-            part = it.get("platePart", "0")
-            if part in ("0", "1"):
-                keys.add(it.get("applies") or it["id"])
-            if part == "4" and it.get("isDefault") != "1":
-                keys.add("icon." + it["id"].rsplit(".", 1)[-1])
-        keys = {k for k in keys if not k.endswith(".")}
-
-        for k in sorted(keys - set(have)):
-            problems.append(f"{name}: asks for sprite '{k}' and the pack has none -- a white square")
-        for c in sorted(colours - tones):
-            problems.append(f"{name}: asks for colour '{c}' and the pack has none")
-
-        for key, s in have.items():
-            path = os.path.join(folder, s["file"])
-            if not os.path.exists(path):
-                problems.append(f"{name}: {s['file']} is listed and missing")
-                continue
-            w, h = Image.open(path).size
-            b = s.get("border") or [0, 0, 0, 0]
-            if len(b) != 4 or b[0] + b[2] >= w or b[1] + b[3] >= h:
-                problems.append(f"{name}: '{key}' is {w}x{h} with a 9-slice border {b} that does not fit")
+        if pack.get("name") != name:
+            problems.append(f"{name}: pack.json calls itself '{pack.get('name')}'")
+        for s in pack["sprites"]:
+            if s["key"] in have:
+                problems.append(f"{name}: '{s['key']}' is also in {have[s['key']][0]} -- one would overwrite the other")
+            have[s["key"]] = (name, folder, s)
+        tones |= {c["key"] for c in pack.get("colors", [])}
         for f in pack.get("fonts", []):
+            fonts.append(f["key"])
             if not os.path.exists(os.path.join(folder, f["file"])):
                 problems.append(f"{name}: font {f['file']} is listed and missing")
-        print(f"  note: {name}: {len(have)} sprites, {len(keys)} asked for, {len(pack.get('fonts', []))} fonts")
+        print(f"  note: {name}: {len(pack['sprites'])} sprites, {len(pack.get('fonts', []))} fonts")
+
+    for f in ("display", "bold", "body"):
+        if f not in fonts:
+            problems.append(f"no pack carries the '{f}' font")
+
+    keys, colours = asked(SOURCES)
+    keys |= {"rank." + r for r in RANKS}
+    keys |= {"loading." + a for a in ARENAS}
+    keys |= set(HUD_KEYS)
+    for it in items:
+        if it.get("slot") != "3":
+            continue
+        part = it.get("platePart", "0")
+        if part in ("0", "1"):
+            keys.add(it.get("applies") or it["id"])
+        if part == "4" and it.get("isDefault") != "1":
+            keys.add("icon." + it["id"].rsplit(".", 1)[-1])
+    keys = {k for k in keys if not k.endswith(".") and not k.startswith("icon.\"")}
+
+    for k in sorted(keys - set(have)):
+        problems.append(f"asks for sprite '{k}' and no pack has it -- a white square")
+    for c in sorted(colours - tones):
+        problems.append(f"asks for colour '{c}' and no pack has it")
+
+    for key, (name, folder, s) in have.items():
+        path = os.path.join(folder, s["file"])
+        if not os.path.exists(path):
+            problems.append(f"{name}: {s['file']} is listed and missing")
+            continue
+        w, h = Image.open(path).size
+        b = s.get("border") or [0, 0, 0, 0]
+        if len(b) != 4 or b[0] + b[2] >= w or b[1] + b[3] >= h:
+            problems.append(f"{name}: '{key}' is {w}x{h} with a 9-slice border {b} that does not fit")
+    print(f"  note: {len(have)} sprites in all, {len(keys)} asked for, {len(tones)} colours")
 
     for p in problems:
         print("  " + p)

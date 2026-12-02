@@ -131,7 +131,7 @@ namespace GulagRunners.Game
 
             int waiting = p.RoadWaiting(road);
             if (claimAll != null) claimAll.SetActive(waiting > 1);
-            if (claimAllLabel != null) claimAllLabel.text = $"CLAIM ALL · {waiting}";
+            if (claimAllLabel != null) claimAllLabel.text = $"CLAIM ALL ({waiting})";
         }
 
         void Draw(RewardCardView card, int i, Lane lane, RoadTier t, int best, PlayerProgress p)
@@ -169,7 +169,7 @@ namespace GulagRunners.Game
                 progressFill.sizeDelta = new Vector2(Mathf.Max(0f, x - lineStartX), progressFill.sizeDelta.y);
             if (youMarker != null)
                 youMarker.anchoredPosition = new Vector2(x, youMarker.anchoredPosition.y);
-            if (youText != null && P != null) youText.text = "BEST · " + P.bestTrophies.ToString("N0");
+            if (youText != null && P != null) youText.text = "BEST " + P.bestTrophies.ToString("N0");
         }
 
         void ScrollToReached()

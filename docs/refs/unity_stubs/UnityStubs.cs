@@ -112,8 +112,11 @@ namespace UnityEngine.UI
         public bool fillCenter;
         public float fillAmount;
         public float pixelsPerUnitMultiplier;
+        public FillMethod fillMethod;
+        public int fillOrigin;
 
         public enum Type { Simple, Sliced, Tiled, Filled }
+        public enum FillMethod { Horizontal, Vertical, Radial90, Radial180, Radial360 }
     }
 
     public class Text : Graphic
@@ -142,6 +145,10 @@ namespace UnityEngine.UI
     {
         public bool interactable;
         public Graphic targetGraphic;
+        public ColorBlock colors;
+        public Transition transition;
+
+        public enum Transition { None, ColorTint, SpriteSwap, Animation }
     }
 
     /// <summary>
@@ -220,6 +227,57 @@ namespace UnityEngine.UI
         public bool ignoreLayout;
     }
 
+    public class GridLayoutGroup : LayoutGroup
+    {
+        public Vector2 cellSize;
+        public Vector2 spacing;
+        public Constraint constraint;
+        public int constraintCount;
+
+        public enum Constraint { Flexible, FixedColumnCount, FixedRowCount }
+    }
+
+    public class AspectRatioFitter : MonoBehaviour
+    {
+        public AspectMode aspectMode;
+        public float aspectRatio;
+
+        public enum AspectMode { None, WidthControlsHeight, HeightControlsWidth, FitInParent, EnvelopeParent }
+    }
+
+    /// <summary>uGUI's scroll view. The trophy road scrolls sideways and the shop's grid down.</summary>
+    public class ScrollRect : MonoBehaviour
+    {
+        public RectTransform content;
+        public RectTransform viewport;
+        public bool horizontal, vertical, inertia;
+        public MovementType movementType;
+        public float decelerationRate, scrollSensitivity, elasticity;
+        public float horizontalNormalizedPosition, verticalNormalizedPosition;
+
+        public enum MovementType { Unrestricted, Elastic, Clamped }
+    }
+
+    /// <summary>uGUI's slider: the settings screen's two control sliders.</summary>
+    public class Slider : Selectable
+    {
+        public RectTransform fillRect, handleRect;
+        public Direction direction;
+        public float minValue, maxValue, value;
+        public bool wholeNumbers;
+        public SliderEvent onValueChanged = new SliderEvent();
+        public void SetValueWithoutNotify(float input) { }
+
+        public enum Direction { LeftToRight, RightToLeft, BottomToTop, TopToBottom }
+        public class SliderEvent : UnityEngine.Events.UnityEvent<float> { }
+    }
+
+    public struct ColorBlock
+    {
+        public Color normalColor, highlightedColor, pressedColor, selectedColor, disabledColor;
+        public float colorMultiplier, fadeDuration;
+    }
+
     public class ContentSizeFitter : MonoBehaviour
     {
         public FitMode horizontalFit;
@@ -266,4 +324,21 @@ namespace UnityEngine
         public bool bakedGI;
         public bool realtimeGI;
     }
+}
+
+
+namespace UnityEngine.Rendering
+{
+    /// <summary>URP's post-processing volume, as much as CombatGrade drives.</summary>
+    public class Volume : MonoBehaviour
+    {
+        public bool isGlobal;
+        public float priority;
+        public float weight;
+        public float blendDistance;
+        public VolumeProfile sharedProfile;
+        public VolumeProfile profile;
+    }
+
+    public class VolumeProfile : ScriptableObject { }
 }

@@ -18,16 +18,22 @@ namespace GulagRunners.Game
         public TMP_Text playerName;
         public TMP_Text title;
 
-        public void Show(PlayerProgress progress, CosmeticCatalogue catalogue, UiArt art)
+        public void Show(PlayerProgress progress, CosmeticCatalogue catalogue, UiArt art) =>
+            Show(progress, catalogue, art, null);
+
+        /// <summary>The plate as it would be with `tryOn` fitted in its place -- the shop's try-on.</summary>
+        public void Show(PlayerProgress progress, CosmeticCatalogue catalogue, UiArt art, string tryOn)
         {
             if (progress == null || art == null) return;
             var parts = progress.parts;
+            Cosmetic tried = catalogue != null && !string.IsNullOrEmpty(tryOn) ? catalogue.Find(tryOn) : null;
+            if (tried != null && tried.slot != Slot.Plate) tried = null;
 
-            Cosmetic b = catalogue != null ? catalogue.Find(Wardrobe.FittedTo(catalogue, parts, PlatePart.Banner)) : null;
-            Cosmetic f = catalogue != null ? catalogue.Find(Wardrobe.FittedTo(catalogue, parts, PlatePart.Frame)) : null;
-            Cosmetic t = catalogue != null ? catalogue.Find(Wardrobe.FittedTo(catalogue, parts, PlatePart.Title)) : null;
-            Cosmetic i = catalogue != null ? catalogue.Find(Wardrobe.FittedTo(catalogue, parts, PlatePart.Ink)) : null;
-            Cosmetic g = catalogue != null ? catalogue.Find(Wardrobe.FittedTo(catalogue, parts, PlatePart.Badge)) : null;
+            Cosmetic b = Part(catalogue, parts, PlatePart.Banner, tried);
+            Cosmetic f = Part(catalogue, parts, PlatePart.Frame, tried);
+            Cosmetic t = Part(catalogue, parts, PlatePart.Title, tried);
+            Cosmetic i = Part(catalogue, parts, PlatePart.Ink, tried);
+            Cosmetic g = Part(catalogue, parts, PlatePart.Badge, tried);
 
             Sprite bs = art.Get(b != null ? b.Key : "plate.default");
             banner.sprite = bs != null ? bs : art.Get("plate.default");
@@ -49,6 +55,13 @@ namespace GulagRunners.Game
             bool titled = t != null && !t.isDefault;
             title.text = titled ? t.shown : progress.LeagueName.ToUpperInvariant();
             title.color = titled ? art.Colour("amber", Color.white) : art.Colour("muted", Color.grey);
+        }
+
+        static Cosmetic Part(CosmeticCatalogue catalogue, System.Collections.Generic.List<string> parts,
+                             PlatePart part, Cosmetic tried)
+        {
+            if (tried != null && tried.platePart == part) return tried;
+            return catalogue != null ? catalogue.Find(Wardrobe.FittedTo(catalogue, parts, part)) : null;
         }
     }
 }

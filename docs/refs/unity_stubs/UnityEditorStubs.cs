@@ -147,6 +147,7 @@ namespace UnityEditor
         public static void SetDirty(UnityEngine.Object target) { }
         public static bool DisplayDialog(string title, string message, string ok) => true;
         public static bool DisplayDialog(string title, string message, string ok, string cancel) => true;
+        public static string OpenFolderPanel(string title, string folder, string defaultName) => "";
     }
 
     public static class AssetDatabase
@@ -173,6 +174,7 @@ namespace UnityEditor
         public static void SaveAssets() { }
         public static void SaveAssetIfDirty(UnityEngine.Object asset) { }
         public static void Refresh() { }
+        public static void AddObjectToAsset(UnityEngine.Object objectToAdd, UnityEngine.Object assetObject) { }
     }
 
     [Flags]
@@ -287,6 +289,7 @@ namespace UnityEditor
         public SerializedProperty GetIterator() => null;
         public void Update() { }
         public bool ApplyModifiedProperties() => false;
+        public bool ApplyModifiedPropertiesWithoutUndo() => false;
     }
 
     public class SerializedProperty
@@ -302,6 +305,7 @@ namespace UnityEditor
         public UnityEngine.Object objectReferenceValue;
         public Color colorValue;
         public SerializedProperty GetArrayElementAtIndex(int index) => null;
+        public void InsertArrayElementAtIndex(int index) { }
         public bool NextVisible(bool enterChildren) => false;
         public bool Next(bool enterChildren) => false;
     }

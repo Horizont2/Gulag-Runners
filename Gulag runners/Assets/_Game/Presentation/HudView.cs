@@ -640,10 +640,22 @@ namespace GulagRunners.Game
         /// All of it optional: a HUD with none of these wired paints nothing and costs
         /// nothing, which is what lets the builder lay out a cut-down one.
         /// </summary>
+        /// <summary>
+        /// The name over a bar: this phone's player from the save, the other from the
+        /// pairing. The inspector's names are only what a match without either shows.
+        /// </summary>
+        string NameOf(int index, string fallback)
+        {
+            string n = index == localPlayer
+                ? (GulagRunners.Meta.PlayerProgress.Instance != null ? GulagRunners.Meta.PlayerProgress.Instance.playerName : null)
+                : GulagRunners.Meta.MatchHandover.Current.OpponentName;
+            return string.IsNullOrEmpty(n) ? fallback : n.ToUpperInvariant();
+        }
+
         void PaintSeries()
         {
-            Label(name1, player1Name);
-            Label(name2, player2Name);
+            Label(name1, NameOf(0, player1Name));
+            Label(name2, NameOf(1, player2Name));
             Tint(name1, localPlayer == 0 ? palette.self : palette.enemy);
             Tint(name2, localPlayer == 1 ? palette.self : palette.enemy);
 

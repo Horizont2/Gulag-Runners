@@ -682,6 +682,24 @@ namespace GulagRunners.GameEditor
             return tex;
         }
 
+        /// <summary>
+        /// The same build without the window, for the UI pack installer: the given list
+        /// supplies the sprites, every tuning stays at its default.
+        /// </summary>
+        public static void BuildHeadless(UiSpriteSet set)
+        {
+            HudBuilder w = CreateInstance<HudBuilder>();
+            try
+            {
+                w._set = set;
+                w.Build();
+            }
+            finally
+            {
+                DestroyImmediate(w);
+            }
+        }
+
         void Build()
         {
             List<string> generated = new List<string>();

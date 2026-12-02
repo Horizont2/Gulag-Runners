@@ -51,7 +51,18 @@ namespace TMPro
 
     public class TMP_FontAsset : ScriptableObject
     {
+        public Material material;
+        public Texture2D[] atlasTextures = new Texture2D[0];
+
+        public static TMP_FontAsset CreateFontAsset(Font font, int samplingPointSize, int atlasPadding,
+            UnityEngine.TextCore.LowLevel.GlyphRenderMode renderMode, int atlasWidth, int atlasHeight,
+            AtlasPopulationMode atlasPopulationMode = AtlasPopulationMode.Dynamic, bool enableMultiAtlasSupport = true) => null;
     }
+
+    public enum AtlasPopulationMode { Static, Dynamic, DynamicOS }
+
+    // TMP 3.2 / Unity 6 wrapping, which replaced enableWordWrapping.
+    public enum TextWrappingModes { NoWrap, Normal, PreserveWhitespace, PreserveWhitespaceNoWrap }
 
     public class TMP_Settings : ScriptableObject
     {
@@ -79,6 +90,10 @@ namespace TMPro
         public float characterSpacing;
         public float lineSpacing;
         public int maxVisibleCharacters;
+        public TextWrappingModes textWrappingMode;
+        public float outlineWidth;
+        public Color32 outlineColor;
+        public float alpha;
 
         public void SetText(string value) { text = value; }
         public void SetText(string value, bool syncTextInputBox) { text = value; }

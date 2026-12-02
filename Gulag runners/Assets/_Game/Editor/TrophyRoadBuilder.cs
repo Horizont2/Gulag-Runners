@@ -37,59 +37,18 @@ namespace GulagRunners.GameEditor
             if (road == null || catalogue == null)
                 return $"stopped: {RoadAsset} or {CatalogueAsset} is missing";
 
-            Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
-            GameObject old = FindInScene(scene, RootName);
-            if (old != null) Object.DestroyImmediate(old);
-
-            // ---- the canvas, over the menu
-            GameObject rootGo = new GameObject(RootName, typeof(RectTransform), typeof(Canvas),
-                                               typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(CanvasGroup))
-            { layer = 5 };
-            SceneManager.MoveGameObjectToScene(rootGo, scene);
-            Canvas canvas = rootGo.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 50;
-            CanvasScaler scaler = rootGo.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            CanvasGroup group = rootGo.GetComponent<CanvasGroup>();
-            group.alpha = 0f;
-            group.blocksRaycasts = false;
+            Scene scene = OpenMenu(scenePath);
+            GameObject rootGo = Overlay(scene, RootName, art, 50, out CanvasGroup group, out RectTransform sheet);
             TrophyRoadScreen screen = rootGo.AddComponent<TrophyRoadScreen>();
             screen.road = road;
             screen.catalogue = catalogue;
             screen.art = art;
             screen.group = group;
-            Transform root = rootGo.transform;
-
-            // ---- backdrop
-            RectTransform back = Fill(Rect("Backdrop", root));
-            Image hall = Img("Hall", back, S("bg.hall"), null, true);
-            Fill(hall.rectTransform);
-            AspectRatioFitter fit = hall.gameObject.AddComponent<AspectRatioFitter>();
-            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-            Sprite hs = S("bg.hall");
-            fit.aspectRatio = hs != null ? hs.rect.width / hs.rect.height : 16f / 9f;
-            Fill(Img("Shade", back, S("shade")).rectTransform);
-            Fill(Img("Vignette", back, S("vignette")).rectTransform);
-
-            RectTransform sheet = Fill(Rect("Sheet", root));
             screen.sheet = sheet;
 
-            // ---- top bar
-            Image backBtn = Img("Back", sheet, S("btn.secondary"), null, true);
-            At(backBtn.rectTransform, 40, 28, 72, 72);
-            Centre(Img("Glyph", backBtn.transform, S("glyph.arrow-left"), C("text")).rectTransform, 34);
-            Wire(Press(backBtn.gameObject, backBtn), screen.Close);
-
-            At(Txt("Title", sheet, "Trophy road", A.display, 48, C("text"), TextAlignmentOptions.Left).rectTransform,
-               136, 22, 800, 56);
-            At(Txt("Subtitle", sheet, "Win ranked matches to climb · rewards you reach are yours for good",
-                   A.bold, 17, C("muted"), TextAlignmentOptions.Left).rectTransform, 138, 82, 1100, 26);
-
-            screen.crystals = Wallet(sheet, "Crystals", "icon.crystals", -40f);
-            screen.gold = Wallet(sheet, "Gold", "icon.coins", -290f);
+            TitleBar(sheet, art, "Trophy road", "Win ranked matches to climb. What you reach is yours for good.", screen.Close);
+            screen.crystals = Wallet(sheet, art, "Crystals", "icon.crystals", -40f);
+            screen.gold = Wallet(sheet, art, "Gold", "icon.coins", -290f);
 
             BuildRankPanel(sheet, screen, road);
             BuildRoad(sheet, screen, road);
@@ -109,7 +68,7 @@ namespace GulagRunners.GameEditor
             ar.anchorMin = ar.anchorMax = ar.pivot = new Vector2(1f, 0.5f);
             ar.anchoredPosition = Vector2.zero;
             ar.sizeDelta = new Vector2(320f, 84f);
-            screen.claimAllLabel = Txt("Label", ar, "Claim all", A.display, 24, C("text"));
+            screen.claimAllLabel = Txt("Label", ar, "Claim all", A.display, 26, C("text"));
             Fill(screen.claimAllLabel.rectTransform, 0, 0, 0, 6);
             Wire(Press(all.gameObject, all), screen.ClaimAll);
             screen.claimAll = all.gameObject;
@@ -125,8 +84,7 @@ namespace GulagRunners.GameEditor
             string entry = BuildEntry(scene, screen, art);
 
             rootGo.SetActive(false);
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
+            Save(scene);
             return $"Built '{RootName}' in {scene.name} with {road.Count} tiers; {entry}.";
         }
 
@@ -172,14 +130,14 @@ namespace GulagRunners.GameEditor
 
             At(Img("Divider", p, null, new Color(1f, 1f, 1f, 0.08f)).rectTransform, 32, 450, 356, 2);
 
-            screen.nameplate = BuildNameplate(p, 32, 470);
+            screen.nameplate = Nameplate(p, A, 32, 470);
 
             // premium, on offer
             RectTransform offer = At(Rect("Premium offer", p), 32, 584, 356, 300);
             Centre(Img("Crown", offer, S("glyph.crown"), C("amber")).rectTransform, 26, 13, 13);
             At(Txt("Header", offer, "Premium road", A.display, 20, C("amber"), TextAlignmentOptions.Left).rectTransform,
                36, 0, 320, 26);
-            string[] perks = { "A second reward on every tier", "Champion's laurel at 5 000", "Every rank's frame" };
+            string[] perks = { "A second reward on every tier", "The Champion's laurels at 5 000", "Every rank's frame" };
             for (int i = 0; i < perks.Length; i++)
             {
                 Centre(Img("Tick", offer, S("glyph.check"), C("claimed")).rectTransform, 20, 10, 50 + i * 32);
@@ -205,26 +163,6 @@ namespace GulagRunners.GameEditor
                    TextAlignmentOptions.Left, false).rectTransform, 0, 44, 356, 26);
             owned.gameObject.SetActive(false);
             screen.premiumOwned = owned.gameObject;
-        }
-
-        static NameplateView BuildNameplate(RectTransform parent, float x, float y)
-        {
-            RectTransform np = At(Rect("Nameplate", parent), x, y, 356, 89);
-            NameplateView view = np.gameObject.AddComponent<NameplateView>();
-            view.banner = Img("Banner", np, S("plate.default"));
-            view.banner.type = Image.Type.Simple;
-            Fill(view.banner.rectTransform);
-            view.frame = Img("Frame", np, S("plate.frame.plain"));
-            view.frame.type = Image.Type.Simple;
-            Fill(view.frame.rectTransform);
-            view.badge = Img("Badge", np, S("rank.silver"));
-            view.badge.preserveAspect = true;
-            At(view.badge.rectTransform, 10, 10, 68, 68);
-            view.playerName = Txt("Name", np, "RUNNER", A.display, 26, C("text"), TextAlignmentOptions.Left, false);
-            At(view.playerName.rectTransform, 86, 14, 260, 34);
-            view.title = Txt("Title", np, "Silver II", A.bold, 14, C("amber"), TextAlignmentOptions.Left);
-            At(view.title.rectTransform, 86, 50, 260, 22);
-            return view;
         }
 
         // ------------------------------------------------------------------ the road
@@ -277,15 +215,15 @@ namespace GulagRunners.GameEditor
                 screen.tiers[i] = Column(content, screen, road, i);
 
             // the "you are here" marker goes over the columns so nothing covers it
-            Image you = Img("You", content, S("btn.primary"));
+            Image you = Img("You", content, S("tag.paper"));
             RectTransform yr = you.rectTransform;
             yr.anchorMin = yr.anchorMax = new Vector2(0f, 1f);
             yr.pivot = new Vector2(0.5f, 1f);
-            yr.anchoredPosition = new Vector2(300f, -(LineY - 50f));
-            yr.sizeDelta = new Vector2(150f, 30f);
-            screen.youText = Txt("Label", yr, "Best · 0", A.bold, 14, C("amberInk"));
+            yr.anchoredPosition = new Vector2(300f, -(LineY - 58f));
+            yr.sizeDelta = new Vector2(150f, 34f);
+            screen.youText = Txt("Label", yr, "Best 0", A.bold, 18, C("ink"));
             Fill(screen.youText.rectTransform, 0, 0, 0, 2);
-            At(Img("Stem", yr, S("fill")).rectTransform, 73, 30, 4, 14);
+            At(Img("Pin", yr, null, C("paper")).rectTransform, 73, 34, 4, 18);
             screen.youMarker = yr;
 
             Image fade = Img("Edge fade", area, S("edgefade"));
@@ -301,8 +239,8 @@ namespace GulagRunners.GameEditor
         {
             Image tag = Img(name + " lane", area, S(premium ? "card.premium" : "card.free"));
             At(tag.rectTransform, 12, centreY - 60f, 116, 120);
-            Centre(Img("Mark", tag.transform, S(premium ? "glyph.crown" : "icon.chest"),
-                       premium ? C("amber") : Color.white).rectTransform, premium ? 34 : 46, 58, 44);
+            Centre(Pic("Mark", tag.transform, S(premium ? "glyph.crown" : "icon.chest"),
+                       premium ? C("brass") : Color.white).rectTransform, premium ? 40 : 50, 58, 44);
             At(Txt("Label", tag.transform, name, A.bold, 14, premium ? C("amber") : C("muted")).rectTransform,
                0, 80, 116, 22);
         }
@@ -315,14 +253,16 @@ namespace GulagRunners.GameEditor
             v.tier = i;
 
             int floor = System.Array.IndexOf(Trophies.Floors, t.trophies);
-            Image flag = Img("Rank flag", col, S("pill"));
-            At(flag.rectTransform, 0, 12, CardW, 44);
-            v.rankEmblem = Img("Emblem", flag.transform, S(floor > 0 ? RewardArt.RankKey((Rank)floor) : "rank.silver"));
-            v.rankEmblem.preserveAspect = true;
-            At(v.rankEmblem.rectTransform, 10, 4, 36, 36);
-            v.rankName = Txt("Rank", flag.transform, floor > 0 ? ((Rank)floor).ToString() : "", A.bold, 14, C("amber"),
+            Image flag = Img("Rank flag", col, S("tag.paper"));
+            At(flag.rectTransform, 14, 12, CardW - 28f, 46);
+            v.rankEmblem = Pic("Emblem", flag.transform, S(floor > 0 ? RewardArt.RankKey((Rank)floor) : "rank.silver"));
+            At(v.rankEmblem.rectTransform, 8, -2, 50, 50);
+            v.rankName = Txt("Rank", flag.transform, floor > 0 ? ((Rank)floor).ToString() : "", A.bold, 20, C("ink"),
                              TextAlignmentOptions.Left);
-            At(v.rankName.rectTransform, 52, 10, 140, 24);
+            At(v.rankName.rectTransform, 60, 9, 108, 28);
+            v.rankName.enableAutoSizing = true;
+            v.rankName.fontSizeMin = 12;
+            v.rankName.fontSizeMax = 20;
             v.rankFlag = flag.gameObject;
             flag.gameObject.SetActive(floor > 0);
 
@@ -369,11 +309,12 @@ namespace GulagRunners.GameEditor
             big.fontSizeMax = 36;
             c.bigText = big;
 
-            c.rarityPill = Img("Rarity", tile, S("rarity"));
-            At(c.rarityPill.rectTransform, 8, 8, 86, 22);
-            c.rarityText = Txt("Label", c.rarityPill.transform, "Rare", A.bold, 11, C("text"));
-            Fill(c.rarityText.rectTransform);
-            c.rarity = c.rarityPill.gameObject;
+            RectTransform rar = At(Rect("Rarity", tile), 0, 0, 176, 140);
+            c.rarityPill = Img("Stripe", rar, S("rarity"));
+            At(c.rarityPill.rectTransform, 0, 136, 176, 4);
+            c.rarityText = Txt("Label", rar, "Rare", A.bold, 13, C("text"), TextAlignmentOptions.Left);
+            At(c.rarityText.rectTransform, prem ? 42 : 8, 2, 120, 20);
+            c.rarity = rar.gameObject;
 
             c.amount = Txt("Amount", tile, "", A.display, 28, C("text"), TextAlignmentOptions.Right, false);
             At(c.amount.rectTransform, 8, 98, 160, 36);
@@ -391,21 +332,20 @@ namespace GulagRunners.GameEditor
             Fill(Txt("Label", claim.transform, "Claim", A.display, 22, C("amberInk")).rectTransform, 0, 0, 0, 4);
             c.claimButton = claim.gameObject;
 
-            Image check = Img("Claimed", cr, S("badge.check"));
-            At(check.rectTransform, CardW / 2f - 30f, 52, 60, 60);
+            Image check = Pic("Claimed", cr, S("badge.check"));
+            RectTransform kr = check.rectTransform;
+            kr.anchorMin = kr.anchorMax = new Vector2(0f, 1f);
+            kr.pivot = new Vector2(0.5f, 0.5f);
+            kr.anchoredPosition = new Vector2(CardW / 2f, -84f);
+            kr.sizeDelta = new Vector2(150f, 82f);
+            kr.localEulerAngles = new Vector3(0f, 0f, new[] { 4f, -3f, 1f, -5f, 3f }[(tier * 2 + (prem ? 1 : 0)) % 5]);
             c.claimedBadge = check.gameObject;
 
-            Image lockBg = Img("Lock", cr, S("btn.secondary"));
-            At(lockBg.rectTransform, CardW - 46f, -10, 42, 42);
-            Centre(Img("Glyph", lockBg.transform, S("glyph.lock"), C("muted")).rectTransform, 20);
-            c.lockBadge = lockBg.gameObject;
+            Image lockG = Pic("Lock", cr, S("glyph.lock"), C("muted"));
+            At(lockG.rectTransform, CardW - 40f, 14, 24, 24);
+            c.lockBadge = lockG.gameObject;
 
-            if (prem)
-            {
-                Image crown = Img("Crown", cr, S("btn.primary"));
-                At(crown.rectTransform, 6, -10, 40, 30);
-                Centre(Img("Glyph", crown.transform, S("glyph.crown"), C("amberInk")).rectTransform, 18);
-            }
+            if (prem) At(Pic("Crown", cr, S("glyph.crown"), C("brass")).rectTransform, 14, 8, 34, 22);
 
             Wire(Press(cr.gameObject, c.background), c.Press);
             Button b = cr.GetComponent<Button>();
@@ -463,37 +403,6 @@ namespace GulagRunners.GameEditor
             entry.waitingDot = dot.gameObject;
             EditorUtility.SetDirty(entry);
             return $"opened from '{league.name}'";
-        }
-
-        /// <summary>A currency pill in the top-right corner, `right` px in from the edge.</summary>
-        public static TextMeshProUGUI Wallet(RectTransform parent, string name, string icon, float right)
-        {
-            Image pill = Img(name, parent, S("pill"));
-            RectTransform rt = pill.rectTransform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
-            rt.anchoredPosition = new Vector2(right, -34f);
-            rt.sizeDelta = new Vector2(230f, 64f);
-            At(Img("Icon", rt, S(icon)).rectTransform, 6, 6, 52, 52);
-            TextMeshProUGUI amount = Txt("Amount", rt, "0", A.display, 26, C("text"), TextAlignmentOptions.Right, false);
-            At(amount.rectTransform, 64, 10, 146, 44);
-            return amount;
-        }
-
-        static RectTransform Centre(RectTransform rt, float size, float cx = -1f, float cy = -1f)
-        {
-            if (cx < 0f)
-            {
-                rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-                rt.anchoredPosition = Vector2.zero;
-            }
-            else
-            {
-                rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
-                rt.pivot = new Vector2(0.5f, 0.5f);
-                rt.anchoredPosition = new Vector2(cx, -cy);
-            }
-            rt.sizeDelta = new Vector2(size, size);
-            return rt;
         }
     }
 }

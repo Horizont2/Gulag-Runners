@@ -1,0 +1,1098 @@
+{
+  "name": "Core",
+  "kind": "core",
+  "version": 1,
+  "scene": "",
+  "fonts": [
+    {
+      "key": "display",
+      "file": "fonts/Oswald-Bold.ttf"
+    },
+    {
+      "key": "bold",
+      "file": "fonts/Oswald-SemiBold.ttf"
+    },
+    {
+      "key": "body",
+      "file": "fonts/Rubik-Medium.ttf"
+    }
+  ],
+  "colors": [
+    {
+      "key": "text",
+      "hex": "#ECE7DA"
+    },
+    {
+      "key": "muted",
+      "hex": "#A7A395"
+    },
+    {
+      "key": "faint",
+      "hex": "#6F6C63"
+    },
+    {
+      "key": "amber",
+      "hex": "#EB6A2B"
+    },
+    {
+      "key": "amberInk",
+      "hex": "#1E0D04"
+    },
+    {
+      "key": "claimed",
+      "hex": "#7FB069"
+    },
+    {
+      "key": "common",
+      "hex": "#B9B5A8"
+    },
+    {
+      "key": "rare",
+      "hex": "#6FB7D6"
+    },
+    {
+      "key": "legendary",
+      "hex": "#E2A23B"
+    },
+    {
+      "key": "premiumStroke",
+      "hex": "#E2A23B"
+    },
+    {
+      "key": "danger",
+      "hex": "#D2461F"
+    },
+    {
+      "key": "scrim",
+      "hex": "#07090D"
+    },
+    {
+      "key": "paper",
+      "hex": "#E9E2CF"
+    },
+    {
+      "key": "ink",
+      "hex": "#16181A"
+    },
+    {
+      "key": "brass",
+      "hex": "#D9A441"
+    },
+    {
+      "key": "crystal",
+      "hex": "#63C7D3"
+    }
+  ],
+  "sprites": [
+    {
+      "key": "panel",
+      "file": "sprites/panel.png",
+      "border": [
+        52,
+        52,
+        52,
+        52
+      ]
+    },
+    {
+      "key": "card.free",
+      "file": "sprites/card.free.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ]
+    },
+    {
+      "key": "card.premium",
+      "file": "sprites/card.premium.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ]
+    },
+    {
+      "key": "card.claimable",
+      "file": "sprites/card.claimable.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ]
+    },
+    {
+      "key": "card.selected",
+      "file": "sprites/card.selected.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ]
+    },
+    {
+      "key": "card.glow",
+      "file": "sprites/card.glow.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "key": "tile.free",
+      "file": "sprites/tile.free.png",
+      "border": [
+        18,
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "key": "tile.premium",
+      "file": "sprites/tile.premium.png",
+      "border": [
+        18,
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "key": "btn.primary",
+      "file": "sprites/btn.primary.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "key": "btn.secondary",
+      "file": "sprites/btn.secondary.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "key": "btn.green",
+      "file": "sprites/btn.green.png",
+      "border": [
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "key": "btn.blue",
+      "file": "sprites/btn.blue.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "key": "pill",
+      "file": "sprites/pill.png",
+      "border": [
+        22,
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "key": "tag.paper",
+      "file": "sprites/tag.paper.png",
+      "border": [
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "track",
+      "file": "sprites/track.png",
+      "border": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "key": "fill",
+      "file": "sprites/fill.png",
+      "border": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "key": "fill.blue",
+      "file": "sprites/fill.blue.png",
+      "border": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "key": "rarity",
+      "file": "sprites/rarity.png",
+      "border": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "key": "dot.reached",
+      "file": "sprites/dot.reached.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "dot.next",
+      "file": "sprites/dot.next.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "dot.locked",
+      "file": "sprites/dot.locked.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "dot.white",
+      "file": "sprites/dot.white.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "badge.check",
+      "file": "sprites/badge.check.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.check",
+      "file": "sprites/glyph.check.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.arrow-left",
+      "file": "sprites/glyph.arrow-left.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.chevron-right",
+      "file": "sprites/glyph.chevron-right.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.plus",
+      "file": "sprites/glyph.plus.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.clock",
+      "file": "sprites/glyph.clock.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.lock",
+      "file": "sprites/glyph.lock.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.crown",
+      "file": "sprites/glyph.crown.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.x",
+      "file": "sprites/glyph.x.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.play",
+      "file": "sprites/glyph.play.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.gear",
+      "file": "sprites/glyph.gear.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.shield",
+      "file": "sprites/glyph.shield.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.key",
+      "file": "sprites/glyph.key.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.jump",
+      "file": "sprites/glyph.jump.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.bag",
+      "file": "sprites/glyph.bag.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.user",
+      "file": "sprites/glyph.user.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.trophy",
+      "file": "sprites/glyph.trophy.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "switch.on",
+      "file": "sprites/switch.on.png",
+      "border": [
+        22,
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "key": "switch.off",
+      "file": "sprites/switch.off.png",
+      "border": [
+        22,
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "key": "knob",
+      "file": "sprites/knob.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "seg.on",
+      "file": "sprites/seg.on.png",
+      "border": [
+        18,
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "key": "seg.off",
+      "file": "sprites/seg.off.png",
+      "border": [
+        18,
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "key": "edgefade",
+      "file": "sprites/edgefade.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "shade",
+      "file": "sprites/shade.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "shade.bottom",
+      "file": "sprites/shade.bottom.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "vignette",
+      "file": "sprites/vignette.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "bg.hall",
+      "file": "sprites/bg.hall.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.chest",
+      "file": "sprites/icon.chest.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.chest.royal",
+      "file": "sprites/icon.chest.royal.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.coins",
+      "file": "sprites/icon.coins.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.crystals",
+      "file": "sprites/icon.crystals.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.helm",
+      "file": "sprites/icon.helm.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.swords",
+      "file": "sprites/icon.swords.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.axe",
+      "file": "sprites/icon.axe.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.shield",
+      "file": "sprites/icon.shield.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.key",
+      "file": "sprites/icon.key.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.pouch",
+      "file": "sprites/icon.pouch.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.cup",
+      "file": "sprites/icon.cup.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.banner",
+      "file": "sprites/icon.banner.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.runner",
+      "file": "sprites/icon.runner.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.knockout",
+      "file": "sprites/icon.knockout.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.padlock",
+      "file": "sprites/icon.padlock.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.scroll",
+      "file": "sprites/icon.scroll.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.shop",
+      "file": "sprites/icon.shop.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.bag",
+      "file": "sprites/icon.bag.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.cog",
+      "file": "sprites/icon.cog.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.handcuffs",
+      "file": "sprites/icon.handcuffs.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.prisoner",
+      "file": "sprites/icon.prisoner.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.sprint",
+      "file": "sprites/icon.sprint.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.open-chest",
+      "file": "sprites/icon.open-chest.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rank.bronze",
+      "file": "sprites/rank.bronze.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rank.silver",
+      "file": "sprites/rank.silver.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rank.gold",
+      "file": "sprites/rank.gold.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rank.platinum",
+      "file": "sprites/rank.platinum.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rank.diamond",
+      "file": "sprites/rank.diamond.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rank.master",
+      "file": "sprites/rank.master.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rank.grandmaster",
+      "file": "sprites/rank.grandmaster.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "rank.champion",
+      "file": "sprites/rank.champion.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.default",
+      "file": "sprites/plate.default.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.tally",
+      "file": "sprites/plate.tally.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.crown",
+      "file": "sprites/plate.crown.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.sector",
+      "file": "sprites/plate.sector.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.silver",
+      "file": "sprites/plate.banner.silver.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.gold",
+      "file": "sprites/plate.banner.gold.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.platinum",
+      "file": "sprites/plate.banner.platinum.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.diamond",
+      "file": "sprites/plate.banner.diamond.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.master",
+      "file": "sprites/plate.banner.master.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.grandmaster",
+      "file": "sprites/plate.banner.grandmaster.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.banner.champion",
+      "file": "sprites/plate.banner.champion.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.plain",
+      "file": "sprites/plate.frame.plain.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.rivets",
+      "file": "sprites/plate.frame.rivets.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.rope",
+      "file": "sprites/plate.frame.rope.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.silver",
+      "file": "sprites/plate.frame.silver.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.gold",
+      "file": "sprites/plate.frame.gold.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.platinum",
+      "file": "sprites/plate.frame.platinum.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.diamond",
+      "file": "sprites/plate.frame.diamond.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.master",
+      "file": "sprites/plate.frame.master.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.grandmaster",
+      "file": "sprites/plate.frame.grandmaster.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "plate.frame.laurel",
+      "file": "sprites/plate.frame.laurel.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -108,6 +108,10 @@ namespace GulagRunners.Game
             return look;
         }
 
+        /// <summary>How one cosmetic is drawn on a card -- the shop's cards and the road's share it.</summary>
+        public static RewardLook Of(Cosmetic item, CosmeticCatalogue catalogue, UiArt art) =>
+            Look(item == null ? null : new RoadReward { kind = RewardKind.Cosmetic, cosmetic = item.id }, catalogue, art);
+
         /// <summary>"plate.badge.swords" is drawn with "icon.swords".</summary>
         public static string BadgeIcon(string id)
         {

@@ -107,13 +107,19 @@ namespace Unity.Networking.Transport
         public static NetworkEndpoint AnyIpv4 => default;
     }
 
-    public struct NetworkConnection
+    public struct NetworkConnection : System.IEquatable<NetworkConnection>
     {
         public bool IsCreated { get; }
+        public bool Equals(NetworkConnection other) => true;
+        public override bool Equals(object o) => o is NetworkConnection;
+        public override int GetHashCode() => 0;
+        public static bool operator ==(NetworkConnection a, NetworkConnection b) => true;
+        public static bool operator !=(NetworkConnection a, NetworkConnection b) => false;
     }
 
-    public struct NetworkSettings
+    public struct NetworkSettings : System.IDisposable
     {
+        public void Dispose() { }
         public NetworkSettings WithRelayParameters(
             ref Unity.Networking.Transport.Relay.RelayServerData data) => this;
     }
@@ -135,6 +141,8 @@ namespace Unity.Networking.Transport
         public NetworkConnection Connect() => default;
         public NetworkConnection Accept() => default;
         public JobHandleStub ScheduleUpdate() => default;
+        public JobHandleStub ScheduleFlushSend(JobHandleStub dependency = default) => default;
+        public int Disconnect(NetworkConnection connection) => 0;
 
         public NetworkEvent.Type PopEvent(out NetworkConnection connection,
                                           out DataStreamReader reader)

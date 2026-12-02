@@ -1,0 +1,141 @@
+using GulagRunners.Meta;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace GulagRunners.Game
+{
+    /// <summary>
+    /// The first screen, over the cell: who you are, where you stand, what you have, and
+    /// PLAY. Built in the editor by the UI pack installer and set as MenuUI's home panel, so
+    /// it steps aside whenever a panel opens. Every button calls into a screen that already
+    /// exists; this only reads the save.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class MainMenuScreen : MonoBehaviour
+    {
+        [Header("Wiring")]
+        public UiArt art;
+        public MenuUI menu;
+        public TrophyRoadScreen road;
+        public SettingsScreen settings;
+        public ShopScreen shop;
+        public CosmeticCatalogue catalogue;
+        [Tooltip("Found at runtime when empty.")]
+        public PlayerProgress progress;
+
+        [Header("Who")]
+        public NameplateView plate;
+
+        [Header("Rank")]
+        public Image rankEmblem;
+        public TMP_Text rankName;
+        public TMP_Text trophies;
+        public RectTransform rankFill;
+        public TMP_Text toNext;
+        public GameObject roadDot;
+        public TMP_Text roadCount;
+
+        [Header("Purse")]
+        public TMP_Text gold;
+        public TMP_Text crystals;
+        public TMP_Text contracts;
+
+        [Header("Play")]
+        public RectTransform playButton;
+        public TMP_Text mode;
+
+        float _next;
+
+        PlayerProgress P => progress != null ? progress : PlayerProgress.Instance;
+
+        void Awake()
+        {
+            if (menu == null) menu = FindFirstObjectByType<MenuUI>(FindObjectsInactive.Include);
+        }
+
+        void OnEnable()
+        {
+            Refresh();
+            _next = Time.unscaledTime + 1f;
+        }
+
+        void Update()
+        {
+            // Screens that sit over this one (the road, the settings) change the save
+            // without closing it, so it looks again once a second.
+            if (Time.unscaledTime >= _next)
+            {
+                _next = Time.unscaledTime + 1f;
+                Refresh();
+            }
+            if (playButton != null)
+            {
+                // PLAY breathes, slowly: the one thing on this screen that wants a thumb.
+                float s = 1f + 0.018f * Mathf.Sin(Time.unscaledTime * 2.2f);
+                playButton.localScale = new Vector3(s, s, 1f);
+            }
+        }
+
+        public void Refresh()
+        {
+            PlayerProgress p = P;
+            if (p == null || art == null) return;
+
+            if (plate != null) plate.Show(p, catalogue, art);
+            Rank rank = p.Rank;
+            if (rankEmblem != null) rankEmblem.sprite = art.Get(RewardArt.RankKey(rank));
+            if (rankName != null) rankName.text = p.matchesPlayed < 5 ? "IN TRAINING" : Trophies.Name(p.trophies).ToUpperInvariant();
+            if (trophies != null) trophies.text = p.trophies.ToString("N0");
+            if (rankFill != null) rankFill.anchorMax = new Vector2(Mathf.Clamp01((float)Trophies.Progress(p.trophies)), 1f);
+            if (toNext != null)
+                toNext.text = rank == Rank.Champion ? "THE TOP OF THE YARD"
+                    : $"{Trophies.ToNextRank(p.trophies):N0} TO {((Rank)((int)rank + 1)).ToString().ToUpperInvariant()}";
+
+            int waiting = road != null && road.road != null ? p.RoadWaiting(road.road) : 0;
+            if (roadDot != null) roadDot.SetActive(waiting > 0);
+            if (roadCount != null) roadCount.text = waiting.ToString();
+
+            if (gold != null) gold.text = p.gold.ToString("N0");
+            if (crystals != null) crystals.text = p.crystals.ToString("N0");
+            if (contracts != null) contracts.text = $"{p.dailiesDone}/{Purse.DailiesPerDay}";
+            if (mode != null) mode.text = p.matchesPlayed < 5 ? "TRAINING  1 V 1" : "RANKED  1 V 1";
+        }
+
+        // ------------------------------------------------------------------ buttons
+
+        public void Play()
+        {
+            if (menu != null) menu.Play();
+        }
+
+        public void OpenRoad()
+        {
+            if (road != null) road.Open();
+        }
+
+        public void OpenSettings()
+        {
+            if (settings != null) settings.Open();
+        }
+
+        public void OpenShop() => Shop(0, -1);
+        public void OpenInventory() => Shop(1, -1);
+        public void OpenTreasury() => Shop(0, CosmeticCatalogue.Slots.Length);
+        public void OpenPlates() => Shop(1, System.Array.IndexOf(CosmeticCatalogue.Slots, Slot.Plate));
+
+        public void OpenContracts()
+        {
+            if (menu != null) menu.Dailies();
+        }
+
+        void Shop(int mode, int tab)
+        {
+            if (menu == null) return;
+            menu.Shop();
+            if (shop == null || !shop.isActiveAndEnabled) return;
+            shop.Mode(mode);
+            if (tab >= 0) shop.Tab(tab);
+        }
+    }
+}

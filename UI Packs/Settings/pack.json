@@ -1,0 +1,9 @@
+{
+  "name": "Settings",
+  "kind": "settings",
+  "version": 1,
+  "scene": "Assets/Scenes/Menu.unity",
+  "fonts": [],
+  "colors": [],
+  "sprites": []
+}

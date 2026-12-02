@@ -1,0 +1,160 @@
+{
+  "name": "Hud",
+  "kind": "hud",
+  "version": 1,
+  "scene": "",
+  "fonts": [],
+  "colors": [],
+  "sprites": [
+    {
+      "key": "hud/slot/frame",
+      "file": "sprites/hud~slot~frame.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "key": "hud/slot/frame-dashed",
+      "file": "sprites/hud~slot~frame-dashed.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "key": "hud/slot/glow",
+      "file": "sprites/hud~slot~glow.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/slot/swap-arrow",
+      "file": "sprites/hud~slot~swap-arrow.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/bar/frame",
+      "file": "sprites/hud~bar~frame.png",
+      "border": [
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "key": "hud/bar/fill",
+      "file": "sprites/hud~bar~fill.png",
+      "border": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "key": "hud/pip",
+      "file": "sprites/hud~pip.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/button/ring-154",
+      "file": "sprites/hud~button~ring-154.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/button/ring-130",
+      "file": "sprites/hud~button~ring-130.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/button/ring-101",
+      "file": "sprites/hud~button~ring-101.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/button/glyph-block",
+      "file": "sprites/hud~button~glyph-block.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/button/glyph-action",
+      "file": "sprites/hud~button~glyph-action.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/button/glyph-jump",
+      "file": "sprites/hud~button~glyph-jump.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/joystick/ring",
+      "file": "sprites/hud~joystick~ring.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/joystick/knob",
+      "file": "sprites/hud~joystick~knob.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
