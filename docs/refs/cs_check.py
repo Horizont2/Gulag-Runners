@@ -392,9 +392,26 @@ def defined_names(src):
     return out
 
 
+def static_imports(path, src):
+    """What `using static Some.Type;` brings in: the methods of the file that declares it."""
+    names = set()
+    here = os.path.dirname(os.path.abspath(__file__))
+    full = path if os.path.exists(path) else os.path.join(here, "..", "..", path)
+    root = os.path.dirname(os.path.abspath(full))
+    while root and os.path.basename(root) != "Assets":
+        root = os.path.dirname(root)
+    for m in re.finditer(r"^\s*using\s+static\s+[\w.]*?(\w+)\s*;", src, re.M):
+        cls = m.group(1)
+        for base, _dirs, files in os.walk(root or "."):
+            if cls + ".cs" in files:
+                with open(os.path.join(base, cls + ".cs"), encoding="utf-8", errors="ignore") as f:
+                    names |= defined_names(strip(f.read()) if "strip" in globals() else f.read())
+    return names
+
+
 def missing_calls(path, src):
     """Calls with no receiver that this file does not define."""
-    here = defined_names(src)
+    here = defined_names(src) | static_imports(path, src)
     out, said = [], set()
 
     for m in CALL.finditer(src):
