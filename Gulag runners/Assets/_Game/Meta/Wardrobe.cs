@@ -101,10 +101,38 @@ namespace GulagRunners.Meta
         }
 
         /// <summary>True when that exact piece is the one fitted.</summary>
+        /// <summary>
+        /// The nameplate's pieces live in the same saved list as the lock's, from slot
+        /// <see cref="PlateAt"/> on: one list of fitted pieces, two things built from them,
+        /// and no new save key for an old player's save to be missing.
+        /// </summary>
+        public const int PlateAt = 8;
+
+        public static string FittedTo(CosmeticCatalogue catalogue, List<string> parts,
+                                      PlatePart part)
+        {
+            int at = PlateAt + (int)part;
+            if (parts != null && at < parts.Count)
+            {
+                string saved = parts[at];
+                Cosmetic found = !string.IsNullOrEmpty(saved) && catalogue != null
+                    ? catalogue.Find(saved) : null;
+                if (found != null && found.slot == Slot.Plate && found.platePart == part)
+                    return saved;
+            }
+            Cosmetic fallback = catalogue != null ? catalogue.DefaultIn(part) : null;
+            return fallback != null ? fallback.id : "";
+        }
+
+        /// <summary>Built a piece at a time: the lock and the nameplate.</summary>
+        public static bool IsPieced(Slot slot) => slot == Slot.Lock || slot == Slot.Plate;
+
         public static bool IsFitted(CosmeticCatalogue catalogue, List<string> parts, string id)
         {
             Cosmetic item = catalogue != null ? catalogue.Find(id) : null;
-            if (item == null || item.slot != Slot.Lock) return false;
+            if (item == null) return false;
+            if (item.slot == Slot.Plate) return FittedTo(catalogue, parts, item.platePart) == id;
+            if (item.slot != Slot.Lock) return false;
             return FittedTo(catalogue, parts, item.part) == id;
         }
 
@@ -113,10 +141,10 @@ namespace GulagRunners.Meta
                                List<string> parts, string id)
         {
             Cosmetic item = catalogue != null ? catalogue.Find(id) : null;
-            if (item == null || item.slot != Slot.Lock) return Deal.NoSuchItem;
+            if (item == null || !IsPieced(item.slot)) return Deal.NoSuchItem;
             if (!Owns(catalogue, owned, id)) return Deal.NotOwned;
 
-            int at = (int)item.part;
+            int at = item.slot == Slot.Plate ? PlateAt + (int)item.platePart : (int)item.part;
             while (parts.Count <= at) parts.Add("");
             parts[at] = id;
             return Deal.Equipped;
@@ -155,7 +183,7 @@ namespace GulagRunners.Meta
 
             // A piece of the lock goes on the lock. One way in, so that nothing has to
             // remember which of the six slots is the one built out of pieces.
-            if (item.slot == Slot.Lock) return Fit(catalogue, owned, parts, id);
+            if (IsPieced(item.slot)) return Fit(catalogue, owned, parts, id);
 
             int at = (int)item.slot;
             while (equipped.Count <= at) equipped.Add("");
@@ -191,7 +219,7 @@ namespace GulagRunners.Meta
 
             // A piece of the lock is FITTED rather than worn, and the button says so: you
             // are not putting the lock on, you are building it.
-            if (item.slot == Slot.Lock)
+            if (IsPieced(item.slot))
             {
                 if (IsFitted(catalogue, parts, id)) return "FITTED";
                 return Owns(catalogue, owned, id) ? "FIT" : "BUY";

@@ -328,3 +328,564 @@ MonoBehaviour:
     isDefault: 0
     applies: Sitting
     part: 0
+  - id: plate.banner.silver
+    shown: SILVER STANDARD
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 1
+  - id: plate.banner.gold
+    shown: GOLD STANDARD
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 1
+  - id: plate.banner.platinum
+    shown: PLATINUM STANDARD
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 1
+  - id: plate.banner.diamond
+    shown: DIAMOND STANDARD
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 1
+  - id: plate.banner.master
+    shown: MASTER'S STANDARD
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 1
+  - id: plate.banner.grandmaster
+    shown: GRANDMASTER'S STANDARD
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 1
+  - id: plate.banner.champion
+    shown: CHAMPION'S STANDARD
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 1
+  - id: plate.frame.plain
+    shown: PLAIN EDGE
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 1
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 0
+  - id: plate.frame.rivets
+    shown: RIVETED IRON
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 1
+  - id: plate.frame.rope
+    shown: BOUND ROPE
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 1
+  - id: plate.frame.silver
+    shown: SILVER TRIM
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 1
+  - id: plate.frame.gold
+    shown: GOLD TRIM
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 1
+  - id: plate.frame.platinum
+    shown: PLATINUM TRIM
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 1
+  - id: plate.frame.diamond
+    shown: CUT DIAMOND
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 1
+  - id: plate.frame.master
+    shown: MASTER'S EDGE
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 1
+  - id: plate.frame.grandmaster
+    shown: GRANDMASTER'S EDGE
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 1
+  - id: plate.frame.laurel
+    shown: CHAMPION'S LAUREL
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 1
+    earned: 1
+  - id: plate.title.none
+    shown: NO TITLE
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 1
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 0
+  - id: plate.title.fresh
+    shown: FRESH MEAT
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.brawler
+    shown: BRAWLER
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.lockpick
+    shown: LOCKPICK
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.runner
+    shown: RUNNER
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.escapee
+    shown: ESCAPEE
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.unbroken
+    shown: UNBROKEN
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.ironwill
+    shown: IRON WILL
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.warden
+    shown: WARDEN'S BANE
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.master
+    shown: MASTER OF THE YARD
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.grandmaster
+    shown: GRANDMASTER
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.title.champion
+    shown: CHAMPION
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 2
+    earned: 1
+  - id: plate.ink.chalk
+    shown: CHALK
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 1
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 3
+    earned: 0
+  - id: plate.ink.rust
+    shown: RUST
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.88, g: 0.47, b: 0.26, a: 1}
+    platePart: 3
+    earned: 1
+  - id: plate.ink.moss
+    shown: MOSS
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.56, g: 0.8, b: 0.42, a: 1}
+    platePart: 3
+    earned: 1
+  - id: plate.ink.frost
+    shown: FROST
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.56, g: 0.86, b: 1.0, a: 1}
+    platePart: 3
+    earned: 1
+  - id: plate.ink.blood
+    shown: BLOOD
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.92, g: 0.22, b: 0.24, a: 1}
+    platePart: 3
+    earned: 1
+  - id: plate.ink.violet
+    shown: VIOLET
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.74, g: 0.47, b: 1.0, a: 1}
+    platePart: 3
+    earned: 1
+  - id: plate.ink.gold
+    shown: GOLD LEAF
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1.0, g: 0.8, b: 0.3, a: 1}
+    platePart: 3
+    earned: 1
+  - id: plate.badge.rank
+    shown: RANK
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 1
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 0
+  - id: plate.badge.key
+    shown: OLD KEY
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 1
+  - id: plate.badge.pouch
+    shown: COIN POUCH
+    slot: 3
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 1
+  - id: plate.badge.shield
+    shown: OAK SHIELD
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 1
+  - id: plate.badge.swords
+    shown: CROSSED BLADES
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 1
+  - id: plate.badge.axe
+    shown: WAR AXE
+    slot: 3
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 1
+  - id: plate.badge.helm
+    shown: KNIGHT HELM
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 1
+  - id: plate.badge.cup
+    shown: CHAMPION'S CUP
+    slot: 3
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 4
+    earned: 1
+  - id: runner.moss
+    shown: GRAVE MOSS
+    slot: 0
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.38, g: 0.48, b: 0.3, a: 1}
+    platePart: 0
+    earned: 1
+  - id: runner.frost
+    shown: FROSTBITE
+    slot: 0
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.56, g: 0.72, b: 0.86, a: 1}
+    platePart: 0
+    earned: 1
+  - id: runner.royal
+    shown: ROYAL GUARD
+    slot: 0
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.26, g: 0.31, b: 0.63, a: 1}
+    platePart: 0
+    earned: 1
+  - id: runner.champion
+    shown: CHAMPION'S GOLD
+    slot: 0
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.86, g: 0.66, b: 0.25, a: 1}
+    platePart: 0
+    earned: 1
+  - id: weapon.obsidian
+    shown: OBSIDIAN
+    slot: 1
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.13, g: 0.13, b: 0.15, a: 1}
+    platePart: 0
+    earned: 1
+  - id: weapon.frost
+    shown: FROST STEEL
+    slot: 1
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.7, g: 0.86, b: 0.96, a: 1}
+    platePart: 0
+    earned: 1
+  - id: weapon.champion
+    shown: CHAMPION'S EDGE
+    slot: 1
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.96, g: 0.73, b: 0.3, a: 1}
+    platePart: 0
+    earned: 1

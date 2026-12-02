@@ -66,12 +66,23 @@ namespace GulagRunners.Meta
                  "Trophies.Change, which pulls it toward what the hidden rating is worth.")]
         public int trophies;
 
-        [Tooltip("The most this player has held. The trophy road pays by THIS, so a lost " +
-                 "match never takes back a reward already reached.")]
+        [Tooltip("The most this player has ever held, across seasons. The trophy road pays " +
+                 "by THIS, so neither a lost match nor a season reset takes back a reward " +
+                 "already reached.")]
         public int bestTrophies;
 
         [Tooltip("What the last ranked match did to the trophies, for the result screen.")]
         public int lastTrophyChange;
+
+        [Header("Trophy road")]
+        [Tooltip("Free-row rewards taken: tier n is bit n.")]
+        public ulong roadFree;
+
+        [Tooltip("Premium-row rewards taken: tier n is bit n.")]
+        public ulong roadPremium;
+
+        [Tooltip("The premium row is unlocked, for good.")]
+        public bool hasRoadPremium;
 
         [Header("History")]
         public int matchesPlayed;
@@ -364,7 +375,6 @@ namespace GulagRunners.Meta
             deviation = next.Deviation;
             volatility = next.Volatility;
             trophies = Trophies.SeasonReset(trophies);
-            bestTrophies = trophies;
             if (persist) Save();
         }
 
@@ -383,6 +393,62 @@ namespace GulagRunners.Meta
                 if (!string.IsNullOrEmpty(part)) out_.Add(part);
             return out_;
         }
+
+        /// <summary>
+        /// A list whose POSITION means something -- worn is indexed by slot, pieces by part --
+        /// read back with its empty places kept. Split drops them, and that shifted every
+        /// later slot down: a pose bought by a player who had never picked a runner loaded
+        /// as nothing at all, because it was now sitting in the runner's place.
+        /// </summary>
+        static ulong Mask(string saved) =>
+            ulong.TryParse(saved, System.Globalization.NumberStyles.HexNumber,
+                           System.Globalization.CultureInfo.InvariantCulture, out ulong m) ? m : 0UL;
+
+        static List<string> Positional(string saved)
+        {
+            List<string> out_ = new List<string>();
+            if (string.IsNullOrEmpty(saved)) return out_;
+            out_.AddRange(saved.Split('|'));
+            return out_;
+        }
+
+        /// <summary>Takes one reward off the trophy road.</summary>
+        public Claim ClaimRoad(TrophyRoad road, CosmeticCatalogue catalogue, int tier, Lane lane)
+        {
+            Claim done = Road.Take(road, catalogue, tier, lane, bestTrophies, ref roadFree,
+                                   ref roadPremium, hasRoadPremium, ref gold, owned);
+            if (done == Claim.Claimed && persist) Save();
+            return done;
+        }
+
+        /// <summary>Takes everything reached and not yet taken. Returns how many.</summary>
+        public int ClaimAllRoad(TrophyRoad road, CosmeticCatalogue catalogue)
+        {
+            int n = 0;
+            int count = road != null ? Mathf.Min(road.Count, Road.MaxTiers) : 0;
+            for (int i = 0; i < count; i++)
+                foreach (Lane lane in new[] { Lane.Free, Lane.Premium })
+                    if (Road.Take(road, catalogue, i, lane, bestTrophies, ref roadFree,
+                                  ref roadPremium, hasRoadPremium, ref gold, owned)
+                        == Claim.Claimed) n++;
+            if (n > 0 && persist) Save();
+            return n;
+        }
+
+        /// <summary>Unlocks the premium row for gold.</summary>
+        public Claim UnlockRoadPremium(TrophyRoad road)
+        {
+            if (hasRoadPremium) return Claim.AlreadyUnlocked;
+            int price = road != null ? road.premiumPrice : int.MaxValue;
+            if (gold < price) return Claim.NotEnoughGold;
+            gold -= price;
+            hasRoadPremium = true;
+            if (persist) Save();
+            return Claim.Unlocked;
+        }
+
+        public int RoadWaiting(TrophyRoad road) =>
+            Road.Waiting(road, bestTrophies, roadFree, roadPremium, hasRoadPremium);
 
         /// <summary>Spends gold if there is enough. True when it went through.</summary>
         public bool Spend(int cost)
@@ -403,6 +469,10 @@ namespace GulagRunners.Meta
             lastPlayedDay = -1;
             owned = new List<string>();
             equipped = new List<string>();
+            parts = new List<string>();
+            trophies = bestTrophies = lastTrophyChange = 0;
+            roadFree = roadPremium = 0UL;
+            hasRoadPremium = false;
             if (persist) Save();
             saveState = "wiped";
         }
@@ -427,6 +497,9 @@ namespace GulagRunners.Meta
             PlayerPrefs.SetInt(Key + "won", matchesWon);
             PlayerPrefs.SetInt(Key + "trophies", trophies);
             PlayerPrefs.SetInt(Key + "best", bestTrophies);
+            PlayerPrefs.SetString(Key + "road.free", roadFree.ToString("X"));
+            PlayerPrefs.SetString(Key + "road.premium", roadPremium.ToString("X"));
+            PlayerPrefs.SetInt(Key + "road.unlocked", hasRoadPremium ? 1 : 0);
             // The MASK and the day's pick count, which are what the day actually is.
             // Version 5 saved a COUNT here and version 6 does not, because a count cannot
             // say WHICH tasks are done -- see the version note above. Saving DailiesDone
@@ -474,6 +547,9 @@ namespace GulagRunners.Meta
                 trophies = Mathf.Max(0, PlayerPrefs.GetInt(Key + "trophies", trophies));
                 bestTrophies = Mathf.Max(trophies, PlayerPrefs.GetInt(Key + "best", trophies));
             }
+            roadFree = Mask(PlayerPrefs.GetString(Key + "road.free", ""));
+            roadPremium = Mask(PlayerPrefs.GetString(Key + "road.premium", ""));
+            hasRoadPremium = PlayerPrefs.GetInt(Key + "road.unlocked", 0) == 1;
             // The old "dailies" key is deliberately not read. It held a count, and there
             // is no honest way to turn "two of them are done" into WHICH two -- any guess
             // would hand the player a finished task they have not done, or re-charge them
@@ -513,8 +589,18 @@ namespace GulagRunners.Meta
             daysInARow = Mathf.Max(0, PlayerPrefs.GetInt(Key + "inarow", daysInARow));
 
             owned = Split(PlayerPrefs.GetString(Key + "owned", ""));
-            equipped = Split(PlayerPrefs.GetString(Key + "worn", ""));
-            parts = Split(PlayerPrefs.GetString(Key + "parts", ""));
+            equipped = Positional(PlayerPrefs.GetString(Key + "worn", ""));
+            parts = Positional(PlayerPrefs.GetString(Key + "parts", ""));
+
+            // The plate used to be worn whole, in the Plate slot. It is a Banner now, fitted
+            // in the plate's first piece -- so what was worn is carried across once.
+            int plateSlot = (int)Slot.Plate, banner = Wardrobe.PlateAt + (int)PlatePart.Banner;
+            if (plateSlot < equipped.Count && !string.IsNullOrEmpty(equipped[plateSlot])
+                && (banner >= parts.Count || string.IsNullOrEmpty(parts[banner])))
+            {
+                while (parts.Count <= banner) parts.Add("");
+                parts[banner] = equipped[plateSlot];
+            }
 
             saveState = $"loaded v{found}: {gold}g, {matchesPlayed} played, "
                         + $"{daysInARow} day(s) in a row, {Count(owned)} owned"

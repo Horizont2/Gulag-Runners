@@ -73,7 +73,7 @@ def catalogue():
             continue
         if current is None:
             continue
-        m = re.match(r"\s*(shown|slot|tier|price|isDefault|applies|part|tint): (.*)$",
+        m = re.match(r"\s*(shown|slot|tier|price|isDefault|applies|part|tint|platePart|earned): (.*)$",
                      line)
         if m:
             current[m.group(1)] = m.group(2).strip()
@@ -134,9 +134,9 @@ def main():
             problems.append(f"the {name} slot has nothing in it at all, so its tab opens "
                             f"on an empty list")
             continue
-        # The lock is the one slot built out of pieces, so it has one free piece per PART
-        # rather than one per slot. That is checked below, where the parts are.
-        if name == "Lock":
+        # The lock and the nameplate are built out of pieces, so each has one free piece
+        # per PART rather than one per slot. Those are checked below, where the parts are.
+        if name in ("Lock", "Plate"):
             continue
         if len(defaults) != 1:
             problems.append(
@@ -241,6 +241,21 @@ def main():
     for r in strays:
         problems.append(f"{r['id']} is part {r.get('part')} of the lock, which is not one "
                         f"of the {len(LOCK_PARTS)}")
+
+    # ---- the nameplate, built out of pieces like the lock: behind the name, round it,
+    # under it, the colour it is written in, and the mark beside it.
+    plate = [r for r in rows if r.get("slot") == "3"]
+    for i, name in enumerate(["Banner", "Frame", "Title", "Ink", "Badge"]):
+        mine = [r for r in plate if (r.get("platePart") or "0") == str(i)]
+        free = [r for r in mine if r.get("isDefault") == "1"]
+        notes.append(f"    plate {name}: {len(mine)} piece(s), {len(free)} free")
+        if len(free) != 1:
+            problems.append(
+                f"the nameplate's {name} has {len(free)} free piece(s) and needs exactly "
+                f"one, or the plate is drawn with a hole in it before anything is earned")
+    for r in rows:
+        if r.get("slot") != "3" and (r.get("platePart") or "0") != "0":
+            problems.append(f"{r['id']} is not a nameplate piece but carries a platePart")
 
     outside = [r for r in rows
                if r.get("slot") != "4" and (r.get("part") or "0") != "0"]

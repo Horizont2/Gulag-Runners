@@ -101,6 +101,11 @@ namespace GulagRunners.Game
         {
             List<Cosmetic> all = catalogue != null
                 ? catalogue.InSlot(slot) : new List<Cosmetic>();
+
+            // What the trophy road gives is never on sale, so it is listed only once it is
+            // the player's -- then it can be worn from here like anything bought.
+            all.RemoveAll(c => c.earned && (progress == null
+                                            || !Wardrobe.Owns(catalogue, progress.owned, c.id)));
             if (!ownedOnly) return all;
 
             List<Cosmetic> mine = new List<Cosmetic>();
@@ -123,6 +128,9 @@ namespace GulagRunners.Game
             if (slot == Slot.Lock)
                 return Wardrobe.FittedTo(catalogue, progress != null ? progress.parts : null,
                                          CosmeticCatalogue.Parts[0]);
+            if (slot == Slot.Plate)
+                return Wardrobe.FittedTo(catalogue, progress != null ? progress.parts : null,
+                                         PlatePart.Banner);
             return Wardrobe.WornIn(catalogue, progress != null ? progress.equipped : null,
                                    slot);
         }
@@ -343,7 +351,7 @@ namespace GulagRunners.Game
                                               item.id));
 
             bool canAfford = progress != null && progress.gold >= item.Cost;
-            bool already = item.slot == Slot.Lock
+            bool already = Wardrobe.IsPieced(item.slot)
                 ? Wardrobe.IsFitted(catalogue, progress != null ? progress.parts : null, item.id)
                 : Wardrobe.IsWorn(catalogue, worn, item.id);
             canActChanged?.Invoke(mine ? !already : canAfford);

@@ -96,6 +96,21 @@ namespace GulagRunners.Meta
     /// the game means a player who has learnt what violet means in a chest has learnt what
     /// it means in the shop.
     /// </summary>
+    /// <summary>
+    /// The pieces of a NAMEPLATE. Like the lock, a plate is built a piece at a time: what is
+    /// behind the name, what is round it, the line under it, the colour it is written in,
+    /// and the mark beside it. The four plates that were sold whole are Banners now, so
+    /// nothing anybody bought has gone.
+    /// </summary>
+    public enum PlatePart : byte
+    {
+        Banner = 0,
+        Frame = 1,
+        Title = 2,
+        Ink = 3,
+        Badge = 4,
+    }
+
     public enum Tier : byte
     {
         Common = 0,
@@ -155,6 +170,14 @@ namespace GulagRunners.Meta
                  "Alpha ZERO means no tint: the thing keeps the colours it was made with, " +
                  "which is what every default should be.")]
         public Color tint = new Color(1f, 1f, 1f, 0f);
+
+        [Tooltip("Plate slot only: WHICH PIECE of the nameplate this is. A Title's text is " +
+                 "its shown name; an Ink's colour is its tint.")]
+        public PlatePart platePart = PlatePart.Banner;
+
+        [Tooltip("Earned, never sold: it comes from the trophy road. The shop lists it only " +
+                 "once it is owned, so it can be worn from there like anything else.")]
+        public bool earned;
 
         /// <summary>Whether this is a colourway at all. Alpha zero is "leave it alone".</summary>
         public bool Tints => tint.a > 0.001f;
@@ -252,6 +275,38 @@ namespace GulagRunners.Meta
         };
 
         /// <summary>The pieces of a lock, in the order the save indexes them by.</summary>
+        public static readonly PlatePart[] PlateParts =
+        {
+            PlatePart.Banner, PlatePart.Frame, PlatePart.Title, PlatePart.Ink, PlatePart.Badge,
+        };
+
+        public static string Name(PlatePart part) => part switch
+        {
+            PlatePart.Banner => "BANNER",
+            PlatePart.Frame => "FRAME",
+            PlatePart.Title => "TITLE",
+            PlatePart.Ink => "INK",
+            _ => "BADGE",
+        };
+
+        public List<Cosmetic> InPart(PlatePart part)
+        {
+            List<Cosmetic> found = new List<Cosmetic>();
+            if (items == null) return found;
+            foreach (Cosmetic c in items)
+                if (c != null && c.slot == Slot.Plate && c.platePart == part) found.Add(c);
+            return found;
+        }
+
+        public Cosmetic DefaultIn(PlatePart part)
+        {
+            if (items == null) return null;
+            foreach (Cosmetic c in items)
+                if (c != null && c.slot == Slot.Plate && c.platePart == part && c.isDefault)
+                    return c;
+            return null;
+        }
+
         public static readonly LockPart[] Parts =
         {
             LockPart.Plate, LockPart.Bezel, LockPart.Keys, LockPart.Bolts, LockPart.Glow,
