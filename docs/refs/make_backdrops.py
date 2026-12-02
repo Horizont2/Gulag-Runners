@@ -1177,6 +1177,10 @@ def main(argv):
     made = []
 
     for theme in THEMES:
+        # Painted layers win. paint_backdrops.py builds these themes from backdrop_src/,
+        # and drawing the procedural ones here would quietly put the old art back.
+        if os.path.exists(os.path.join(HERE, "backdrop_src", theme + "_far.webp")):
+            continue
         for i, layer in enumerate(LAYERS):
             w, h = layer["pixels"]
             name = "bg_%s_%s" % (theme, layer["name"])
