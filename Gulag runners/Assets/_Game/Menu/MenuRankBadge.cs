@@ -17,8 +17,9 @@ namespace GulagRunners.Game
         [Tooltip("The image the badge is drawn into.")]
         public Image target;
 
-        [Tooltip("Bronze, Silver, Gold, Platinum, Diamond, Runner — in that order.")]
-        public Sprite[] badges = new Sprite[6];
+        [Tooltip("Bronze, Silver, Gold, Platinum, Diamond, Master, Grandmaster, Champion -- " +
+                 "in that order. A shorter list shows its last badge for the ranks above it.")]
+        public Sprite[] badges = new Sprite[8];
 
         [Tooltip("Optional. Shown while the player is still in their first five matches " +
                  "and has no league at all. docs/09 says those are TRAINING and says so " +
@@ -33,7 +34,8 @@ namespace GulagRunners.Game
             if (target == null) target = GetComponent<Image>();
             if (target == null) return;
 
-            Sprite want = league >= 0 && league < badges.Length ? badges[league] : unranked;
+            Sprite want = league >= 0 && badges.Length > 0
+                ? badges[Mathf.Min(league, badges.Length - 1)] : unranked;
             if (want != null && target.sprite != want) target.sprite = want;
         }
     }

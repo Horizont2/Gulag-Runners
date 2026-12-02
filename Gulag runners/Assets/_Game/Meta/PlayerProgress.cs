@@ -61,6 +61,18 @@ namespace GulagRunners.Meta
 
         public double volatility = 0.06;
 
+        [Header("Trophies")]
+        [Tooltip("What the player sees, earns and loses. Moved each ranked match by " +
+                 "Trophies.Change, which pulls it toward what the hidden rating is worth.")]
+        public int trophies;
+
+        [Tooltip("The most this player has held. The trophy road pays by THIS, so a lost " +
+                 "match never takes back a reward already reached.")]
+        public int bestTrophies;
+
+        [Tooltip("What the last ranked match did to the trophies, for the result screen.")]
+        public int lastTrophyChange;
+
         [Header("History")]
         public int matchesPlayed;
         public int matchesWon;
@@ -151,7 +163,7 @@ namespace GulagRunners.Meta
         /// are the wrong two. Today's progress starts again instead, which is what it does
         /// every morning in any case.
         /// </summary>
-        const int Version = 6;
+        const int Version = 7;
 
         /// <summary>Days of play in a row that earn docs/09's weekly streak.</summary>
         public const int DaysInAStreak = 7;
@@ -175,9 +187,11 @@ namespace GulagRunners.Meta
 
         /// <summary>The league to show, and how far through it this player is.</summary>
         public string LeagueName => matchesPlayed < 5
-            ? "Training" : Ladder.Name(rating);
+            ? "Training" : Trophies.Name(trophies);
 
-        public float LeagueProgress => (float)Ladder.Progress(rating);
+        public float LeagueProgress => (float)Trophies.Progress(trophies);
+
+        public Rank Rank => Trophies.RankOf(trophies);
 
         /// <summary>docs/09 protects the first twenty. Below that, show the count instead.</summary>
         public int PlacementLeft => Mathf.Max(0, 20 - matchesPlayed);
@@ -247,6 +261,11 @@ namespace GulagRunners.Meta
             // in training for ever.
             if (!facts.AgainstBot)
             {
+                // Trophies first, against the rating the player brought INTO the match.
+                lastTrophyChange = Trophies.Change(trophies, facts.Won, rating);
+                trophies += lastTrophyChange;
+                if (trophies > bestTrophies) bestTrophies = trophies;
+
                 Rating next = Glicko2.Update(AsRating, opponent, facts.Won ? 1.0 : 0.0);
                 rating = next.Value;
                 deviation = next.Deviation;
@@ -344,6 +363,8 @@ namespace GulagRunners.Meta
             rating = next.Value;
             deviation = next.Deviation;
             volatility = next.Volatility;
+            trophies = Trophies.SeasonReset(trophies);
+            bestTrophies = trophies;
             if (persist) Save();
         }
 
@@ -404,6 +425,8 @@ namespace GulagRunners.Meta
 
             PlayerPrefs.SetInt(Key + "played", matchesPlayed);
             PlayerPrefs.SetInt(Key + "won", matchesWon);
+            PlayerPrefs.SetInt(Key + "trophies", trophies);
+            PlayerPrefs.SetInt(Key + "best", bestTrophies);
             // The MASK and the day's pick count, which are what the day actually is.
             // Version 5 saved a COUNT here and version 6 does not, because a count cannot
             // say WHICH tasks are done -- see the version note above. Saving DailiesDone
@@ -442,6 +465,15 @@ namespace GulagRunners.Meta
             gold = PlayerPrefs.GetInt(Key + "gold", gold);
             matchesPlayed = PlayerPrefs.GetInt(Key + "played", matchesPlayed);
             matchesWon = PlayerPrefs.GetInt(Key + "won", matchesWon);
+
+            // A save from before trophies existed has a rating and no trophies. Starting a
+            // veteran at nought would drop them to Bronze for nothing they did, so they start
+            // where their rating says they belong -- short of Champion, which is earned.
+            if (PlayerPrefs.HasKey(Key + "trophies"))
+            {
+                trophies = Mathf.Max(0, PlayerPrefs.GetInt(Key + "trophies", trophies));
+                bestTrophies = Mathf.Max(trophies, PlayerPrefs.GetInt(Key + "best", trophies));
+            }
             // The old "dailies" key is deliberately not read. It held a count, and there
             // is no honest way to turn "two of them are done" into WHICH two -- any guess
             // would hand the player a finished task they have not done, or re-charge them
@@ -472,6 +504,11 @@ namespace GulagRunners.Meta
             rating = Get("rating", rating);
             deviation = Get("deviation", deviation);
             volatility = Get("volatility", volatility);
+            if (!PlayerPrefs.HasKey(Key + "trophies") && matchesPlayed >= 5)
+            {
+                trophies = Mathf.Min(Trophies.Target(rating), Trophies.Floors[(int)Rank.Grandmaster]);
+                bestTrophies = trophies;
+            }
             lastPlayedDay = PlayerPrefs.GetInt(Key + "day", lastPlayedDay);
             daysInARow = Mathf.Max(0, PlayerPrefs.GetInt(Key + "inarow", daysInARow));
 
@@ -500,8 +537,11 @@ namespace GulagRunners.Meta
                 return $" (a v{found} save: what is worn was written against the older "
                      + "slots, so anything that no longer lines up reads as that slot's "
                      + "default, and the lock has no pieces fitted. Nothing owned was lost)";
-            return $" (a v{found} save: the lock has no pieces fitted, which is what a lock "
-                 + "nobody has improved looks like)";
+            if (found < 6)
+                return $" (a v{found} save: the lock has no pieces fitted, which is what a "
+                     + "lock nobody has improved looks like)";
+            return $" (a v{found} save: no trophies yet, so they start at what the rating "
+                 + "is worth)";
         }
 
         /// <summary>

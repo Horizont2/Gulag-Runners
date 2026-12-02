@@ -255,8 +255,8 @@ namespace GulagRunners.Game
             leagueFilled?.Invoke(Mathf.Clamp01(profile.leagueProgress));
             leagueBadgeChanged?.Invoke(progress != null && progress.matchesPlayed < 5
                 ? -1
-                : (int)GulagRunners.Meta.Ladder.LeagueOf(
-                      progress != null ? progress.rating : 1500.0));
+                : (int)GulagRunners.Meta.Trophies.RankOf(
+                      progress != null ? progress.trophies : 0));
 
             dailiesChanged?.Invoke($"{profile.dailiesDone}/{Mathf.Max(1, profile.dailiesTotal)}");
         }
