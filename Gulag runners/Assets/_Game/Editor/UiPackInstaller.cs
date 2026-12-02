@@ -123,6 +123,7 @@ namespace GulagRunners.GameEditor
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             string back = SceneManager.GetActiveScene().path;
             List<string> report = new List<string>();
+            List<string> trace = new List<string>();
             try
             {
                 UiArt art = null;
@@ -141,6 +142,7 @@ namespace GulagRunners.GameEditor
                     {
                         Debug.LogException(e);
                         built = "FAILED: " + e.Message;
+                        trace.Add($"--- {p.name}\n{e}");
                     }
                     report.Add($"{p.name} v{p.version} ({p.sprites.Length} sprites): {built}");
                 }
@@ -153,6 +155,13 @@ namespace GulagRunners.GameEditor
             if (!string.IsNullOrEmpty(back) && File.Exists(back))
                 EditorSceneManager.OpenScene(back, OpenSceneMode.Single);
             Debug.Log("UI packs installed:\n  " + string.Join("\n  ", report));
+            // Kept beside the packs, so a failure can be read (and sent) after the dialog is gone.
+            try
+            {
+                File.WriteAllText(Path.Combine(PacksRoot(), "install-log.txt"),
+                    $"{DateTime.Now:u}\n\n{string.Join("\n", report)}\n\n{string.Join("\n\n", trace)}\n");
+            }
+            catch (Exception e) { Debug.LogWarning("Could not write the install log: " + e.Message); }
             EditorUtility.DisplayDialog("UI packs", string.Join("\n\n", report), "OK");
         }
 
