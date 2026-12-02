@@ -34,6 +34,66 @@ namespace GulagRunners.Game
     }
 
     /// <summary>Shared helper: show one model out of a set and hide the rest.</summary>
+    /// <summary>
+    /// How each weapon this game ships sits in the fist, set by hand from its model.
+    ///
+    /// ModelShape measures which way a weapon points well; it cannot tell which SIDE of the
+    /// haft a head belongs on, because the flat of a blade is a plane and its normal comes
+    /// out of the measurement with either sign. On the axe and the scythe it came out the
+    /// wrong one, and both were carried with the head pointing up off a forward arm. So
+    /// every weapon's grip is written here, once, for every scene: in model space, the
+    /// blade runs from the grip to the tip, and cross(blade, flat) is the side that faces
+    /// DOWN when the arm points forward -- an axe's edge, a scythe's blade.
+    ///
+    /// A list row in the inspector with its own axes still wins; zero there means "use
+    /// this table", which is what every row in the project says.
+    /// </summary>
+    public static class WeaponGrips
+    {
+        struct Grip
+        {
+            public Vector3 blade, flat;
+            public Grip(Vector3 blade, Vector3 flat) { this.blade = blade; this.flat = flat; }
+        }
+
+        static readonly Vector3 Up = new Vector3(0f, 1f, 0f);
+        static readonly Vector3 Front = new Vector3(0f, 0f, 1f);
+        static readonly Vector3 Back = new Vector3(0f, 0f, -1f);
+
+        static Grip For(ItemId item) => item switch
+        {
+            // Flat blades, the same on both edges: the sign of the flat only decides which
+            // face the camera sees, and both faces are the same.
+            ItemId.Dagger => new Grip(Up, Back),
+            ItemId.Sword => new Grip(Up, Back),
+            ItemId.Gladius => new Grip(Up, Front),
+            ItemId.Spear => new Grip(Up, Front),
+            ItemId.Warhammer => new Grip(Up, Front),
+            ItemId.Saber => new Grip(Up, Back),
+            // One-sided: the head is on the model's -X, so the flat is -Z to put it under a
+            // forward arm. These two were the ones carried upside down.
+            ItemId.Axe => new Grip(Up, Back),
+            ItemId.Scythe => new Grip(new Vector3(-0.2867f, 0.958f, 0f), Back),
+            // Round heads have no flat, and their roll is the clip's to decide.
+            ItemId.Club => new Grip(Up, Vector3.zero),
+            ItemId.Mace => new Grip(Up, Vector3.zero),
+            ItemId.FlangedMace => new Grip(Up, Vector3.zero),
+            _ => new Grip(Vector3.zero, Vector3.zero),
+        };
+
+        /// <summary>The grip for this weapon, filling in whichever of the two axes is zero.</summary>
+        public static void Fill(ItemId item, ref Vector3 blade, ref Vector3 flat)
+        {
+            Grip g = For(item);
+            if (blade.sqrMagnitude <= 1e-6f) blade = g.blade;
+            // A flat only goes with the blade it was worked out against: a row that authors
+            // a different line keeps measuring its own flat.
+            if (flat.sqrMagnitude <= 1e-6f && g.blade.sqrMagnitude > 1e-6f
+                && Vector3.Dot(blade.normalized, g.blade.normalized) > 0.99f)
+                flat = g.flat;
+        }
+    }
+
     public static class ItemModels
     {
         public static GameObject Show(ItemModel[] models, ItemId item)

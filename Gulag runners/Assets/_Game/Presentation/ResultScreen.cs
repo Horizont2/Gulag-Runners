@@ -209,7 +209,8 @@ namespace GulagRunners.Game
             ShowTrophies(before);
             delta.text = !ranked ? "TRAINING" : change > 0 ? "+" + change : change < 0 ? "−" + (-change) : "±0";
             delta.color = !ranked || change == 0 ? art.Colour("muted", Color.grey)
-                        : change > 0 ? art.Colour("claimed", Color.green) : art.Colour("danger", Color.red);
+                        // Brass, not green: the arena keeps green for the poison and nothing else.
+                        : change > 0 ? art.Colour("brass", Color.yellow) : art.Colour("danger", Color.red);
             delta.rectTransform.localScale = Vector3.zero;
             if (rankStamp != null) rankStamp.gameObject.SetActive(false);
 

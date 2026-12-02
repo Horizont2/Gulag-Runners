@@ -143,6 +143,7 @@ namespace GulagRunners.Game
                     if (m == null || m.root != root) continue;
                     blade = m.bladeAxis;
                     flat = m.flatAxis;
+                    WeaponGrips.Fill(m.item, ref blade, ref flat);
                     break;
                 }
 

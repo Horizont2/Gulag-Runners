@@ -155,6 +155,86 @@
         0,
         0
       ]
+    },
+    {
+      "key": "hud/icon/coif",
+      "file": "sprites/hud~icon~coif.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/icon/great-helm",
+      "file": "sprites/hud~icon~great-helm.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/icon/chainmail",
+      "file": "sprites/hud~icon~chainmail.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/icon/plate",
+      "file": "sprites/hud~icon~plate.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/icon/club",
+      "file": "sprites/hud~icon~club.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/icon/sword",
+      "file": "sprites/hud~icon~sword.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/icon/belt",
+      "file": "sprites/hud~icon~belt.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "hud/icon/bandage",
+      "file": "sprites/hud~icon~bandage.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
     }
   ]
 }

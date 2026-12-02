@@ -375,6 +375,16 @@
       ]
     },
     {
+      "key": "stamp.done",
+      "file": "sprites/stamp.done.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
       "key": "glyph.check",
       "file": "sprites/glyph.check.png",
       "border": [
@@ -387,6 +397,16 @@
     {
       "key": "glyph.arrow-left",
       "file": "sprites/glyph.arrow-left.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "glyph.arrow-right",
+      "file": "sprites/glyph.arrow-right.png",
       "border": [
         0,
         0,
@@ -917,6 +937,66 @@
     {
       "key": "icon.money-stack",
       "file": "sprites/icon.money-stack.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.person",
+      "file": "sprites/icon.person.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.histogram",
+      "file": "sprites/icon.histogram.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.medal",
+      "file": "sprites/icon.medal.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.calendar",
+      "file": "sprites/icon.calendar.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.stopwatch",
+      "file": "sprites/icon.stopwatch.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "icon.contract",
+      "file": "sprites/icon.contract.png",
       "border": [
         0,
         0,

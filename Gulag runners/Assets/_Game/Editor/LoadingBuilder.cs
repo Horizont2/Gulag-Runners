@@ -24,6 +24,7 @@ namespace GulagRunners.GameEditor
         {
             A = art;
             Scene scene = OpenMenu(scenePath);
+            string search = BuildSearch(scene, art);
             // Over the search (10) and the menu screens, under ScreenFade (32000).
             GameObject rootGo = Overlay(scene, RootName, art, 200, out CanvasGroup group, out RectTransform sheet, false);
             LoadingScreen screen = rootGo.AddComponent<LoadingScreen>();
@@ -115,7 +116,98 @@ namespace GulagRunners.GameEditor
             rootGo.SetActive(true);
             Save(scene);
             string missing = screen.search == null ? " -- no MatchSearch in the scene, so it will never show" : "";
-            return $"built '{RootName}' in {scene.name}{missing}";
+            return $"built '{RootName}' and {search} in {scene.name}{missing}";
+        }
+
+        // ------------------------------------------------------------------ the search
+
+        /// <summary>
+        /// The search screen, redrawn on the object MatchSearch already lives on: its old
+        /// children go, its events are pointed at the new screen, and the search itself --
+        /// and everything that references it -- is left exactly where it was.
+        /// </summary>
+        static string BuildSearch(Scene scene, UiArt art)
+        {
+            MatchSearch ms = FindInScene<MatchSearch>(scene);
+            if (ms == null) return "no search (no MatchSearch in the menu)";
+            Transform root = ms.transform;
+            Canvas canvas = root.GetComponent<Canvas>();
+            if (canvas == null) return "no search (MatchSearch is not on a canvas)";
+
+            for (int i = root.childCount - 1; i >= 0; i--) Object.DestroyImmediate(root.GetChild(i).gameObject);
+            MenuBackdrop old = root.GetComponent<MenuBackdrop>();
+            if (old != null) Object.DestroyImmediate(old);
+            ms.backdrop = null;
+            foreach (UnityEngine.Events.UnityEventBase ev in new UnityEngine.Events.UnityEventBase[]
+                     { ms.phaseChanged, ms.detailChanged, ms.barFilled, ms.tipChanged, ms.shownChanged })
+                for (int i = ev.GetPersistentEventCount() - 1; i >= 0; i--)
+                    UnityEditor.Events.UnityEventTools.RemovePersistentListener(ev, i);
+
+            SearchScreen screen = root.GetComponent<SearchScreen>();
+            if (screen == null) screen = root.gameObject.AddComponent<SearchScreen>();
+            screen.art = art;
+            screen.search = ms;
+            RectTransform frame = Fill(Rect("Screen", root));
+            screen.group = frame.gameObject.AddComponent<CanvasGroup>();
+            Image dim = Img("Dim", frame, null, new Color(0.02f, 0.025f, 0.03f, 0.78f), true);
+            Fill(dim.rectTransform);
+            Fill(Img("Vignette", frame, S("vignette")).rectTransform);
+
+            RectTransform mid = Pin(Rect("Middle", frame), new Vector2(0.5f, 0.5f), new Vector2(0f, 40f), new Vector2(900f, 560f));
+            Image tag = Img("Mode", mid, S("tag.paper"));
+            At(tag.rectTransform, 330, 0, 240, 40).localEulerAngles = new Vector3(0f, 0f, -2f);
+            Fill(Txt("Label", tag.transform, "Ranked  1 v 1", A.bold, 20, C("ink")).rectTransform, 0, 0, 0, 2);
+
+            // A ring of nuts round a stopwatch: one walks round while nobody is found.
+            RectTransform dial = At(Rect("Dial", mid), 330, 60, 240, 240);
+            At(Pic("Watch", dial, S("icon.stopwatch")).rectTransform, 70, 66, 100, 100);
+            screen.clock = Txt("Clock", dial, "0:00", A.display, 30, C("text"), TextAlignmentOptions.Center, false);
+            At(screen.clock.rectTransform, 40, 176, 160, 40);
+            screen.ring = new Image[12];
+            for (int i = 0; i < 12; i++)
+            {
+                float a = Mathf.PI / 2f - i * Mathf.PI * 2f / 12f;
+                Image nut = Img($"Nut {i + 1}", dial, S("dot.locked"));
+                nut.type = Image.Type.Simple;
+                RectTransform nr = nut.rectTransform;
+                nr.anchorMin = nr.anchorMax = nr.pivot = new Vector2(0.5f, 0.5f);
+                nr.anchoredPosition = new Vector2(Mathf.Cos(a) * 112f, Mathf.Sin(a) * 112f);
+                nr.sizeDelta = new Vector2(34f, 34f);
+                screen.ring[i] = nut;
+            }
+
+            screen.phase = Txt("Phase", mid, "Searching", A.display, 64, C("text"));
+            At(screen.phase.rectTransform, 0, 318, 900, 76);
+            screen.detail = Txt("Detail", mid, "", A.body, 22, C("muted"), TextAlignmentOptions.Center, false);
+            At(screen.detail.rectTransform, 0, 396, 900, 32);
+            Image track = Img("Bar", mid, S("track"));
+            At(track.rectTransform, 100, 450, 700, 22);
+            RectTransform inner = Fill(Rect("Inner", track.rectTransform), 3, 3, 3, 3);
+            Image fill = Img("Fill", inner, S("fill"));
+            RectTransform fr = fill.rectTransform;
+            fr.anchorMin = Vector2.zero;
+            fr.anchorMax = new Vector2(0f, 1f);
+            fr.offsetMin = fr.offsetMax = Vector2.zero;
+            screen.barFill = fr;
+
+            Button cancel = Btn("Cancel", frame, art, "btn.secondary", "Cancel", 28, C("text"), "glyph.x");
+            Pin((RectTransform)cancel.transform, new Vector2(0.5f, 0f), new Vector2(0f, 150f), new Vector2(320f, 84f));
+            Wire(cancel, screen.Cancel);
+            screen.cancel = cancel.gameObject;
+
+            Image tipTag = Img("Tip tag", frame, S("tag.paper"));
+            Pin(tipTag.rectTransform, new Vector2(0.5f, 0f), new Vector2(-620f, 62f), new Vector2(80f, 36f));
+            Fill(Txt("Label", tipTag.transform, "Tip", A.bold, 20, C("ink")).rectTransform, 0, 0, 0, 2);
+            screen.tip = Txt("Tip", frame, "", A.body, 22, C("text"), TextAlignmentOptions.Left, false);
+            Pin(screen.tip.rectTransform, new Vector2(0.5f, 0f), new Vector2(150f, 62f), new Vector2(1440f, 40f));
+
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(ms.phaseChanged, screen.Phase);
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(ms.detailChanged, screen.Detail);
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(ms.barFilled, screen.Bar);
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(ms.tipChanged, screen.Tip);
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(ms.shownChanged, screen.Shown);
+            UnityEditor.EditorUtility.SetDirty(ms);
+            return "the search screen";
         }
 
         static void Side(RectTransform vs, bool mine, LoadingScreen screen)

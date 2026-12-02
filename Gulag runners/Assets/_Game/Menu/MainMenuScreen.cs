@@ -124,6 +124,11 @@ namespace GulagRunners.Game
         public void OpenTreasury() => Shop(0, CosmeticCatalogue.Slots.Length + 1);
         public void OpenPlates() => Shop(1, System.Array.IndexOf(CosmeticCatalogue.Slots, Slot.Plate) + 1);
 
+        public void OpenProfile()
+        {
+            if (menu != null) menu.Profile();
+        }
+
         public void OpenContracts()
         {
             if (menu != null) menu.Dailies();

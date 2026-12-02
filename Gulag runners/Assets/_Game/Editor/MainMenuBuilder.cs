@@ -22,7 +22,7 @@ namespace GulagRunners.GameEditor
         public const string CanvasName = "Main Menu Canvas";
         public const string RootName = "Home";
         const string CatalogueAsset = "Assets/_Game/Shop/Cosmetics.asset";
-        static readonly string[] OldBlocks = { "League", "Purse", "Name plate", "Play", "Corner" };
+        static readonly string[] OldBlocks = { "League", "Purse", "Name plate", "Play", "Corner", "Contracts" };
 
         static UiArt A;
         static Color C(string key) => A.Colour(key, Color.white);
@@ -33,6 +33,7 @@ namespace GulagRunners.GameEditor
             A = art;
             Scene scene = OpenMenu(scenePath);
             MenuUI ui = FindInScene<MenuUI>(scene);
+            string screens = MenuScreensBuilder.Build(scene, art);
 
             GameObject canvasGo = Overlay(scene, CanvasName, art, 20, out CanvasGroup cg, out RectTransform sheetIn, false);
             cg.alpha = 1f;
@@ -91,7 +92,7 @@ namespace GulagRunners.GameEditor
             Save(scene);
             string missing = (screen.road == null ? " no trophy road;" : "") + (screen.settings == null ? " no settings;" : "")
                              + (screen.shop == null ? " no shop;" : "") + (ui == null ? " no MenuUI, PLAY does nothing;" : "");
-            return $"built '{RootName}' as the menu's home{retired}" + (missing.Length > 0 ? " --" + missing : "");
+            return $"built '{RootName}' as the menu's home, with {screens}{retired}" + (missing.Length > 0 ? " --" + missing : "");
         }
 
         // ------------------------------------------------------------------ top left: who and where
@@ -104,7 +105,7 @@ namespace GulagRunners.GameEditor
             Image hit = np.gameObject.AddComponent<Image>();
             hit.color = new Color(0f, 0f, 0f, 0f);
             hit.raycastTarget = true;
-            Wire(Press(np.gameObject, hit), screen.OpenPlates);
+            Wire(Press(np.gameObject, hit), screen.OpenProfile);
 
             Image card = Img("Rank", home, S("card.free"), null, true);
             RectTransform cr = At(card.rectTransform, 40, 150, 428, 150);

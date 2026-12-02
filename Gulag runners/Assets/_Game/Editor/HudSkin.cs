@@ -46,7 +46,10 @@ namespace GulagRunners.GameEditor
                 HudView view = Object.FindFirstObjectByType<HudView>(FindObjectsInactive.Include);
                 if (view == null) continue;
                 Controls(view);
+                TopBar(view, art);
                 Result(view, art);
+                Type(scene, art);
+                Lock(art);
                 Save(scene);
                 done.Add(scene.name);
             }
@@ -290,6 +293,97 @@ namespace GulagRunners.GameEditor
                 if (target == null || target is MenuLabel || target is ResultScreen || target is MatchRecorder)
                     UnityEditor.Events.UnityEventTools.RemovePersistentListener(ev, i);
             }
+        }
+
+        // ------------------------------------------------------------------ the top bar
+
+        const float DesignW = 1920f, Readout = 0.85f;     // HudBuilder's sheet and its readout scale
+
+        /// <summary>
+        /// What turns the bars into the yard's: a riveted plate behind each fighter's bar and
+        /// name with their rank patch at the outer end, and one behind the clock and the round.
+        /// Laid behind HudBuilder's own pieces, on its own grid, so nothing it built moves.
+        /// </summary>
+        static void TopBar(HudView view, UiArt art)
+        {
+            Transform bar = view.transform.Find("Top Bar");
+            if (bar == null) return;
+            foreach (string old in new[] { "Plate / P1", "Plate / P2", "Plate / Clock" })
+            {
+                Transform t = bar.Find(old);
+                if (t != null) Object.DestroyImmediate(t.gameObject);
+            }
+
+            Image p1 = Plate(bar, art, "Plate / P1", 36, 16, 586, 156, 0f);
+            Image p2 = Plate(bar, art, "Plate / P2", DesignW - 36 - 586, 16, 586, 156, 1f);
+            Image clock = Plate(bar, art, "Plate / Clock", 792, 14, 336, 150, 0.5f);
+            clock.transform.SetSiblingIndex(0);
+            p2.transform.SetSiblingIndex(0);
+            p1.transform.SetSiblingIndex(0);
+
+            HudRanks ranks = view.GetComponent<HudRanks>();
+            if (ranks == null) ranks = view.gameObject.AddComponent<HudRanks>();
+            ranks.art = art;
+            ranks.view = view;
+            ranks.left = Patch(p1.rectTransform, art, true);
+            ranks.right = Patch(p2.rectTransform, art, false);
+            EditorUtility.SetDirty(ranks);
+        }
+
+        static Image Plate(Transform parent, UiArt art, string name, float fx, float fy, float w, float h, float anchorX)
+        {
+            Image img = Img(name, parent, art.Get("panel"), new Color(1f, 1f, 1f, 0.92f));
+            RectTransform rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(anchorX, 1f);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.sizeDelta = new Vector2(w, h) * Readout;
+            rt.anchoredPosition = new Vector2(fx - anchorX * DesignW, -fy) * Readout;
+            return img;
+        }
+
+        static Image Patch(RectTransform plate, UiArt art, bool left)
+        {
+            Image img = Pic("Rank", plate, art.Get("rank.silver"));
+            RectTransform rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(left ? 0f : 1f, 1f);
+            rt.anchoredPosition = new Vector2(left ? 10f : -10f, -14f) * Readout;
+            rt.sizeDelta = new Vector2(86f, 86f) * Readout;
+            return img;
+        }
+
+        /// <summary>
+        /// Every label in the arena in the stencil face: the HUD's names and clock, the round
+        /// countdown, the network notices, the round opening. The result screen set its own.
+        /// </summary>
+        static void Type(Scene scene, UiArt art)
+        {
+            if (art.display == null) return;
+            foreach (GameObject root in scene.GetRootGameObjects())
+                foreach (TMP_Text t in root.GetComponentsInChildren<TMP_Text>(true))
+                {
+                    if (t.GetComponentInParent<ResultScreen>(true) != null) continue;
+                    t.font = art.display;
+                    EditorUtility.SetDirty(t);
+                }
+        }
+
+        /// <summary>The lock panel: white chamfered plates the view tints, nuts for pips, the icon family's glyphs.</summary>
+        static void Lock(UiArt art)
+        {
+            PuzzleView pv = Object.FindFirstObjectByType<PuzzleView>(FindObjectsInactive.Include);
+            if (pv == null) return;
+            Sprite plate = art.Get("rarity");
+            if (pv.plateFace != null) Sliced(pv.plateFace, plate);
+            foreach (Image f in pv.optionFaces) if (f != null) Sliced(f, plate);
+            foreach (Image p in pv.pips)
+                if (p != null) { p.sprite = art.Get("hud/pip"); p.type = Image.Type.Simple; p.preserveAspect = true; }
+            foreach (Image m in pv.optionMarks) if (m != null) Picture(m, art.Get("glyph.check"));
+            pv.rune = art.Get("glyph.key");
+            pv.turnLeft = art.Get("glyph.arrow-left");
+            pv.turnRight = art.Get("glyph.arrow-right");
+            pv.gear = art.Get("glyph.gear");
+            foreach (Image g in pv.optionGlyphs) if (g != null) { g.type = Image.Type.Simple; g.preserveAspect = true; }
+            EditorUtility.SetDirty(pv);
         }
 
         static void Sliced(Image img, Sprite s)

@@ -136,6 +136,7 @@ def arc(cx, cy, r, a0, a1, n=24):
 GLYPHS = {
     "check": ([[(20, 6), (9, 17), (4, 12)]], ()),
     "arrow-left": ([[(12, 19), (5, 12), (12, 5)], [(19, 12), (7, 12)]], ()),
+    "arrow-right": ([[(12, 19), (19, 12), (12, 5)], [(5, 12), (17, 12)]], ()),
     "chevron-right": ([[(9, 18), (15, 12), (9, 6)]], ()),
     "plus": ([[(5, 12), (19, 12)], [(12, 5), (12, 19)]], ()),
     "clock": ([[(12, 6), (12, 12), (16, 14)]], ((12, 12, 10),)),
@@ -718,6 +719,9 @@ ICONS = {   # key -> (game-icons file, colour)
     "crate.cell": ("delapouite_wooden-crate", "#C8975A"), "crate.contraband": ("delapouite_cargo-crate", "#6FB7D6"),
     "crate.strongbox": ("delapouite_strongbox", "#E2A23B"), "present": ("delapouite_present", "#E2A23B"),
     "price-tag": ("delapouite_price-tag", PAPER), "money-stack": ("delapouite_money-stack", "#D9A441"),
+    "person": ("delapouite_person", PAPER), "histogram": ("delapouite_histogram", PAPER),
+    "medal": ("lorc_medal", "#D9A441"), "calendar": ("delapouite_calendar", PAPER),
+    "stopwatch": ("lorc_stopwatch", PAPER), "contract": ("delapouite_scroll-quill", PAPER),
 }
 
 
@@ -776,8 +780,9 @@ def core():
     p.put("stamp.victory", stamp("VICTORY", 620, 190, (235, 106, 43)))
     p.put("stamp.defeat", stamp("DEFEAT", 620, 190, (178, 44, 30)))
     p.put("stamp.draw", stamp("DRAW", 520, 190, (214, 205, 182)))
-    p.put("stamp.rankup", stamp("RANK UP", 360, 120, (127, 176, 105)))
+    p.put("stamp.rankup", stamp("RANK UP", 360, 120, (226, 162, 59)))
     p.put("stamp.rankdown", stamp("RANK DOWN", 400, 120, (178, 44, 30)))
+    p.put("stamp.done", stamp("DONE", 200, 104, (127, 176, 105)))
     for name, (paths, circles) in GLYPHS.items():
         if name in GLYPH_ICONS:
             p.put("glyph." + name, svg_icon(GLYPH_ICONS[name], "#FFFFFF", 96, shadow=False))
@@ -933,6 +938,12 @@ def hud():
     p.put("hud/button/glyph-jump", block_strokes(46 * X, GLYPHS["jump"][0], 3.4))
     p.put("hud/joystick/ring", octagon(200 * X, 3 * X, (26, 28, 31, 70), (10, 11, 13, 110), (255, 255, 255, 200), cut=0.3))
     p.put("hud/joystick/knob", nut(68 * X, (255, 255, 255, 255), (208, 208, 204, 255), hole=False))
+    # The kit in the five slots, as silhouettes from the same family as every other icon.
+    for key, name in [("coif", "lorc_hood"), ("great-helm", "delapouite_closed-barbute"),
+                      ("chainmail", "lorc_mail-shirt"), ("plate", "lorc_breastplate"),
+                      ("club", "delapouite_wood-club"), ("sword", "lorc_broadsword"),
+                      ("belt", "lorc_belt-buckles"), ("bandage", "lorc_bandage-roll")]:
+        p.put("hud/icon/" + key, svg_icon(name, "#FFFFFF", 44 * X, shadow=False))
     return p.save()
 
 

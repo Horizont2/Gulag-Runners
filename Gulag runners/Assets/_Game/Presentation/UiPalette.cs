@@ -33,32 +33,31 @@ namespace GulagRunners.Game
         // ---------------------------------------------------------------- interface
 
         /// <summary>Every line, outline and glyph of the interface. One colour, by rule.</summary>
-        public static readonly Color Ink = new Color(0.91f, 0.93f, 0.96f, 0.85f);
+        public static readonly Color Ink = new Color(0.925f, 0.906f, 0.855f, 0.85f);
 
         /// <summary>The same ink for what is secondary: a label beside a number.</summary>
-        public static readonly Color InkSoft = new Color(0.91f, 0.93f, 0.96f, 0.45f);
+        public static readonly Color InkSoft = new Color(0.925f, 0.906f, 0.855f, 0.45f);
 
         /// <summary>Ink on a filled shape, which is the only place dark text happens.</summary>
-        public static readonly Color InkOnAmber = new Color(0.10f, 0.08f, 0.05f, 1f);
+        public static readonly Color InkOnAmber = new Color(0.12f, 0.05f, 0.016f, 1f);
 
         /// <summary>
         /// The wash that puts the game behind a panel. Nearly black and nearly opaque: the
         /// arena is still there, which is the point of a wash rather than a curtain.
         /// </summary>
-        public static readonly Color Scrim = new Color(0.05f, 0.055f, 0.07f, 0.80f);
+        public static readonly Color Scrim = new Color(0.03f, 0.035f, 0.04f, 0.82f);
 
         /// <summary>The pill behind a number -- the top bar's plates, a slot's backing.</summary>
-        public static readonly Color Plate = new Color(0.09f, 0.10f, 0.12f, 0.72f);
+        public static readonly Color Plate = new Color(0.10f, 0.11f, 0.12f, 0.75f);
 
         // ---------------------------------------------------------------- value
 
         /// <summary>
-        /// The one accent: gold, prices, the single filled button on a screen.
-        ///
-        /// One amber, not the three that were in the project. Warm enough to read as metal
-        /// against cold stone, dark enough that white text on it is still white.
+        /// The one accent: prison orange -- the single filled button on a screen, the number
+        /// that matters. The same orange the UI packs paint with, so the arena and the menus
+        /// are one interface.
         /// </summary>
-        public static readonly Color Amber = new Color(0.95f, 0.68f, 0.26f, 1f);
+        public static readonly Color Amber = new Color(0.92f, 0.416f, 0.169f, 1f);
 
         // ---------------------------------------------------------------- the two fighters
 
@@ -69,7 +68,7 @@ namespace GulagRunners.Game
         public static readonly Color Enemy = new Color(0.82f, 0.18f, 0.22f, 1f);
 
         /// <summary>A weapon about to break, and health low enough that fists hit harder.</summary>
-        public static readonly Color Danger = new Color(1.00f, 0.27f, 0.22f, 1f);
+        public static readonly Color Danger = new Color(0.82f, 0.27f, 0.12f, 1f);
 
         // ---------------------------------------------------------------- what a find is worth
 
@@ -77,13 +76,13 @@ namespace GulagRunners.Game
         public static readonly Color Empty = new Color(0.40f, 0.42f, 0.45f, 1f);
 
         /// <summary>Common: plain steel. See the note above about the green.</summary>
-        public static readonly Color Common = new Color(0.74f, 0.78f, 0.80f, 1f);
+        public static readonly Color Common = new Color(0.725f, 0.71f, 0.66f, 1f);
 
         /// <summary>Rare: cold cyan, which is not the blue that means "me".</summary>
-        public static readonly Color Rare = new Color(0.30f, 0.78f, 0.98f, 1f);
+        public static readonly Color Rare = new Color(0.435f, 0.718f, 0.839f, 1f);
 
-        /// <summary>Legendary: violet, the one hue nothing else in the game uses.</summary>
-        public static readonly Color Legendary = new Color(0.72f, 0.30f, 1.00f, 1f);
+        /// <summary>Legendary: old gold -- the same colour the shop, the road and the crates call legendary.</summary>
+        public static readonly Color Legendary = new Color(0.886f, 0.635f, 0.231f, 1f);
 
         // ---------------------------------------------------------------- the verbs
 

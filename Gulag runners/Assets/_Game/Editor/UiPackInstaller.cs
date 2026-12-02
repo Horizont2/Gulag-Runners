@@ -517,6 +517,38 @@ namespace GulagRunners.GameEditor
             return rootGo;
         }
 
+        /// <summary>
+        /// A screen MenuUI opens and closes as one of its panels: an always-on canvas with the
+        /// panel under it (PanelRise brings it in), the yard wall behind when asked for. The
+        /// panel is returned switched on; switch it off when it is built.
+        /// </summary>
+        public static RectTransform MenuPanel(Scene scene, string canvasName, string panelName, UiArt art, int order, bool backdrop)
+        {
+            GameObject old = FindInScene(scene, panelName);
+            if (old != null && old.GetComponentInParent<Canvas>() != null && old.transform.parent != null
+                && old.transform.parent.name != canvasName)
+                UnityEngine.Object.DestroyImmediate(old);
+            GameObject canvasGo = Overlay(scene, canvasName, art, order, out CanvasGroup cg, out RectTransform sheet, false);
+            cg.alpha = 1f;
+            cg.blocksRaycasts = true;
+            UnityEngine.Object.DestroyImmediate(sheet.gameObject);
+            RectTransform panel = Fill(Rect(panelName, canvasGo.transform));
+            panel.gameObject.AddComponent<CanvasGroup>();
+            panel.gameObject.AddComponent<PanelRise>();
+            if (backdrop)
+            {
+                Image wall = Img("Wall", panel, art.Get("bg.hall"), null, true);
+                Fill(wall.rectTransform);
+                AspectRatioFitter fit = wall.gameObject.AddComponent<AspectRatioFitter>();
+                fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                Sprite hs = art.Get("bg.hall");
+                fit.aspectRatio = hs != null ? hs.rect.width / hs.rect.height : 16f / 9f;
+                Fill(Img("Shade", panel, art.Get("shade")).rectTransform);
+                Fill(Img("Vignette", panel, art.Get("vignette")).rectTransform);
+            }
+            return panel;
+        }
+
         /// <summary>The screen's title and its way back, top-left, the same on every screen.</summary>
         public static void TitleBar(RectTransform sheet, UiArt art, string title, string subtitle,
                                     UnityEngine.Events.UnityAction back)
