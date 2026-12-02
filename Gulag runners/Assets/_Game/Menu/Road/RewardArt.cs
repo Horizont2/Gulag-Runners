@@ -32,6 +32,15 @@ namespace GulagRunners.Game
             };
             if (r == null || art == null) return look;
 
+            if (r.kind == RewardKind.Crystals)
+            {
+                look.icon = art.Get("icon.crystals");
+                look.name = "CRYSTALS";
+                look.amount = "×" + r.amount.ToString("N0");
+                look.rarity = 2;
+                return look;
+            }
+
             if (r.kind == RewardKind.Gold)
             {
                 look.icon = art.Get(r.amount >= 500 ? "icon.pouch" : "icon.coins");

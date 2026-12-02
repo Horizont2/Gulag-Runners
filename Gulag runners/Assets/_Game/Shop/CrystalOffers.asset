@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1f0a7e3d9b4e2a8f6c4b1d0e9a7c35, type: 3}
+  m_Name: CrystalOffers
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Meta.CrystalOffers
+  packs:
+  - productId: gr.crystals.80
+    crystals: 80
+    bonus: 0
+    fallbackPrice: $0.99
+    ribbon: 
+    art: icon.crystals
+  - productId: gr.crystals.500
+    crystals: 500
+    bonus: 50
+    fallbackPrice: $4.99
+    ribbon: POPULAR
+    art: icon.crystals
+  - productId: gr.crystals.1200
+    crystals: 1200
+    bonus: 200
+    fallbackPrice: $9.99
+    ribbon: 
+    art: icon.crystals
+  - productId: gr.crystals.2600
+    crystals: 2600
+    bonus: 600
+    fallbackPrice: $19.99
+    ribbon: 
+    art: icon.crystals
+  - productId: gr.crystals.6500
+    crystals: 6500
+    bonus: 2000
+    fallbackPrice: $49.99
+    ribbon: BEST VALUE
+    art: icon.crystals
+  gold:
+  - gold: 1000
+    crystals: 100
+    art: icon.coins
+  - gold: 5500
+    crystals: 500
+    art: icon.pouch
+  - gold: 12000
+    crystals: 1000
+    art: icon.pouch

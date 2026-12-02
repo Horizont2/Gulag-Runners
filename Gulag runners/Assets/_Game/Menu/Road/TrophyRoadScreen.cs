@@ -55,6 +55,7 @@ namespace GulagRunners.Game
         public TMP_Text claimAllLabel;
         public TMP_Text toast;
         public TMP_Text gold;
+        public TMP_Text crystals;
 
         Coroutine _fade, _toast;
 
@@ -99,10 +100,11 @@ namespace GulagRunners.Game
                     : $"NEXT: {((Rank)((int)rank + 1)).ToString().ToUpperInvariant()}";
             if (nameplate != null) nameplate.Show(p, catalogue, art);
             if (gold != null) gold.text = p.gold.ToString("N0");
+            if (crystals != null) crystals.text = p.crystals.ToString("N0");
 
             if (premiumOffer != null) premiumOffer.SetActive(!p.hasRoadPremium);
             if (premiumOwned != null) premiumOwned.SetActive(p.hasRoadPremium);
-            if (premiumPrice != null) premiumPrice.text = road.premiumPrice.ToString("N0");
+            if (premiumPrice != null) premiumPrice.text = road.premiumCrystals.ToString("N0");
 
             for (int i = 0; i < tiers.Length; i++)
             {
@@ -193,8 +195,8 @@ namespace GulagRunners.Game
                     RoadReward r = TrophyRoad.Of(road.At(card.tier), card.lane);
                     if (p.ClaimRoad(road, catalogue, card.tier, card.lane) == Claim.Claimed)
                     {
-                        Say(r != null && r.kind == RewardKind.Gold
-                            ? $"+{r.amount:N0} GOLD"
+                        Say(r != null && r.kind == RewardKind.Gold ? $"+{r.amount:N0} GOLD"
+                            : r != null && r.kind == RewardKind.Crystals ? $"+{r.amount:N0} CRYSTALS"
                             : "NEW: " + RewardArt.Look(r, catalogue, art).name);
                         StartCoroutine(Pop(card.transform));
                     }
@@ -225,7 +227,7 @@ namespace GulagRunners.Game
             switch (p.UnlockRoadPremium(road))
             {
                 case Claim.Unlocked: Say("PREMIUM ROAD UNLOCKED"); break;
-                case Claim.NotEnoughGold: Say($"NEEDS {road.premiumPrice:N0} GOLD"); break;
+                case Claim.NotEnoughCrystals: Say($"NEEDS {road.premiumCrystals:N0} CRYSTALS"); break;
             }
             Refresh();
         }

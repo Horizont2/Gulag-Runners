@@ -88,14 +88,8 @@ namespace GulagRunners.GameEditor
             At(Txt("Subtitle", sheet, "Win ranked matches to climb · rewards you reach are yours for good",
                    A.bold, 17, C("muted"), TextAlignmentOptions.Left).rectTransform, 138, 82, 1100, 26);
 
-            Image goldPill = Img("Gold", sheet, S("pill"));
-            RectTransform gp = goldPill.rectTransform;
-            gp.anchorMin = gp.anchorMax = gp.pivot = new Vector2(1f, 1f);
-            gp.anchoredPosition = new Vector2(-40f, -34f);
-            gp.sizeDelta = new Vector2(230f, 64f);
-            At(Img("Icon", gp, S("icon.coins")).rectTransform, 6, 6, 52, 52);
-            screen.gold = Txt("Amount", gp, "0", A.display, 26, C("text"), TextAlignmentOptions.Right, false);
-            At(screen.gold.rectTransform, 64, 10, 146, 44);
+            screen.crystals = Wallet(sheet, "Crystals", "icon.crystals", -40f);
+            screen.gold = Wallet(sheet, "Gold", "icon.coins", -290f);
 
             BuildRankPanel(sheet, screen, road);
             BuildRoad(sheet, screen, road);
@@ -192,8 +186,8 @@ namespace GulagRunners.GameEditor
                 At(Txt("Perk", offer, perks[i], A.body, 17, C("text"), TextAlignmentOptions.Left, false).rectTransform,
                    32, 38 + i * 32, 320, 26);
             }
-            At(Img("Coin", offer, S("icon.coins")).rectTransform, 116, 148, 38, 38);
-            screen.premiumPrice = Txt("Price", offer, road.premiumPrice.ToString("N0"), A.display, 26, C("text"),
+            At(Img("Coin", offer, S("icon.crystals")).rectTransform, 116, 148, 38, 38);
+            screen.premiumPrice = Txt("Price", offer, road.premiumCrystals.ToString("N0"), A.display, 26, C("text"),
                                       TextAlignmentOptions.Left, false);
             At(screen.premiumPrice.rectTransform, 160, 150, 150, 34);
             Image buy = Img("Unlock", offer, S("btn.primary"), null, true);
@@ -469,6 +463,20 @@ namespace GulagRunners.GameEditor
             entry.waitingDot = dot.gameObject;
             EditorUtility.SetDirty(entry);
             return $"opened from '{league.name}'";
+        }
+
+        /// <summary>A currency pill in the top-right corner, `right` px in from the edge.</summary>
+        public static TextMeshProUGUI Wallet(RectTransform parent, string name, string icon, float right)
+        {
+            Image pill = Img(name, parent, S("pill"));
+            RectTransform rt = pill.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
+            rt.anchoredPosition = new Vector2(right, -34f);
+            rt.sizeDelta = new Vector2(230f, 64f);
+            At(Img("Icon", rt, S(icon)).rectTransform, 6, 6, 52, 52);
+            TextMeshProUGUI amount = Txt("Amount", rt, "0", A.display, 26, C("text"), TextAlignmentOptions.Right, false);
+            At(amount.rectTransform, 64, 10, 146, 44);
+            return amount;
         }
 
         static RectTransform Centre(RectTransform rt, float size, float cx = -1f, float cy = -1f)

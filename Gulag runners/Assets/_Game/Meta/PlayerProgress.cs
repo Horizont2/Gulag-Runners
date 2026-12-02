@@ -28,6 +28,10 @@ namespace GulagRunners.Meta
         [Tooltip("docs/09: gold only ever buys cosmetics. Nothing in the arena reads it.")]
         public int gold;
 
+        [Tooltip("The rare, paid currency: a few from the trophy road, the rest bought in the " +
+                 "shop. Pays for the premium road and for gold.")]
+        public int crystals;
+
         [Header("The wardrobe")]
         [Tooltip("Every cosmetic this player owns, by id, oldest first.\n\n" +
                  "Ids and not indices: a catalogue that gains an item in the middle must " +
@@ -416,7 +420,7 @@ namespace GulagRunners.Meta
         public Claim ClaimRoad(TrophyRoad road, CosmeticCatalogue catalogue, int tier, Lane lane)
         {
             Claim done = Road.Take(road, catalogue, tier, lane, bestTrophies, ref roadFree,
-                                   ref roadPremium, hasRoadPremium, ref gold, owned);
+                                   ref roadPremium, hasRoadPremium, ref gold, ref crystals, owned);
             if (done == Claim.Claimed && persist) Save();
             return done;
         }
@@ -429,7 +433,7 @@ namespace GulagRunners.Meta
             for (int i = 0; i < count; i++)
                 foreach (Lane lane in new[] { Lane.Free, Lane.Premium })
                     if (Road.Take(road, catalogue, i, lane, bestTrophies, ref roadFree,
-                                  ref roadPremium, hasRoadPremium, ref gold, owned)
+                                  ref roadPremium, hasRoadPremium, ref gold, ref crystals, owned)
                         == Claim.Claimed) n++;
             if (n > 0 && persist) Save();
             return n;
@@ -439,9 +443,9 @@ namespace GulagRunners.Meta
         public Claim UnlockRoadPremium(TrophyRoad road)
         {
             if (hasRoadPremium) return Claim.AlreadyUnlocked;
-            int price = road != null ? road.premiumPrice : int.MaxValue;
-            if (gold < price) return Claim.NotEnoughGold;
-            gold -= price;
+            int price = road != null ? road.premiumCrystals : int.MaxValue;
+            if (crystals < price) return Claim.NotEnoughCrystals;
+            crystals -= price;
             hasRoadPremium = true;
             if (persist) Save();
             return Claim.Unlocked;
@@ -449,6 +453,23 @@ namespace GulagRunners.Meta
 
         public int RoadWaiting(TrophyRoad road) =>
             Road.Waiting(road, bestTrophies, roadFree, roadPremium, hasRoadPremium);
+
+        /// <summary>Spends crystals if there are enough. True when it went through.</summary>
+        public bool SpendCrystals(int cost)
+        {
+            if (cost < 0 || crystals < cost) return false;
+            crystals -= cost;
+            if (persist) Save();
+            return true;
+        }
+
+        /// <summary>Crystals that arrived from outside the game: a purchase, a gift.</summary>
+        public void AddCrystals(int amount)
+        {
+            if (amount <= 0) return;
+            crystals += amount;
+            if (persist) Save();
+        }
 
         /// <summary>Spends gold if there is enough. True when it went through.</summary>
         public bool Spend(int cost)
@@ -463,6 +484,7 @@ namespace GulagRunners.Meta
         public void Wipe()
         {
             gold = 0;
+            crystals = 0;
             rating = 1500; deviation = 350; volatility = 0.06;
             matchesPlayed = matchesWon = daysInARow = 0;
             dailiesMask = picksToday = 0;
@@ -483,6 +505,7 @@ namespace GulagRunners.Meta
             PlayerPrefs.SetInt(Key + "version", Version);
             PlayerPrefs.SetString(Key + "name", playerName);
             PlayerPrefs.SetInt(Key + "gold", gold);
+            PlayerPrefs.SetInt(Key + "crystals", crystals);
 
             // As exact text, not as a float. The ladder's three numbers are doubles, and
             // PlayerPrefs.SetFloat throws away half of each one: 0.06 comes back as
@@ -536,6 +559,7 @@ namespace GulagRunners.Meta
 
             playerName = PlayerPrefs.GetString(Key + "name", playerName);
             gold = PlayerPrefs.GetInt(Key + "gold", gold);
+            crystals = Mathf.Max(0, PlayerPrefs.GetInt(Key + "crystals", crystals));
             matchesPlayed = PlayerPrefs.GetInt(Key + "played", matchesPlayed);
             matchesWon = PlayerPrefs.GetInt(Key + "won", matchesWon);
 

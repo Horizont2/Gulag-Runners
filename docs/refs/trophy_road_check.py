@@ -17,6 +17,7 @@ TROPHIES = os.path.join(GAME, "Meta", "Trophies.cs")
 ROAD_CS = os.path.join(GAME, "Meta", "TrophyRoad.cs")
 
 PRICES = {0: 800, 1: 1600, 2: 3000}       # Prices.Common / Rare / Legendary
+GOLD_PER_CRYSTAL = 10                     # the treasury's 1000 gold for 100 crystals
 PLATE = 3
 
 problems, notes = [], []
@@ -40,7 +41,7 @@ def catalogue():
 
 def road():
     text = open(ROAD, encoding="utf-8").read()
-    price = int(re.search(r"premiumPrice: (\d+)", text).group(1))
+    price = int(re.search(r"premiumCrystals: (\d+)", text).group(1))
     tiers = []
     for block in re.split(r"\n  - trophies: ", text)[1:]:
         trophies = int(block.split("\n")[0])
@@ -78,8 +79,15 @@ def main():
             problems.append(f"no tier at {f}, where a rank begins -- reaching a rank pays nothing")
 
     given, gold, value = {}, {"free": 0, "premium": 0}, {"free": 0, "premium": 0}
+    crystals = {"free": 0, "premium": 0}
     for t, lanes in tiers:
         for lane, (kind, amount, cosmetic, more) in lanes.items():
+            if kind == 2:
+                if amount <= 0:
+                    problems.append(f"tier {t} {lane}: a crystal reward of {amount}")
+                crystals[lane] += amount
+                value[lane] += amount * GOLD_PER_CRYSTAL
+                continue
             if kind == 0:
                 if amount <= 0:
                     problems.append(f"tier {t} {lane}: a gold reward of {amount}")
@@ -110,13 +118,20 @@ def main():
         if len(defaults) != 1:
             problems.append(f"the nameplate's {name} has {len(defaults)} default(s), not one")
 
-    if value["premium"] < 2 * price:
-        problems.append(f"the premium row is worth {value['premium']} and costs {price}: "
-                        "less than twice its price is not worth unlocking")
+    if value["premium"] < 2 * price * GOLD_PER_CRYSTAL:
+        problems.append(f"the premium row is worth {value['premium']} gold and costs {price} crystals "
+                        f"({price * GOLD_PER_CRYSTAL} gold): less than twice that is not worth buying")
+    if crystals["premium"] >= price:
+        problems.append(f"the premium row pays back {crystals['premium']} crystals of the {price} it "
+                        "costs -- it would pay for itself")
+    if crystals["free"] > price:
+        problems.append(f"the free row gives {crystals['free']} crystals, more than the pass costs -- "
+                        "crystals are meant to be rare")
 
     notes.append(f"{len(tiers)} tiers to {marks[-1] if marks else '-'}, {len(given)} cosmetics "
-                 f"({len(earned)} road-only), gold {gold['free']} free / {gold['premium']} premium, "
-                 f"premium worth {value['premium']} for {price}")
+                 f"({len(earned)} road-only), gold {gold['free']}/{gold['premium']}, crystals "
+                 f"{crystals['free']}/{crystals['premium']} (free/premium), pass {price} crystals, "
+                 f"premium worth {value['premium']} gold")
     for n in notes:
         print("  note: " + n)
     for p in problems:

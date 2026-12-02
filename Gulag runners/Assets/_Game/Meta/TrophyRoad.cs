@@ -8,6 +8,7 @@ namespace GulagRunners.Meta
     {
         Gold = 0,
         Cosmetic = 1,
+        Crystals = 2,
     }
 
     /// <summary>The two rows of the road: one everybody has, one that is unlocked.</summary>
@@ -25,6 +26,7 @@ namespace GulagRunners.Meta
         NeedsPremium,
         NoSuchTier,
         NotEnoughGold,
+        NotEnoughCrystals,
         Unlocked,
         AlreadyUnlocked,
     }
@@ -34,7 +36,7 @@ namespace GulagRunners.Meta
     {
         public RewardKind kind = RewardKind.Gold;
 
-        [Tooltip("Gold: how much.")]
+        [Tooltip("Gold or crystals: how many.")]
         public int amount;
 
         [Tooltip("Cosmetic: its id in the catalogue.")]
@@ -62,8 +64,9 @@ namespace GulagRunners.Meta
     [CreateAssetMenu(menuName = "Gulag Runners/Trophy road", fileName = "TrophyRoad")]
     public sealed class TrophyRoad : ScriptableObject
     {
-        [Tooltip("What unlocking the premium row costs, in gold. Once, for good.")]
-        public int premiumPrice = 2500;
+        [Tooltip("What unlocking the premium row costs, in CRYSTALS -- the paid currency. " +
+                 "Once, for good.")]
+        public int premiumCrystals = 600;
 
         public RoadTier[] tiers = Array.Empty<RoadTier>();
 
@@ -120,7 +123,7 @@ namespace GulagRunners.Meta
         /// </summary>
         public static Claim Take(TrophyRoad road, CosmeticCatalogue catalogue, int tier, Lane lane,
                                  int best, ref ulong free, ref ulong premium, bool hasPremium,
-                                 ref int gold, List<string> owned)
+                                 ref int gold, ref int crystals, List<string> owned)
         {
             Claim can = Check(road, tier, lane, best, free, premium, hasPremium);
             if (can != Claim.Claimed) return can;
@@ -131,6 +134,10 @@ namespace GulagRunners.Meta
                 if (r.kind == RewardKind.Gold)
                 {
                     gold += Math.Max(0, r.amount);
+                }
+                else if (r.kind == RewardKind.Crystals)
+                {
+                    crystals += Math.Max(0, r.amount);
                 }
                 else
                 {

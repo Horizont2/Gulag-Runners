@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d3c2a5e9b1f4e60a8c4d2b6e1f03a91, type: 3}
   m_Name: TrophyRoad
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Meta.TrophyRoad
-  premiumPrice: 2500
+  premiumCrystals: 500
   tiers:
   - trophies: 100
     free:
@@ -71,8 +71,8 @@ MonoBehaviour:
       more: []
   - trophies: 600
     free:
-      kind: 0
-      amount: 150
+      kind: 2
+      amount: 20
       cosmetic: 
       more: []
     premium:
@@ -87,8 +87,8 @@ MonoBehaviour:
       cosmetic: lock.rim.rope
       more: []
     premium:
-      kind: 0
-      amount: 250
+      kind: 2
+      amount: 30
       cosmetic: 
       more: []
   - trophies: 800
@@ -148,8 +148,8 @@ MonoBehaviour:
       more: []
   - trophies: 1300
     free:
-      kind: 0
-      amount: 200
+      kind: 2
+      amount: 25
       cosmetic: 
       more: []
     premium:
@@ -208,8 +208,8 @@ MonoBehaviour:
       cosmetic: plate.frame.rope
       more: []
     premium:
-      kind: 0
-      amount: 400
+      kind: 2
+      amount: 40
       cosmetic: 
       more: []
   - trophies: 1900
@@ -236,8 +236,8 @@ MonoBehaviour:
       more: []
   - trophies: 2100
     free:
-      kind: 0
-      amount: 300
+      kind: 2
+      amount: 30
       cosmetic: 
       more: []
     premium:
@@ -307,14 +307,14 @@ MonoBehaviour:
       cosmetic: knockout.embers
       more: []
     premium:
-      kind: 0
-      amount: 500
+      kind: 2
+      amount: 50
       cosmetic: 
       more: []
   - trophies: 2800
     free:
-      kind: 0
-      amount: 350
+      kind: 2
+      amount: 35
       cosmetic: 
       more: []
     premium:
@@ -379,8 +379,8 @@ MonoBehaviour:
       more: []
   - trophies: 3400
     free:
-      kind: 0
-      amount: 450
+      kind: 2
+      amount: 40
       cosmetic: 
       more: []
     premium:
@@ -417,8 +417,8 @@ MonoBehaviour:
       cosmetic: lock.bolts.star
       more: []
     premium:
-      kind: 0
-      amount: 700
+      kind: 2
+      amount: 60
       cosmetic: 
       more: []
   - trophies: 3800
@@ -456,8 +456,8 @@ MonoBehaviour:
       more: []
   - trophies: 4100
     free:
-      kind: 0
-      amount: 500
+      kind: 2
+      amount: 50
       cosmetic: 
       more: []
     premium:
@@ -483,8 +483,8 @@ MonoBehaviour:
       cosmetic: 
       more: []
     premium:
-      kind: 0
-      amount: 800
+      kind: 2
+      amount: 80
       cosmetic: 
       more: []
   - trophies: 4400
@@ -511,8 +511,8 @@ MonoBehaviour:
       more: []
   - trophies: 4600
     free:
-      kind: 0
-      amount: 650
+      kind: 2
+      amount: 60
       cosmetic: 
       more: []
     premium:
@@ -544,13 +544,13 @@ MonoBehaviour:
       more: []
   - trophies: 4900
     free:
-      kind: 0
-      amount: 750
+      kind: 2
+      amount: 80
       cosmetic: 
       more: []
     premium:
-      kind: 0
-      amount: 1000
+      kind: 2
+      amount: 120
       cosmetic: 
       more: []
   - trophies: 5000
