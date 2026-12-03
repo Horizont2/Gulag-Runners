@@ -48,21 +48,21 @@ MonoBehaviour:
   - key: hud/sound/source-chest
     sprite: {fileID: 21300000, guid: 3efd970accc61974abf4dd5b20e62b00, type: 3}
   - key: hud/icon/coif
-    sprite: {fileID: 21300000, guid: abc34731378c63d40a5fbbe216b0979a, type: 3}
+    sprite: {fileID: 21300000, guid: e8af04edee46c7f4eaafe07400a27777, type: 3}
   - key: hud/icon/great-helm
-    sprite: {fileID: 21300000, guid: 2e96ebb0aa5c7db4891fcda6cb74858a, type: 3}
+    sprite: {fileID: 21300000, guid: dc4aefe9aabcbc4468ff2064b1091cf0, type: 3}
   - key: hud/icon/chainmail
-    sprite: {fileID: 21300000, guid: cf3243c276c605340bb2c4a50e57d0d9, type: 3}
+    sprite: {fileID: 21300000, guid: cf8bc8f1c7265f942bdb3ebcbc40e0be, type: 3}
   - key: hud/icon/plate
-    sprite: {fileID: 21300000, guid: 050356d265257a34b89d1172ab73ec0f, type: 3}
+    sprite: {fileID: 21300000, guid: 8ce98daa51b692f40ad33b280a018f53, type: 3}
   - key: hud/icon/club
-    sprite: {fileID: 21300000, guid: 2c7fd7614874178469e72b8e819bef30, type: 3}
+    sprite: {fileID: 21300000, guid: 63a274ac86e61bb45980c7f11fea544e, type: 3}
   - key: hud/icon/sword
-    sprite: {fileID: 21300000, guid: 678898500d015a643b2f7f9fcefb9948, type: 3}
+    sprite: {fileID: 21300000, guid: c28f0a8e68754e24d9532244b410c030, type: 3}
   - key: hud/icon/belt
-    sprite: {fileID: 21300000, guid: 6abeb512365068b408ea70eccbb86445, type: 3}
+    sprite: {fileID: 21300000, guid: 3d813a3acf863f849af2a951ad6c1340, type: 3}
   - key: hud/icon/bandage
-    sprite: {fileID: 21300000, guid: 3c2e28e0951c62a40a52f5501f3ed39b, type: 3}
+    sprite: {fileID: 21300000, guid: 88bcb197a46f0a748a71b1bfd514cc09, type: 3}
   - key: hud/mannequin
     sprite: {fileID: 21300000, guid: 4d6107d01f674be4f9be22cc18b4f8d0, type: 3}
   - key: hud/leaders
