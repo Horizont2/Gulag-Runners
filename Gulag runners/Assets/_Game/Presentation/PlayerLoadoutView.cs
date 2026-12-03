@@ -71,8 +71,20 @@ namespace GulagRunners.Game
         [Tooltip("Pulses per second while worn. The opponent is meant to notice it.")]
         public float wornPulse = 3f;
 
+        [Header("Finish")]
+        [Tooltip("Optional. The finish this fighter's weapons wear (a cosmetic): the weapon pack's atlas " +
+                 "with its steel repainted. Set by ArenaLooks; empty is the weapon as found. " +
+                 "Only slots holding the pack's own atlas are swapped, nothing else on the model.")]
+        public Material finish;
+
+        [Tooltip("Optional. The weapon pack's own atlas: what a finish stands in for. Empty matches by name.")]
+        public Material atlas;
+
         MaterialPropertyBlock _block;
         MaterialPropertyBlock _armourBlock;
+        readonly System.Collections.Generic.Dictionary<Renderer, Material[]> _asFound =
+            new System.Collections.Generic.Dictionary<Renderer, Material[]>();
+        Material _finished;
         Renderer _armourRenderer;
         ItemId _weapon = ItemId.None;
         ItemId _armour = ItemId.None;
@@ -132,6 +144,32 @@ namespace GulagRunners.Game
         /// in the inspector because that is where somebody looking at a crooked weapon
         /// would go to fix it.
         /// </summary>
+        /// <summary>
+        /// Puts the finish on the weapon in the hand, or takes it off. What each renderer held
+        /// first is remembered, so taking a finish off gives back exactly the weapon as found.
+        /// </summary>
+        void Finish(GameObject root)
+        {
+            if (root == null) return;
+            foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
+            {
+                if (!_asFound.TryGetValue(r, out Material[] was))
+                {
+                    was = r.sharedMaterials;
+                    _asFound[r] = was;
+                }
+                Material[] now = (Material[])was.Clone();
+                if (finish != null)
+                    for (int i = 0; i < now.Length; i++)
+                        if (IsAtlas(now[i], atlas)) now[i] = finish;
+                r.sharedMaterials = now;
+            }
+        }
+
+        /// <summary>The weapon pack's atlas, by reference when it is known, else by name.</summary>
+        public static bool IsAtlas(Material m, Material atlas) =>
+            m != null && (atlas != null ? m == atlas : m.name == "Atlas");
+
         void Equip(GameObject root)
         {
             if (socket == null) return;
@@ -156,9 +194,10 @@ namespace GulagRunners.Game
 
             Inventory inv = player.State.Inventory;
 
-            if (inv.Weapon != _weapon)
+            if (inv.Weapon != _weapon || finish != _finished)
             {
                 _weapon = inv.Weapon;
+                _finished = finish;
                 _weaponRoot = ItemModels.Show(weapons, _weapon);
                 _weaponRenderer = _weaponRoot != null
                     ? _weaponRoot.GetComponentInChildren<Renderer>() : null;
@@ -168,6 +207,7 @@ namespace GulagRunners.Game
                 // measures the model when nobody has, which is the case for every weapon
                 // in the project; this is the way out for one the measurement cannot read.
                 Equip(_weaponRoot);
+                Finish(_weaponRoot);
             }
 
             if (inv.Armour != _armour)

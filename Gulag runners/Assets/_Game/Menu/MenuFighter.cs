@@ -92,6 +92,13 @@ namespace GulagRunners.Game
         public ItemModel[] weapons = Array.Empty<ItemModel>();
         public ItemId weapon = ItemId.None;
 
+        [Tooltip("Optional. The weapon finish worn (a cosmetic), put on the weapon he holds. Empty is " +
+                 "the weapon as found. Set by the shop; see Cosmetic.material.")]
+        public Material finish;
+
+        [Tooltip("Optional. The weapon pack's own atlas: what a finish stands in for. Empty matches by name.")]
+        public Material atlas;
+
         [Tooltip("Optional. Armour, likewise.")]
         public ItemModel[] armour = Array.Empty<ItemModel>();
         public ItemId wearing = ItemId.None;
@@ -147,7 +154,7 @@ namespace GulagRunners.Game
         public void Apply()
         {
             GameObject worn = Skin(skin);
-            ItemModels.Show(weapons, weapon);
+            Finish(ItemModels.Show(weapons, weapon));
             ItemModels.Show(armour, wearing);
 
             // The animator may belong to the skin that was just switched on.
@@ -206,6 +213,8 @@ namespace GulagRunners.Game
 
             foreach (Renderer r in on.GetComponentsInChildren<Renderer>(true))
             {
+                // The colourway is the runner's, not the blade's: the weapon wears a finish.
+                if (InWeapon(r)) continue;
                 if (!_was.TryGetValue(r, out Color home))
                 {
                     Material m = r.sharedMaterial;
@@ -233,6 +242,52 @@ namespace GulagRunners.Game
         [Tooltip("The colourway worn, as a colour. Alpha zero wears none and the model " +
                  "keeps the colours it was made with. Set by the shop; see Cosmetic.tint.")]
         public Color tint = new Color(1f, 1f, 1f, 0f);
+
+        readonly System.Collections.Generic.Dictionary<Renderer, Material[]> _asFound =
+            new System.Collections.Generic.Dictionary<Renderer, Material[]>();
+
+        /// <summary>The finish on the weapon shown, or the weapon as found when there is none.</summary>
+        void Finish(GameObject shown)
+        {
+            if (shown == null) return;
+            foreach (Renderer r in shown.GetComponentsInChildren<Renderer>(true))
+            {
+                if (!_asFound.TryGetValue(r, out Material[] was))
+                {
+                    was = r.sharedMaterials;
+                    _asFound[r] = was;
+                }
+                Material[] now = (Material[])was.Clone();
+                if (finish != null)
+                    for (int i = 0; i < now.Length; i++)
+                        if (PlayerLoadoutView.IsAtlas(now[i], atlas)) now[i] = finish;
+                // Edit mode included: shared materials on a scene renderer are scene data,
+                // not the asset, and Apply runs there so the wardrobe can be looked at.
+                if (!SameMaterials(r.sharedMaterials, now)) r.sharedMaterials = now;
+            }
+        }
+
+        static bool SameMaterials(Material[] a, Material[] b)
+        {
+            if (a.Length != b.Length) return false;
+            for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
+            return true;
+        }
+
+        bool InWeapon(Renderer r)
+        {
+            if (weapons == null) return false;
+            foreach (ItemModel m in weapons)
+                if (m != null && m.root != null && r.transform.IsChildOf(m.root.transform)) return true;
+            return false;
+        }
+
+        /// <summary>Wears a weapon finish. Null takes one off.</summary>
+        public void Finish(Material material)
+        {
+            finish = material;
+            Apply();
+        }
 
         /// <summary>Wears a colourway. Alpha zero takes one off.</summary>
         public void Paint(Color colour)

@@ -178,8 +178,14 @@ namespace GulagRunners.Game
             shift = new Vector3(-_away * slide * past * past, 0f, 0f);
         }
 
+        /// <summary>
+        /// The body has hit the floor: the moment a knockout effect goes off (ArenaLooks).
+        /// </summary>
+        public event System.Action<DeathFall> Landed;
+
         void Land()
         {
+            Landed?.Invoke(this);
             if (shaker == null) shaker = FindFirstObjectByType<SideViewCamera>();
             if (shaker != null) shaker.AddTrauma(landingTrauma);
         }

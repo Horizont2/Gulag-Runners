@@ -32,7 +32,7 @@ namespace GulagRunners.GameEditor
         public const string MenuScene = "Assets/Scenes/Menu.unity";
 
         /// <summary>Install order. A screen that opens another is built after it.</summary>
-        static readonly string[] Order = { "core", "hud", "loading", "settings", "shop", "trophy-road", "main-menu" };
+        static readonly string[] Order = { "core", "hud", "items", "loading", "settings", "shop", "trophy-road", "main-menu" };
 
         [Serializable] class KeyFile { public string key = ""; public string file = ""; }
         [Serializable] class KeyHex { public string key = ""; public string hex = ""; }
@@ -173,6 +173,7 @@ namespace GulagRunners.GameEditor
         {
             "core" => CoreDefaults(art),
             "hud" => HudSkin.Build(art, p.sprites.Length > 0 ? PacksDir + "/" + p.name + "/Sprites" : null),
+            "items" => CosmeticsInstaller.Build(art),
             "loading" => LoadingBuilder.Build(p.scene, art),
             "settings" => SettingsBuilder.Build(p.scene, art),
             "shop" => ShopScreenBuilder.Build(p.scene, art),

@@ -96,8 +96,20 @@ namespace GulagRunners.Game
                  "and the drained colour say it without any particles at all.")]
         public ParticleSystem deathBurst;
 
+        [Header("Colourway")]
+        [Tooltip("The runner colourway worn (a cosmetic). Set by ArenaLooks. Alpha zero is " +
+                 "the side's own colour, straight from the material. The drain and the flash " +
+                 "work on top of it, so a hurt fighter in COPPER drains to a dark copper.")]
+        public Color colourway = new Color(1f, 1f, 1f, 0f);
+
+        [Tooltip("Only renderers whose material name starts with this wear the colourway: the " +
+                 "body, not the collar that marks the side, and not the weapon.")]
+        public string skinMaterial = "Stickman";
+
         MaterialPropertyBlock _block;
         Color[] _baseColour;
+        bool[] _skin;
+        Color _worn = new Color(1f, 1f, 1f, 0f);
         Color _flash;
         Color _flashColour = Color.white;
         float _flashStrength;
@@ -154,6 +166,13 @@ namespace GulagRunners.Game
 
             OpenEarnedWounds(health);
 
+            if (colourway != _worn)
+            {
+                _worn = colourway;
+                RememberColours();
+                _painted = true;            // so the next quiet frame puts the new colours on
+            }
+
             if (_flashLeft > 0f) _flashLeft -= Time.deltaTime;
             Paint(Mathf.Clamp01(health / (float)max));
         }
@@ -169,6 +188,8 @@ namespace GulagRunners.Game
         void RememberColours()
         {
             _baseColour = new Color[body.Length];
+            _skin = new bool[body.Length];
+            bool dressed = _worn.a > 0.001f;
             for (int i = 0; i < body.Length; i++)
             {
                 Material m = body[i] != null ? body[i].sharedMaterial : null;
@@ -177,6 +198,9 @@ namespace GulagRunners.Game
                     : m.HasProperty("_BaseColor") ? m.GetColor("_BaseColor")
                     : m.HasProperty("_Color") ? m.GetColor("_Color")
                     : Color.white;
+                _skin[i] = dressed && m != null && !string.IsNullOrEmpty(skinMaterial)
+                           && m.name.StartsWith(skinMaterial);
+                if (_skin[i]) _baseColour[i] = new Color(_worn.r, _worn.g, _worn.b, _baseColour[i].a);
             }
         }
 
@@ -197,8 +221,19 @@ namespace GulagRunners.Game
             {
                 if (!_painted) return;
                 _painted = false;
+                if (_baseColour == null || _baseColour.Length != body.Length) RememberColours();
                 for (int i = 0; i < body.Length; i++)
-                    if (body[i] != null) body[i].SetPropertyBlock(null);
+                {
+                    if (body[i] == null) continue;
+                    if (!_skin[i]) { body[i].SetPropertyBlock(null); continue; }
+                    // Wearing a colourway: that IS its own colour, so it is stated, not cleared.
+                    _block ??= new MaterialPropertyBlock();
+                    body[i].GetPropertyBlock(_block);
+                    _block.SetColor("_BaseColor", _baseColour[i]);
+                    _block.SetColor("_Color", _baseColour[i]);
+                    _block.SetColor("_EmissionColor", Color.black);
+                    body[i].SetPropertyBlock(_block);
+                }
                 return;
             }
 

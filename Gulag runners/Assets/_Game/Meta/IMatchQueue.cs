@@ -49,6 +49,12 @@ namespace GulagRunners.Meta
         /// knows who, the transport knows how, and neither needs the other's half.
         /// </summary>
         public string Join;
+
+        /// <summary>
+        /// What the opponent is wearing, as their worn ids joined with '|' (see Looks). Empty
+        /// against a bot or an opponent who said nothing: the arena dresses those itself.
+        /// </summary>
+        public string OpponentLook;
     }
 
     /// <summary>

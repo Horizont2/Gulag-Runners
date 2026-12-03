@@ -255,7 +255,7 @@ namespace GulagRunners.Game
             if (fighter == null || catalogue == null) return;
             Cosmetic item = catalogue.Find(picked);
             if (item == null) return;
-            Dress(item);
+            Dress(item, true);
         }
 
         /// <summary>
@@ -265,14 +265,13 @@ namespace GulagRunners.Game
         /// else, which is five of the six slots picked and nothing happening -- a screen
         /// where the player taps a thing they own and the game ignores them.
         ///
-        /// Two kinds are free of new art and are done here. A COLOURWAY is a colour on the
-        /// model there already, which is what ASH, COPPER and NIGHTJAR are; a POSE is a
-        /// state on the animator the fighter already carries. The rest -- knockout dust,
-        /// a name plate, the lock's five pieces -- need their own art before there is
-        /// anything to put on, and shop_check names each one that cannot be shown rather
-        /// than letting the screen go quiet about it.
+        /// Three kinds show on the fighter. A COLOURWAY is a colour on the model there
+        /// already; a FINISH is a material on the blade in his hand; a POSE is a state on
+        /// the animator he already carries. The rest -- a knockout, a name plate, the
+        /// lock's five pieces -- are not worn on the body: the card's own picture and line
+        /// show them here, and the arena (ArenaLooks) and the nameplate put them on.
         /// </summary>
-        void Dress(Cosmetic item)
+        void Dress(Cosmetic item, bool trying)
         {
             if (item.slot == Slot.Runner)
             {
@@ -283,12 +282,40 @@ namespace GulagRunners.Game
                 return;
             }
 
+            if (item.slot == Slot.Weapon)
+            {
+                // A finish is on a blade, so trying one on puts a blade in his hand. Worn,
+                // it only changes the finish: whether he holds it is the pose's business.
+                fighter.finish = item.material;
+                if (trying)
+                {
+                    fighter.weapon = Blade;
+                    fighter.poseState = Held;
+                }
+                fighter.Apply();
+                return;
+            }
+
             if (item.slot == Slot.Pose)
             {
                 fighter.poseState = Pose(item);
+                fighter.weapon = CosmeticText.Armed(item) ? Blade : GulagRunners.Sim.ItemId.None;
+                // Trying a pose after trying a finish shows the pose in the finish WORN.
+                if (trying) fighter.finish = Worn(Slot.Weapon)?.material;
                 fighter.Apply();
             }
         }
+
+        /// <summary>The blade the menu fighter holds for a finish or an armed pose.</summary>
+        const GulagRunners.Sim.ItemId Blade = GulagRunners.Sim.ItemId.Sword;
+
+        /// <summary>How he stands while a finish is being tried on: blade up, in view.</summary>
+        const string Held = "Idle Armed";
+
+        Cosmetic Worn(Slot which) =>
+            progress != null && catalogue != null
+                ? catalogue.Find(Wardrobe.WornIn(catalogue, progress.equipped, which))
+                : null;
 
         /// <summary>
         /// Which animator state a pose means.
@@ -308,11 +335,11 @@ namespace GulagRunners.Game
             // Every slot the fighter can show, not just the runner: a pose equipped and
             // then forgotten the moment the shop closes is the same bug as a skin that
             // never goes on.
-            foreach (Slot which in new[] { Slot.Runner, Slot.Pose })
+            // The finish before the pose: the pose decides whether the blade is out.
+            foreach (Slot which in new[] { Slot.Runner, Slot.Weapon, Slot.Pose })
             {
-                Cosmetic item = catalogue.Find(Wardrobe.WornIn(catalogue, progress.equipped,
-                                                               which));
-                if (item != null) Dress(item);
+                Cosmetic item = Worn(which);
+                if (item != null) Dress(item, false);
             }
         }
 

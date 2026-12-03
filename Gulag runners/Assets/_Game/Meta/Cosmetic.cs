@@ -179,6 +179,11 @@ namespace GulagRunners.Meta
                  "once it is owned, so it can be worn from there like anything else.")]
         public bool earned;
 
+        [Tooltip("Weapon slot only: the material a finish puts on the weapon in the hand -- the " +
+                 "weapon pack's colour atlas with its steel repainted (docs/refs/finish_build.py). " +
+                 "Empty leaves the weapon as found.")]
+        public Material material;
+
         /// <summary>Whether this is a colourway at all. Alpha zero is "leave it alone".</summary>
         public bool Tints => tint.a > 0.001f;
 

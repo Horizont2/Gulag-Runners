@@ -25,6 +25,7 @@ So this reads the catalogue and the code and says whether that is still true:
 
     python3 shop_check.py
 """
+import json
 import os
 import re
 import sys
@@ -73,7 +74,7 @@ def catalogue():
             continue
         if current is None:
             continue
-        m = re.match(r"\s*(shown|slot|tier|price|isDefault|applies|part|tint|platePart|earned): (.*)$",
+        m = re.match(r"\s*(shown|slot|tier|price|isDefault|applies|part|tint|platePart|earned|material): (.*)$",
                      line)
         if m:
             current[m.group(1)] = m.group(2).strip()
@@ -363,11 +364,41 @@ def main():
     states = set(re.findall(r"^  m_Name: (.+)$", controller, re.M))
     models = set(menu_skins() or [])
 
+    looks = read(os.path.join(GAME, "Presentation", "ArenaLooks.cs")) or ""
+    loadout = read(os.path.join(GAME, "Presentation", "PlayerLoadoutView.cs")) or ""
+    puzzle = read(os.path.join(GAME, "Presentation", "PuzzleView.cs")) or ""
+    nameplate = read(os.path.join(GAME, "Menu", "Road", "NameplateView.cs")) or ""
+    knockout_fx = read(os.path.join(GAME, "Editor", "KnockoutFxBuilder.cs")) or ""
+    packed = set()
+    packs_root = os.path.join(ASSETS, "..", "..", "UI Packs")
+    if os.path.isdir(packs_root):
+        for pack in os.listdir(packs_root):
+            try:
+                with open(os.path.join(packs_root, pack, "pack.json"), encoding="utf-8") as f:
+                    packed.update(sp["key"] for sp in json.load(f).get("sprites", []))
+            except (OSError, ValueError):
+                pass
+    materials = set()
+    for folder, _, files in os.walk(os.path.join(GAME, "Materials")):
+        for name in files:
+            if name.endswith(".mat.meta"):
+                m = re.search(r"guid: (\w+)", read(os.path.join(folder, name)) or "")
+                if m:
+                    materials.add(m.group(1))
+
     applied = set()
     if "item.slot == Slot.Runner" in shop_ui and "Paint(" in fighter:
         applied.add("Runner")
     if "item.slot == Slot.Pose" in shop_ui:
         applied.add("Pose")
+    if "Slot.Weapon" in looks and "hands.finish" in looks and "Finish(" in loadout:
+        applied.add("Weapon")
+    if "Slot.Knockout" in looks and ".Landed +=" in looks:
+        applied.add("Knockout")
+    if "LockPart.Plate" in puzzle and "Wardrobe.FittedTo" in puzzle:
+        applied.add("Lock")
+    if "PlatePart" in nameplate or "art.Get(" in nameplate:
+        applied.add("Plate")
 
     waiting = {}
     for i, name in enumerate(SLOTS):
@@ -389,6 +420,23 @@ def main():
                         f"{rid} is a runner with no model called {key!r} in the menu and no "
                         f"colourway either, so buying it changes nothing on screen. Give it "
                         f"a tint -- docs/refs/cosmetic_appliers.py -- or a model")
+            elif name == "Weapon":
+                m = re.search(r"guid: (\w+)", r.get("material", ""))
+                if not m or m.group(1) not in materials:
+                    problems.append(
+                        f"{rid} is a weapon finish with no material under _Game/Materials, so "
+                        f"the blade in the hand stays as found. docs/refs/finish_build.py "
+                        f"makes them")
+            elif name == "Knockout":
+                if f'Put("{rid}"' not in knockout_fx:
+                    problems.append(
+                        f"{rid} is a knockout with no effect in KnockoutFxBuilder, so the "
+                        f"opponent goes down with the plain thud")
+            elif name == "Lock":
+                if not rid.endswith(".none") and rid not in packed:
+                    problems.append(
+                        f"{rid} is a lock piece with no sprite of that name in any UI pack, so "
+                        f"the lock is drawn plain. docs/refs/item_art.py lock_pieces draws them")
             elif name == "Pose":
                 if key not in states:
                     problems.append(

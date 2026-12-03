@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using GulagRunners.Meta;
 using GulagRunners.Sim;
 
 namespace GulagRunners.Game
@@ -52,6 +53,27 @@ namespace GulagRunners.Game
         public Sprite turnRight;
         public Sprite gear;
 
+        [Header("Dressing (the lock cosmetics)")]
+        [Tooltip("Optional. The UI art, where each lock piece is drawn under its own id. Empty draws " +
+                 "the lock plain, as built.")]
+        public UiArt art;
+
+        [Tooltip("Optional. The cosmetics, to know which piece is fitted in each place.")]
+        public CosmeticCatalogue catalogue;
+
+        [Tooltip("Optional. The border round the plate (LOCK · BEZEL), sliced, centre left out.")]
+        public Image rim;
+
+        [Tooltip("Optional. The light behind the plate (LOCK · GLOW), sliced, centre left out so it " +
+                 "never dims the plate itself.")]
+        public Image glow;
+
+        [Tooltip("Optional. The four corner bolts (LOCK · BOLTS).")]
+        public Image[] bolts = new Image[0];
+
+        [Tooltip("Breaths per second of the glow. It is the one piece that moves.")]
+        public float glowPulse = 0.8f;
+
         [Header("Placing")]
         [Tooltip("How far above the fighter the panel sits, in world metres.")]
         public float heightAboveFighter = 2.2f;
@@ -61,6 +83,7 @@ namespace GulagRunners.Game
 
         PuzzlePad _pad;
         int _chest = -1;
+        bool _dressedPlate, _dressedKeys;
 
         void Reset()
         {
@@ -77,6 +100,64 @@ namespace GulagRunners.Game
                 if (c != null) canvasRect = c.transform as RectTransform;
             }
             Hide();
+        }
+
+        // In Start, so a PlayerProgress woken in this same scene has loaded its save first.
+        void Start() => Fit();
+
+        /// <summary>
+        /// Puts the player's own lock pieces on. Only the local player ever sees this panel,
+        /// so it is always their lock: read once, from the save, before the first chest.
+        /// A piece with no art keeps the plain look, so a half-installed pack is a plain lock
+        /// and not a hole in one.
+        /// </summary>
+        public void Fit()
+        {
+            if (art == null || catalogue == null) return;
+            System.Collections.Generic.List<string> parts =
+                PlayerProgress.Instance != null ? PlayerProgress.Instance.parts : null;
+
+            Sprite body = art.Get(Wardrobe.FittedTo(catalogue, parts, LockPart.Plate));
+            _dressedPlate = body != null && plateFace != null;
+            if (_dressedPlate) Slice(plateFace, body, true);
+
+            Sprite key = art.Get(Wardrobe.FittedTo(catalogue, parts, LockPart.Keys));
+            _dressedKeys = key != null;
+            if (_dressedKeys)
+                foreach (Image f in optionFaces) if (f != null) Slice(f, key, true);
+
+            Sprite border = art.Get(Wardrobe.FittedTo(catalogue, parts, LockPart.Bezel));
+            if (rim != null)
+            {
+                rim.gameObject.SetActive(border != null);
+                if (border != null) Slice(rim, border, false);
+            }
+
+            Sprite light = art.Get(Wardrobe.FittedTo(catalogue, parts, LockPart.Glow));
+            if (glow != null)
+            {
+                glow.gameObject.SetActive(light != null);
+                if (light != null) Slice(glow, light, false);
+            }
+
+            Sprite bolt = art.Get(Wardrobe.FittedTo(catalogue, parts, LockPart.Bolts));
+            foreach (Image b in bolts)
+            {
+                if (b == null) continue;
+                b.gameObject.SetActive(bolt != null);
+                if (bolt == null) continue;
+                b.sprite = bolt;
+                b.type = Image.Type.Simple;
+                b.preserveAspect = true;
+                b.color = Color.white;
+            }
+        }
+
+        static void Slice(Image img, Sprite s, bool centre)
+        {
+            img.sprite = s;
+            img.type = s.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            img.fillCenter = centre;
         }
 
         void LateUpdate()
@@ -139,10 +220,16 @@ namespace GulagRunners.Game
 
             // Sulking after a wrong touch: the lock goes red and takes nothing for a second.
             bool sulking = state.PuzzleStun > 0;
+            // A dressed plate is drawn in its own colours, so it is tinted rather than
+            // painted: white is as made, and the sulk reddens it.
             if (plateFace != null)
-                plateFace.color = sulking
-                    ? UiPalette.Fade(UiPalette.Danger, 0.35f)
-                    : UiPalette.Plate;
+                plateFace.color = _dressedPlate
+                    ? (sulking ? Color.Lerp(Color.white, UiPalette.Danger, 0.55f) : Color.white)
+                    : (sulking ? UiPalette.Fade(UiPalette.Danger, 0.35f) : UiPalette.Plate);
+
+            if (glow != null && glow.gameObject.activeSelf)
+                glow.color = new Color(1f, 1f, 1f, sulking ? 0.25f
+                    : 0.75f + 0.25f * Mathf.Sin(Time.time * glowPulse * Mathf.PI * 2f));
 
             int shown = puzzle.Options;
             for (int i = 0; i < optionRects.Length; i++)
@@ -156,10 +243,12 @@ namespace GulagRunners.Game
                 bool used = Used(in puzzle, state.PuzzleDone, option);
 
                 if (optionFaces.Length > i && optionFaces[i] != null)
-                    optionFaces[i].color = sulking
-                        ? UiPalette.Fade(UiPalette.Ink, 0.08f)
-                        : (used ? UiPalette.Fade(UiPalette.Amber, 0.3f)
-                                : UiPalette.Fade(UiPalette.Ink, 0.16f));
+                    optionFaces[i].color = _dressedKeys
+                        ? (sulking ? new Color(0.55f, 0.55f, 0.55f, 1f)
+                                   : (used ? Color.Lerp(Color.white, UiPalette.Amber, 0.6f) : Color.white))
+                        : (sulking ? UiPalette.Fade(UiPalette.Ink, 0.08f)
+                                   : (used ? UiPalette.Fade(UiPalette.Amber, 0.3f)
+                                           : UiPalette.Fade(UiPalette.Ink, 0.16f)));
 
                 if (optionMarks.Length > i && optionMarks[i] != null)
                     optionMarks[i].gameObject.SetActive(used);

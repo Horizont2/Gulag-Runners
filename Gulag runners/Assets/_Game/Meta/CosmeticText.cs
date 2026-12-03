@@ -50,7 +50,7 @@ namespace GulagRunners.Meta
                 case Slot.Weapon:
                     return c.isDefault
                         ? "Weapons as they lie in the arena, unfinished."
-                        : "Every weapon you pick up wears this finish, and your blade in the menu.";
+                        : "Every weapon you pick up in a match wears this finish. Both of you see it.";
                 case Slot.Knockout:
                     return c.isDefault
                         ? "A plain thud when your opponent hits the floor."

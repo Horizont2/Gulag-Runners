@@ -42,6 +42,13 @@ namespace GulagRunners.Meta
                  "nothing and everybody matches everybody.")]
         public string ratingAttribute = "rating";
 
+        [Tooltip("The ticket attribute that carries what this player is wearing, so the other " +
+                 "device can dress them in it. Read by nothing on the dashboard; rules ignore it.")]
+        public string lookAttribute = "look";
+
+        [Tooltip("The ticket attribute that carries the name this player chose.")]
+        public string nameAttribute = "name";
+
         [Header("Signing in")]
         [Tooltip("Sign in anonymously when nobody is signed in yet.\n\n" +
                  "Anonymous is a per-INSTALL identity: reinstall and it is a new player " +
@@ -209,16 +216,27 @@ namespace GulagRunners.Meta
         /// </summary>
         Task<ISession> Matchmake(double rating, CancellationToken stop)
         {
+            Dictionary<string, PlayerProperty> said = new Dictionary<string, PlayerProperty>
+            {
+                [ratingAttribute] =
+                    new PlayerProperty(rating.ToString("0.###",
+                        System.Globalization.CultureInfo.InvariantCulture),
+                        VisibilityPropertyOptions.Public),
+            };
+            // What this player wears and is called, for the other device to show. Left out
+            // when there is nothing to say: an empty attribute is a question for the service.
+            PlayerProgress me = PlayerProgress.Instance;
+            string look = me != null ? Looks.Encode(me.equipped) : "";
+            if (!string.IsNullOrEmpty(lookAttribute) && look.Trim('|').Length > 0)
+                said[lookAttribute] = new PlayerProperty(look, VisibilityPropertyOptions.Public);
+            string called = me != null ? Clean(me.playerName) : "";
+            if (!string.IsNullOrEmpty(nameAttribute) && called.Length > 0)
+                said[nameAttribute] = new PlayerProperty(called, VisibilityPropertyOptions.Public);
+
             MatchmakerOptions ticket = new MatchmakerOptions
             {
                 QueueName = queueName,
-                PlayerProperties = new Dictionary<string, PlayerProperty>
-                {
-                    [ratingAttribute] =
-                        new PlayerProperty(rating.ToString("0.###",
-                            System.Globalization.CultureInfo.InvariantCulture),
-                            VisibilityPropertyOptions.Public),
-                },
+                PlayerProperties = said,
             };
 
             // No network on the session, which is the deliberate part. SessionOptions
@@ -349,10 +367,11 @@ namespace GulagRunners.Meta
                 // actually took, which is what the arena follows.
                 LocalPlayer = session.IsHost ? 0 : 1,
                 Seed = MatchAgreement.Seed(session.Id),
-                OpponentName = Name(theirs),
+                OpponentName = Called(session, theirs),
                 OpponentRating = theirRating,
                 AgainstBot = false,
                 Join = session.Id,
+                OpponentLook = Said(session, theirs, lookAttribute),
             };
 
             _waiting = true;
@@ -368,6 +387,40 @@ namespace GulagRunners.Meta
         /// is a real display name on the account, the last few characters are enough to
         /// tell two opponents apart and short enough to look deliberate.
         /// </summary>
+        /// <summary>One of the other player's ticket attributes, or empty.</summary>
+        static string Said(ISession session, string id, string key)
+        {
+            if (session == null || session.Players == null || string.IsNullOrEmpty(key)) return "";
+            IReadOnlyList<IReadOnlyPlayer> players = session.Players;
+            for (int i = 0; i < players.Count; i++)
+            {
+                IReadOnlyPlayer p = players[i];
+                if (p == null || p.Id != id || p.Properties == null) continue;
+                if (p.Properties.TryGetValue(key, out PlayerProperty v) && v != null) return v.Value ?? "";
+            }
+            return "";
+        }
+
+        /// <summary>The name the other player chose, cleaned; their id's tail when they chose none.</summary>
+        string Called(ISession session, string id)
+        {
+            string chosen = Clean(Said(session, id, nameAttribute));
+            return chosen.Length > 0 ? chosen : Name(id);
+        }
+
+        /// <summary>A name as it may be shown: letters, digits, space and _-, sixteen at most, upper case.</summary>
+        static string Clean(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "";
+            System.Text.StringBuilder b = new System.Text.StringBuilder(16);
+            foreach (char c in name.Trim())
+            {
+                if (b.Length >= 16) break;
+                if (char.IsLetterOrDigit(c) || c == ' ' || c == '_' || c == '-') b.Append(char.ToUpperInvariant(c));
+            }
+            return b.ToString().Trim();
+        }
+
         static string Name(string id)
         {
             if (string.IsNullOrEmpty(id)) return "AN OPPONENT";

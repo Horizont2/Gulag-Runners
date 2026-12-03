@@ -81,7 +81,7 @@ namespace GulagRunners.GameEditor
             return any;
         }
 
-        static IEnumerable<string> Arenas()
+        internal static IEnumerable<string> Arenas()
         {
             HashSet<string> seen = new HashSet<string>();
             foreach (EditorBuildSettingsScene s in EditorBuildSettings.scenes)

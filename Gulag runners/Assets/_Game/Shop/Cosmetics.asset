@@ -65,6 +65,7 @@ MonoBehaviour:
     applies: 
     part: 0
     tint: {r: 0.93, g: 0.89, b: 0.78, a: 1}
+    material: {fileID: 2100000, guid: f9e483a3580cc26465c67fc88b39c825, type: 2}
   - id: weapon.riverstone
     shown: RIVER STONE
     slot: 1
@@ -74,6 +75,7 @@ MonoBehaviour:
     applies: 
     part: 0
     tint: {r: 0.55, g: 0.6, b: 0.64, a: 1}
+    material: {fileID: 2100000, guid: 26f6a8a050741cad804fe7296aaf1d36, type: 2}
   - id: weapon.goldleaf
     shown: GOLD LEAF
     slot: 1
@@ -83,6 +85,7 @@ MonoBehaviour:
     applies: 
     part: 0
     tint: {r: 0.97, g: 0.78, b: 0.35, a: 1}
+    material: {fileID: 2100000, guid: 8032ada0c02381c53f4afbb72ecdadaa, type: 2}
   - id: knockout.default
     shown: PLAIN
     slot: 2
@@ -870,6 +873,7 @@ MonoBehaviour:
     tint: {r: 0.13, g: 0.13, b: 0.15, a: 1}
     platePart: 0
     earned: 1
+    material: {fileID: 2100000, guid: c612ffdbae08a758e7db731a3fd89673, type: 2}
   - id: weapon.frost
     shown: FROST STEEL
     slot: 1
@@ -881,6 +885,7 @@ MonoBehaviour:
     tint: {r: 0.7, g: 0.86, b: 0.96, a: 1}
     platePart: 0
     earned: 1
+    material: {fileID: 2100000, guid: 15d02cc622ef09663a4a17e8f78e3830, type: 2}
   - id: weapon.champion
     shown: CHAMPION'S EDGE
     slot: 1
@@ -892,6 +897,7 @@ MonoBehaviour:
     tint: {r: 0.96, g: 0.73, b: 0.3, a: 1}
     platePart: 0
     earned: 1
+    material: {fileID: 2100000, guid: 615dd369eafd8418f6e51ccda40e9d61, type: 2}
   - id: runner.orange
     shown: JUMPSUIT ORANGE
     slot: 0
@@ -969,6 +975,7 @@ MonoBehaviour:
     tint: {r: 0.62, g: 0.36, b: 0.2, a: 1}
     platePart: 0
     earned: 0
+    material: {fileID: 2100000, guid: d5f3013a1d6849296babb864bae6fffd, type: 2}
   - id: weapon.copper
     shown: COPPERED
     slot: 1
@@ -980,6 +987,7 @@ MonoBehaviour:
     tint: {r: 0.8, g: 0.5, b: 0.3, a: 1}
     platePart: 0
     earned: 0
+    material: {fileID: 2100000, guid: 1404f81d337331964bb6f75c1420c401, type: 2}
   - id: weapon.blued
     shown: BLUED STEEL
     slot: 1
@@ -991,6 +999,7 @@ MonoBehaviour:
     tint: {r: 0.32, g: 0.42, b: 0.62, a: 1}
     platePart: 0
     earned: 0
+    material: {fileID: 2100000, guid: a3705e647d3b39d7bae8632caa59a32a, type: 2}
   - id: weapon.bloodsteel
     shown: BLOOD STEEL
     slot: 1
@@ -1002,6 +1011,7 @@ MonoBehaviour:
     tint: {r: 0.62, g: 0.12, b: 0.14, a: 1}
     platePart: 0
     earned: 0
+    material: {fileID: 2100000, guid: e611a84e2791d6b0c16b113dbd264817, type: 2}
   - id: plate.banner.stripes
     shown: PRISON STRIPES
     slot: 3
@@ -1343,6 +1353,7 @@ MonoBehaviour:
     tint: {r: 0.45, g: 0.75, b: 0.68, a: 1}
     platePart: 0
     earned: 0
+    material: {fileID: 2100000, guid: a9529aefb0d857950de1a8ce336644ec, type: 2}
   - id: weapon.charred
     shown: CHARRED
     slot: 1
@@ -1354,6 +1365,7 @@ MonoBehaviour:
     tint: {r: 0.3, g: 0.28, b: 0.27, a: 1}
     platePart: 0
     earned: 0
+    material: {fileID: 2100000, guid: 3fd2f3513e817c5cef037c1a4246d451, type: 2}
   - id: weapon.jade
     shown: JADE EDGE
     slot: 1
@@ -1365,6 +1377,7 @@ MonoBehaviour:
     tint: {r: 0.55, g: 0.85, b: 0.65, a: 1}
     platePart: 0
     earned: 0
+    material: {fileID: 2100000, guid: fa048d1384cf188c5eb772553a720924, type: 2}
   - id: weapon.moonsilver
     shown: MOONSILVER
     slot: 1
@@ -1376,6 +1389,7 @@ MonoBehaviour:
     tint: {r: 0.92, g: 0.95, b: 1, a: 1}
     platePart: 0
     earned: 0
+    material: {fileID: 2100000, guid: 4035eae5ae4694cfcd649e5093a31ece, type: 2}
   - id: knockout.stars
     shown: SEEING STARS
     slot: 2
