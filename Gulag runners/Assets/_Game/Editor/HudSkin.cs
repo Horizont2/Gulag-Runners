@@ -49,7 +49,12 @@ namespace GulagRunners.GameEditor
                 UiSpriteSet fresh = AssetDatabase.LoadAssetAtPath<UiSpriteSet>(setPath);
                 UiArt live = AssetDatabase.LoadAssetAtPath<UiArt>(ArtPath);
                 if (live != null) art = live;
-                HudBuilder.BuildHeadless(fresh != null ? fresh : set);
+                int found = HudBuilder.BuildHeadless(fresh != null ? fresh : set, out int needed);
+                // A HUD with no art still builds -- grey boxes in the right places -- so an
+                // empty list has to be said out loud, or the log reads "rebuilt" over it.
+                if (found == 0)
+                    throw new System.InvalidOperationException(
+                        $"{scene.name}: the HUD found none of its {needed} sprites in '{setName}'");
                 HudView view = Object.FindFirstObjectByType<HudView>(FindObjectsInactive.Include);
                 if (view == null) continue;
                 Controls(view);
@@ -58,7 +63,7 @@ namespace GulagRunners.GameEditor
                 Type(scene, art);
                 Lock(art);
                 Save(scene);
-                done.Add(scene.name);
+                done.Add($"{scene.name} ({found}/{needed} sprites)");
             }
             return $"{put} HUD sprites in '{setName}'; rebuilt in {done.Count} arena(s): {string.Join(", ", done)}";
         }

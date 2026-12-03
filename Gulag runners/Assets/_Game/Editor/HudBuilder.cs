@@ -44,6 +44,7 @@ namespace GulagRunners.GameEditor
         // folder. UiSpriteSet says why; the short version is that a folder scan is a
         // guessing game that works once and goes quietly wrong afterwards.
         UiSpriteSet _set;
+        int _built;
         Object _folder;              // optional, and only ever fills rows that are empty
         bool _folderOpen;
         Vector2 _scroll;
@@ -686,13 +687,15 @@ namespace GulagRunners.GameEditor
         /// The same build without the window, for the UI pack installer: the given list
         /// supplies the sprites, every tuning stays at its default.
         /// </summary>
-        public static void BuildHeadless(UiSpriteSet set)
+        public static int BuildHeadless(UiSpriteSet set, out int needed)
         {
             HudBuilder w = CreateInstance<HudBuilder>();
+            needed = Needed.Length;
             try
             {
                 w._set = set;
                 w.Build();
+                return w._built;
             }
             finally
             {
@@ -764,6 +767,7 @@ namespace GulagRunners.GameEditor
                             "the row's shape, or change the row's design size to the art's");
             }
 
+            _built = sprites.Count;
             GameObject old = GameObject.Find(RootName);
 
             // The RESULT SCREEN lives under this root, because ResultBuilder hangs it off
