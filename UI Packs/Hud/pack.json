@@ -10,20 +10,20 @@
       "key": "hud/slot/frame",
       "file": "sprites/hud~slot~frame.png",
       "border": [
-        24,
-        24,
-        24,
-        24
+        12,
+        15,
+        15,
+        12
       ]
     },
     {
       "key": "hud/slot/frame-dashed",
       "file": "sprites/hud~slot~frame-dashed.png",
       "border": [
-        24,
-        24,
-        24,
-        24
+        12,
+        12,
+        12,
+        12
       ]
     },
     {
@@ -50,20 +50,20 @@
       "key": "hud/bar/frame",
       "file": "sprites/hud~bar~frame.png",
       "border": [
-        20,
-        20,
-        20,
-        20
+        13,
+        16,
+        16,
+        13
       ]
     },
     {
       "key": "hud/bar/fill",
       "file": "sprites/hud~bar~fill.png",
       "border": [
-        12,
-        12,
-        12,
-        12
+        8,
+        8,
+        8,
+        8
       ]
     },
     {

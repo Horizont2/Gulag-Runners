@@ -20,15 +20,15 @@
   "colors": [
     {
       "key": "text",
-      "hex": "#ECE7DA"
+      "hex": "#F1E9D6"
     },
     {
       "key": "muted",
-      "hex": "#A7A395"
+      "hex": "#A9A396"
     },
     {
       "key": "faint",
-      "hex": "#6F6C63"
+      "hex": "#6F6A60"
     },
     {
       "key": "amber",
@@ -36,7 +36,7 @@
     },
     {
       "key": "amberInk",
-      "hex": "#1E0D04"
+      "hex": "#141212"
     },
     {
       "key": "claimed",
@@ -44,19 +44,19 @@
     },
     {
       "key": "common",
-      "hex": "#B9B5A8"
+      "hex": "#C9C1AE"
     },
     {
       "key": "rare",
-      "hex": "#6FB7D6"
+      "hex": "#2EA8A0"
     },
     {
       "key": "legendary",
-      "hex": "#E2A23B"
+      "hex": "#F2C14E"
     },
     {
       "key": "premiumStroke",
-      "hex": "#E2A23B"
+      "hex": "#F2C14E"
     },
     {
       "key": "danger",
@@ -64,23 +64,23 @@
     },
     {
       "key": "scrim",
-      "hex": "#07090D"
+      "hex": "#0E0F11"
     },
     {
       "key": "paper",
-      "hex": "#E9E2CF"
+      "hex": "#EFE7D4"
     },
     {
       "key": "ink",
-      "hex": "#16181A"
+      "hex": "#141212"
     },
     {
       "key": "brass",
-      "hex": "#D9A441"
+      "hex": "#F2C14E"
     },
     {
       "key": "crystal",
-      "hex": "#63C7D3"
+      "hex": "#4FD1C5"
     }
   ],
   "sprites": [
@@ -88,130 +88,130 @@
       "key": "panel",
       "file": "sprites/panel.png",
       "border": [
-        52,
-        52,
-        52,
-        52
+        25,
+        33,
+        33,
+        25
       ]
     },
     {
       "key": "card.free",
       "file": "sprites/card.free.png",
       "border": [
-        28,
-        28,
-        28,
-        28
+        12,
+        18,
+        18,
+        12
       ]
     },
     {
       "key": "card.premium",
       "file": "sprites/card.premium.png",
       "border": [
-        28,
-        28,
-        28,
-        28
+        14,
+        20,
+        20,
+        14
       ]
     },
     {
       "key": "card.claimable",
       "file": "sprites/card.claimable.png",
       "border": [
-        28,
-        28,
-        28,
-        28
+        14,
+        14,
+        14,
+        14
       ]
     },
     {
       "key": "card.selected",
       "file": "sprites/card.selected.png",
       "border": [
-        28,
-        28,
-        28,
-        28
+        14,
+        14,
+        14,
+        14
       ]
     },
     {
       "key": "card.glow",
       "file": "sprites/card.glow.png",
       "border": [
-        64,
-        64,
-        64,
-        64
+        60,
+        60,
+        60,
+        60
       ]
     },
     {
       "key": "tile.free",
       "file": "sprites/tile.free.png",
       "border": [
-        18,
-        18,
-        18,
-        18
+        8,
+        8,
+        8,
+        8
       ]
     },
     {
       "key": "tile.premium",
       "file": "sprites/tile.premium.png",
       "border": [
-        18,
-        18,
-        18,
-        18
+        8,
+        8,
+        8,
+        8
       ]
     },
     {
       "key": "btn.primary",
       "file": "sprites/btn.primary.png",
       "border": [
+        23,
         30,
         30,
-        30,
-        30
+        23
       ]
     },
     {
       "key": "btn.secondary",
       "file": "sprites/btn.secondary.png",
       "border": [
+        23,
         30,
         30,
-        30,
-        30
+        23
       ]
     },
     {
       "key": "btn.green",
       "file": "sprites/btn.green.png",
       "border": [
-        20,
-        20,
-        20,
-        20
+        16,
+        21,
+        21,
+        16
       ]
     },
     {
       "key": "btn.blue",
       "file": "sprites/btn.blue.png",
       "border": [
+        23,
         30,
         30,
-        30,
-        30
+        23
       ]
     },
     {
       "key": "pill",
       "file": "sprites/pill.png",
       "border": [
-        22,
-        22,
-        22,
-        22
+        17,
+        17,
+        17,
+        17
       ]
     },
     {
@@ -220,48 +220,58 @@
       "border": [
         16,
         16,
-        16,
+        18,
         16
+      ]
+    },
+    {
+      "key": "tape",
+      "file": "sprites/tape.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
       ]
     },
     {
       "key": "track",
       "file": "sprites/track.png",
       "border": [
-        8,
-        8,
-        8,
-        8
+        6,
+        6,
+        6,
+        6
       ]
     },
     {
       "key": "fill",
       "file": "sprites/fill.png",
       "border": [
-        8,
-        8,
-        8,
-        8
+        6,
+        6,
+        6,
+        6
       ]
     },
     {
       "key": "fill.blue",
       "file": "sprites/fill.blue.png",
       "border": [
-        8,
-        8,
-        8,
-        8
+        6,
+        6,
+        6,
+        6
       ]
     },
     {
       "key": "rarity",
       "file": "sprites/rarity.png",
       "border": [
-        8,
-        8,
-        8,
-        8
+        6,
+        6,
+        6,
+        6
       ]
     },
     {
@@ -558,20 +568,20 @@
       "key": "switch.on",
       "file": "sprites/switch.on.png",
       "border": [
-        22,
-        22,
-        22,
-        22
+        16,
+        20,
+        20,
+        16
       ]
     },
     {
       "key": "switch.off",
       "file": "sprites/switch.off.png",
       "border": [
-        22,
-        22,
-        22,
-        22
+        16,
+        20,
+        20,
+        16
       ]
     },
     {
@@ -588,20 +598,20 @@
       "key": "seg.on",
       "file": "sprites/seg.on.png",
       "border": [
-        18,
-        18,
-        18,
-        18
+        16,
+        21,
+        21,
+        16
       ]
     },
     {
       "key": "seg.off",
       "file": "sprites/seg.off.png",
       "border": [
-        18,
-        18,
-        18,
-        18
+        16,
+        21,
+        21,
+        16
       ]
     },
     {

@@ -66,6 +66,9 @@ namespace GulagRunners.GameEditor
             screen.reveal = Reveal(scene, art, catalogue);
             MenuUI ui = FindInScene<MenuUI>(scene);
             screen.menu = ui;
+            // A component added from code has not been through Unity's serialiser yet, so its
+            // events may still be null here.
+            if (shop.saidChanged == null) shop.saidChanged = new UnityEngine.Events.UnityEvent<string>();
             UnityEventTools.AddPersistentListener(shop.saidChanged, screen.Said);
 
             // ---- the dark sheet on the right, fading in from the fighter's side

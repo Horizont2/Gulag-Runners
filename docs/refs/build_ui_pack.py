@@ -311,9 +311,9 @@ def banner(key, top, bottom, sheen, motif):
         d.rectangle((0, H - 22 * SS, W, H - 12 * SS), fill=(150, 20, 30, 120))
     img = Image.alpha_composite(img, ov)
     # sheen band, grain, and the inner shadow that makes it a plate rather than a sticker
-    band = vgrad(W, H // 2, (255, 255, 255, int(255 * sheen * 0.6)), (255, 255, 255, 0))
+    band = vgrad(W, H // 2, (255, 255, 255, int(255 * sheen * 0.25)), (255, 255, 255, 0))
     img.alpha_composite(band, (0, 0))
-    grain = noise(W, H, 0.22, key)
+    grain = noise(W, H, 0.08, key)
     gr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gr.putalpha(grain)
     img = Image.alpha_composite(img, gr)
@@ -338,7 +338,7 @@ def frame(key, style, light, dark):
         # bevel: light on the upper edge, dark on the lower
         hi = ImageChops.subtract(outer, ImageChops.offset(outer, 0, 3 * SS))
         hl = Image.new("RGBA", (W, H), (255, 255, 255, 0))
-        hl.putalpha(hi.point(lambda v: int(v * .7)))
+        hl.putalpha(hi.point(lambda v: int(v * .35)))
         img = Image.alpha_composite(img, hl)
     if style == "rope":
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -453,11 +453,11 @@ class Pack:
 INK = (14, 15, 16)
 PAPER = "#E9E2CF"
 
-COLOURS = [("text", "#ECE7DA"), ("muted", "#A7A395"), ("faint", "#6F6C63"), ("amber", "#EB6A2B"),
-           ("amberInk", "#1E0D04"), ("claimed", "#7FB069"), ("common", "#B9B5A8"), ("rare", "#6FB7D6"),
-           ("legendary", "#E2A23B"), ("premiumStroke", "#E2A23B"), ("danger", "#D2461F"),
-           ("scrim", "#07090D"), ("paper", PAPER), ("ink", "#16181A"), ("brass", "#D9A441"),
-           ("crystal", "#63C7D3")]
+COLOURS = [("text", "#F1E9D6"), ("muted", "#A9A396"), ("faint", "#6F6A60"), ("amber", "#EB6A2B"),
+           ("amberInk", "#141212"), ("claimed", "#7FB069"), ("common", "#C9C1AE"), ("rare", "#2EA8A0"),
+           ("legendary", "#F2C14E"), ("premiumStroke", "#F2C14E"), ("danger", "#D2461F"),
+           ("scrim", "#0E0F11"), ("paper", "#EFE7D4"), ("ink", "#141212"), ("brass", "#F2C14E"),
+           ("crystal", "#4FD1C5")]
 
 
 def chamfer_poly(w, h, c, i=0):
@@ -586,9 +586,9 @@ def svg_icon(name, colour, size=256, shadow=True):
     if not shadow:
         return icon
     sh = Image.new("RGBA", icon.size, INK + (0,))
-    sh.putalpha(icon.getchannel("A").point(lambda v: v * 170 // 255))
+    sh.putalpha(icon.getchannel("A").point(lambda v: v * 235 // 255))
     out = Image.new("RGBA", icon.size, (0, 0, 0, 0))
-    out.alpha_composite(sh, (5, 6))
+    out.alpha_composite(sh, (6, 7))
     out.alpha_composite(icon)
     return trimmed(out, size, 0.04)
 
@@ -665,16 +665,13 @@ def insignia(rank, size=256):
     m = Image.new("L", (W, W), 0)
     ImageDraw.Draw(m).polygon(shield, fill=255)
     sh = Image.new("RGBA", (W, W), INK + (0,))
-    sh.putalpha(ImageChops.offset(m, int(5 * s), int(7 * s)).point(lambda v: v * 150 // 255))
+    sh.putalpha(ImageChops.offset(m, int(7 * s), int(9 * s)).point(lambda v: v * 240 // 255))
     img = Image.alpha_composite(img, sh)
-    body = vgrad(W, W, hexc(top), hexc(bottom))
-    body = layer(body, (255, 255, 255), streaks(W, W, rank, 0.25))
+    body = Image.new("RGBA", (W, W), hexc(top))
     body.putalpha(m)
     img = Image.alpha_composite(img, body)
     d = ImageDraw.Draw(img)
-    inner = [(x + (128 * s - x) * 0.1, y + (130 * s - y) * 0.1) for x, y in shield]
-    d.polygon(shield, outline=INK + (255,), width=int(5 * s))
-    d.line(inner + [inner[0]], fill=(255, 255, 255, 90), width=int(3 * s))
+    d.polygon(shield, outline=INK + (255,), width=int(8 * s))
     cut = (24, 22, 20, 230)
     chev = {"bronze": 1, "silver": 2, "gold": 3, "platinum": 3}.get(rank, 0)
     for i in range(chev):
@@ -706,7 +703,7 @@ def insignia(rank, size=256):
 
 ICONS = {   # key -> (game-icons file, colour)
     "chest": ("delapouite_chest", PAPER), "chest.royal": ("lorc_locked-chest", "#E2A23B"),
-    "coins": ("delapouite_two-coins", "#D9A441"), "crystals": ("lorc_crystal-growth", "#63C7D3"),
+    "coins": ("delapouite_two-coins", "#F2C14E"), "crystals": ("lorc_crystal-growth", "#4FD1C5"),
     "helm": ("lorc_visored-helm", PAPER), "swords": ("lorc_crossed-swords", PAPER),
     "axe": ("lorc_battle-axe", PAPER), "shield": ("willdabeast_round-shield", PAPER),
     "key": ("lorc_skeleton-key", PAPER), "pouch": ("lorc_swap-bag", "#D9A441"),
@@ -716,7 +713,7 @@ ICONS = {   # key -> (game-icons file, colour)
     "shop": ("delapouite_shop", PAPER), "bag": ("lorc_knapsack", PAPER), "cog": ("lorc_cog", PAPER),
     "handcuffs": ("lorc_handcuffs", PAPER), "prisoner": ("delapouite_prisoner", PAPER),
     "sprint": ("lorc_sprint", PAPER), "open-chest": ("skoll_open-treasure-chest", PAPER),
-    "crate.cell": ("delapouite_wooden-crate", "#C8975A"), "crate.contraband": ("delapouite_cargo-crate", "#6FB7D6"),
+    "crate.cell": ("delapouite_wooden-crate", "#C8975A"), "crate.contraband": ("delapouite_cargo-crate", "#2EA8A0"),
     "crate.strongbox": ("delapouite_strongbox", "#E2A23B"), "present": ("delapouite_present", "#E2A23B"),
     "price-tag": ("delapouite_price-tag", PAPER), "money-stack": ("delapouite_money-stack", "#D9A441"),
     "person": ("delapouite_person", PAPER), "histogram": ("delapouite_histogram", PAPER),
@@ -743,43 +740,172 @@ def yard_background(w=1536, h=864):
     return img
 
 
+# ------------------------------------------------------------------ the poster style (C + B)
+#
+# Asked for after the riveted steel: "not the metal rivets". So: flat colour, a thick dark
+# outline, a hard shadow knocked down and to the right, the two opposite corners cut on a slant
+# -- a fight poster -- and paper where something is a note, a tag or a stamp.
+
+INKC = (20, 18, 18, 255)
+CREAM = "#F1E9D6"
+
+
+def notch_poly(w, h, n, i=0.0):
+    """A box with its top-left and bottom-right corners cut on a slant, inset by i."""
+    n = max(0.0, n - i * 0.41)
+    return [(i + n, i), (w - 1 - i, i), (w - 1 - i, h - 1 - i - n), (w - 1 - i - n, h - 1 - i),
+            (i, h - 1 - i), (i, i + n)]
+
+
+def slab(w, h, fill, outline=INKC, ow=4, shadow=6, notch=0, inner=None, iw=0):
+    """A flat poster plate: fill, a thick ink outline and a hard ink shadow, no gradient."""
+    W, H, S, N = w * SS, h * SS, shadow * SS, notch * SS
+    bw, bh = W - S, H - S
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    if S:
+        d.polygon([(x + S, y + S) for x, y in notch_poly(bw, bh, N)], fill=INKC)
+    if ow:
+        d.polygon(notch_poly(bw, bh, N), fill=outline)
+    d.polygon(notch_poly(bw, bh, N, ow * SS), fill=fill)
+    if inner and iw:
+        ring = Image.new("L", (W, H), 0)
+        dr = ImageDraw.Draw(ring)
+        dr.polygon(notch_poly(bw, bh, N, (ow + 3) * SS), fill=255)
+        dr.polygon(notch_poly(bw, bh, N, (ow + 3 + iw) * SS), fill=0)
+        img = layer(img, inner, ring)
+    return img.resize((w, h), Image.LANCZOS)
+
+
+def border(notch, ow, shadow, pad=4):
+    """9-slice border for a slab: left, bottom, right, top."""
+    a = notch + ow + pad
+    return (a, a + shadow, a + shadow, a)
+
+
+def outline_only(w, h, colour, ow, notch=0):
+    W, H = w * SS, h * SS
+    m = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(m)
+    d.polygon(notch_poly(W, H, notch * SS), fill=255)
+    d.polygon(notch_poly(W, H, notch * SS, ow * SS), fill=0)
+    img = Image.new("RGBA", (W, H), hexc(colour)[:3] + (0,))
+    img.putalpha(m)
+    return img.resize((w, h), Image.LANCZOS)
+
+
+def torn_paper(w, h, top="#F0E8D5", bottom="#DED2B8", seed="paper", shadow=4):
+    """Paper with torn edges and a soft drop: the B half of the style."""
+    rnd = random.Random(seed)
+    W, H, S = w * SS, h * SS, shadow * SS
+    bw, bh, j = W - S, H - S, 3 * SS
+    pts = [(x, rnd.uniform(0, j)) for x in range(0, bw, 6 * SS)]
+    pts += [(bw - rnd.uniform(0, j), y) for y in range(0, bh, 6 * SS)]
+    pts += [(x, bh - rnd.uniform(0, j)) for x in range(bw, 0, -6 * SS)]
+    pts += [(rnd.uniform(0, j), y) for y in range(bh, 0, -6 * SS)]
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).polygon(pts, fill=255)
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sh.putalpha(ImageChops.offset(m, S // 2, S).filter(ImageFilter.GaussianBlur(3 * SS)).point(lambda v: v * 110 // 255))
+    img = Image.alpha_composite(img, sh)
+    body = vgrad(W, H, hexc(top), hexc(bottom))
+    body = layer(body, (110, 90, 60), specks(W, H, seed, 0.2, 2))
+    body.putalpha(m)
+    img = Image.alpha_composite(img, body)
+    return img.resize((w, h), Image.LANCZOS)
+
+
+def tape(w=120, h=36):
+    W, H = w * SS, h * SS
+    img = Image.new("RGBA", (W, H), (236, 226, 190, 175))
+    d = ImageDraw.Draw(img)
+    rnd = random.Random("tape")
+    for x in (0, W - 1):          # torn ends
+        for y in range(0, H, 3 * SS):
+            d.rectangle((x - rnd.randint(0, 3) * SS if x else 0, y, x + rnd.randint(0, 3) * SS if not x else W, y + 3 * SS), fill=(0, 0, 0, 0))
+    d.line((0, 3 * SS, W, 3 * SS), fill=(255, 255, 255, 70), width=SS)
+    return img.resize((w, h), Image.LANCZOS)
+
+
+def diamond(size, fill, outline=INKC, ow=4, ring=None, ring_w=0):
+    W = size * SS
+    img = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c, r = W / 2, W * 0.46
+    d.polygon([(c, c - r), (c + r, c), (c, c + r), (c - r, c)], fill=outline)
+    r2 = r - ow * SS * 1.41
+    d.polygon([(c, c - r2), (c + r2, c), (c, c + r2), (c - r2, c)], fill=fill)
+    if ring:
+        r3 = r2 - (ring_w + 2) * SS
+        d.polygon([(c, c - r2), (c + r2, c), (c, c + r2), (c - r2, c)], fill=ring)
+        d.polygon([(c, c - r3), (c + r3, c), (c, c + r3), (c - r3, c)], fill=fill)
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def poster_background(w=1536, h=864):
+    """The wall behind a screen: dark, one big diagonal, a corner of orange, halftone in it."""
+    img = Image.new("RGBA", (w, h), hexc("#262A2F"))
+    d = ImageDraw.Draw(img, "RGBA")
+    d.polygon([(0, 0), (w, 0), (w, h * 0.16), (0, h * 0.30)], fill=(18, 20, 23, 255))
+    d.polygon([(w * 0.62, h), (w, h * 0.50), (w, h)], fill=(235, 106, 43, 26))
+    for y in range(0, h, 14):                       # halftone, fading toward the middle
+        for x in range(0, w, 14):
+            k = max(0.0, (x / w - 0.55) * 2.2) * max(0.0, (y / h - 0.35) * 1.6)
+            r = 4.2 * min(1.0, k)
+            if r > 0.6:
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(235, 106, 43, 34))
+    img = layer(img, (255, 255, 255), specks(w, h, "grain", 0.06, 2))
+    return img
+
+
+def poster_label(text, w, h, fill, ink=INKC, tilt=-4):
+    """A headline on a slab: the result screen's VICTORY, big, flat and a little off-straight."""
+    from PIL import ImageFont
+    img = slab(w, h, fill, ow=8, shadow=12, notch=int(h * 0.22))
+    big = img.resize((w * SS, h * SS), Image.LANCZOS)
+    d = ImageDraw.Draw(big)
+    f = ImageFont.truetype(os.path.join(SRC, "Oswald-Bold.ttf"), int(h * SS * 0.62))
+    tw = d.textlength(text, font=f)
+    bb = f.getbbox(text)
+    d.text(((w - 12) * SS / 2 - tw / 2, (h - 12) * SS / 2 - (bb[3] + bb[1]) / 2), text, font=f, fill=ink)
+    big = big.rotate(tilt, resample=Image.BICUBIC, expand=True)
+    return big.resize((big.width // SS, big.height // SS), Image.LANCZOS)
+
+
 def core():
     p = Pack("Core", "core")
-    steel_t, steel_b = hexc("#3A3E43"), hexc("#26292D")
-    p.put("panel", metal(160, 160, 22, hexc("#2E3236", 250), hexc("#1C1F22", 250), rivets=5, seed="panel"), (52, 52, 52, 52))
-    p.put("card.free", metal(96, 96, 14, steel_t, steel_b, seed="free"), (28, 28, 28, 28))
-    p.put("card.premium", metal(96, 96, 14, hexc("#3A352C"), hexc("#221E18"), outline=hexc("#8A6A2E"), edge=60, seed="prem"), (28, 28, 28, 28))
-    W = 96 * SS
-    ring = ImageChops.subtract(mask_chamfer(W, W, 14 * SS), mask_chamfer(W, W, 14 * SS, inset=4 * SS))
-    cl = Image.new("RGBA", (W, W), hexc("#EB6A2B")[:3] + (0,)); cl.putalpha(ring)
-    p.put("card.claimable", cl.resize((96, 96), Image.LANCZOS), (28, 28, 28, 28))
-    sel = Image.new("RGBA", (W, W), hexc(PAPER)[:3] + (0,)); sel.putalpha(ring)
-    p.put("card.selected", sel.resize((96, 96), Image.LANCZOS), (28, 28, 28, 28))
-    p.put("card.glow", glow(160, 160, 14, hexc("#EB6A2B", 170), 32, 9), (64, 64, 64, 64))
-    p.put("tile.free", metal(64, 64, 10, hexc("#1B1D20"), hexc("#141618"), outline=(0, 0, 0, 200), edge=18, grain=0.15, seed="tile"), (18, 18, 18, 18))
-    p.put("tile.premium", metal(64, 64, 10, hexc("#211C15"), hexc("#16120D"), outline=hexc("#5E4A22"), edge=22, grain=0.15, seed="tilep"), (18, 18, 18, 18))
-    p.put("btn.primary", metal(96, 96, 16, hexc("#F07A3C"), hexc("#D2551F"), outline=hexc("#2A1206"), edge=80,
-                               lip=6, lip_col=(110, 38, 10, 200), grain=0.18, wear=0.20, seed="orange"), (30, 30, 30, 30))
-    p.put("btn.secondary", metal(96, 96, 16, hexc("#454A50"), hexc("#2C3034"), edge=50, lip=6, lip_col=(0, 0, 0, 120), seed="sec"), (30, 30, 30, 30))
-    p.put("btn.green", metal(64, 64, 10, hexc("#8DBB6A"), hexc("#5E8A43"), outline=hexc("#162210"), edge=70, lip=4,
-                             lip_col=(30, 50, 20, 180), grain=0.15, seed="green"), (20, 20, 20, 20))
-    p.put("btn.blue", metal(96, 96, 16, hexc("#6FB7D6"), hexc("#3E7E9C"), outline=hexc("#0B1F2A"), edge=70, lip=6,
-                            lip_col=(10, 40, 60, 200), grain=0.15, seed="blue"), (30, 30, 30, 30))
-    p.put("pill", metal(64, 64, 12, hexc("#17191C", 235), hexc("#111315", 235), edge=20, grain=0.1, seed="pill"), (22, 22, 22, 22))
-    p.put("tag.paper", paper_tag(96, 48), (16, 16, 16, 16))
-    p.put("track", metal(32, 20, 6, hexc("#0D0E10"), hexc("#17191C"), edge=0, grain=0.05, seed="track"), (8, 8, 8, 8))
-    p.put("fill", metal(32, 20, 6, hexc("#F07A3C"), hexc("#C9521F"), outline=hexc("#2A1206"), edge=70, grain=0.1, seed="fill"), (8, 8, 8, 8))
-    p.put("fill.blue", metal(32, 20, 6, hexc("#7FC6E2"), hexc("#3E7E9C"), outline=hexc("#0B1F2A"), edge=70, grain=0.1, seed="fillb"), (8, 8, 8, 8))
-    p.put("rarity", metal(32, 24, 5, (255, 255, 255, 255), (225, 225, 225, 255), outline=(0, 0, 0, 160), edge=0, grain=0.05, seed="rar"), (8, 8, 8, 8))
-    p.put("dot.reached", nut(56, hexc("#F07A3C"), hexc("#C9521F")))
-    p.put("dot.next", nut(56, hexc("#3A3E43"), hexc("#26292D"), ring=hexc("#EB6A2B"), ring_w=4))
-    p.put("dot.locked", nut(56, hexc("#202326"), hexc("#16181A")))
-    p.put("dot.white", disc(56, hexc("#FFFFFF"), hexc("#E6E6E6"), None, 0))
+    # plates: flat fill, 4-5 px ink outline, hard shadow, slanted corners on the ones that move you
+    p.put("panel", slab(160, 160, hexc("#2C3036"), ow=5, shadow=8, notch=16), border(16, 5, 8))
+    p.put("card.free", slab(96, 96, hexc("#33383F"), ow=4, shadow=6), border(0, 4, 6, 8))
+    p.put("card.premium", slab(96, 96, hexc("#3A3328"), ow=4, shadow=6, inner=hexc("#F2C14E"), iw=2), border(0, 4, 6, 10))
+    p.put("card.claimable", outline_only(96, 96, "#EB6A2B", 5), (14, 14, 14, 14))
+    p.put("card.selected", outline_only(96, 96, CREAM, 5), (14, 14, 14, 14))
+    gl = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    ImageDraw.Draw(gl).rectangle((42, 42, 132, 132), fill=(235, 106, 43, 255))   # a hard orange block peeking out
+    p.put("card.glow", gl, (60, 60, 60, 60))
+    p.put("tile.free", slab(64, 64, hexc("#1E2125"), ow=0, shadow=0), (8, 8, 8, 8))
+    p.put("tile.premium", slab(64, 64, hexc("#2A241B"), ow=0, shadow=0), (8, 8, 8, 8))
+    p.put("btn.primary", slab(112, 96, hexc("#EB6A2B"), ow=5, shadow=7, notch=14), border(14, 5, 7))
+    p.put("btn.secondary", slab(112, 96, hexc("#3A3F46"), ow=5, shadow=7, notch=14), border(14, 5, 7))
+    p.put("btn.green", slab(80, 64, hexc("#7FB069"), ow=4, shadow=5, notch=8), border(8, 4, 5))
+    p.put("btn.blue", slab(112, 96, hexc("#2EA8A0"), ow=5, shadow=7, notch=14), border(14, 5, 7))
+    p.put("pill", slab(72, 64, hexc("#1A1C1F"), ow=3, shadow=0, notch=10), border(10, 3, 0))
+    p.put("tag.paper", torn_paper(104, 52), (16, 16, 18, 16))
+    p.put("tape", tape())
+    p.put("track", slab(40, 22, INKC, ow=0, shadow=0), (6, 6, 6, 6))
+    p.put("fill", slab(40, 22, hexc("#EB6A2B"), ow=0, shadow=0), (6, 6, 6, 6))
+    p.put("fill.blue", slab(40, 22, hexc("#2EA8A0"), ow=0, shadow=0), (6, 6, 6, 6))
+    p.put("rarity", slab(32, 24, (255, 255, 255, 255), ow=0, shadow=0), (6, 6, 6, 6))
+    p.put("dot.reached", diamond(56, hexc("#EB6A2B")))
+    p.put("dot.next", diamond(56, hexc("#2C3036"), ring=hexc("#EB6A2B"), ring_w=4))
+    p.put("dot.locked", diamond(56, hexc("#2C3036")))
+    p.put("dot.white", disc(56, hexc("#FFFFFF"), hexc("#FFFFFF"), None, 0))
     p.put("badge.check", stamp("TAKEN"))
     p.put("badge.new", stamp("NEW", 190, 104, (235, 106, 43)))
-    p.put("stamp.victory", stamp("VICTORY", 620, 190, (235, 106, 43)))
-    p.put("stamp.defeat", stamp("DEFEAT", 620, 190, (178, 44, 30)))
-    p.put("stamp.draw", stamp("DRAW", 520, 190, (214, 205, 182)))
+    p.put("stamp.victory", poster_label("VICTORY", 640, 180, hexc("#EB6A2B")))
+    p.put("stamp.defeat", poster_label("DEFEAT", 600, 180, hexc("#D2461F"), tilt=3))
+    p.put("stamp.draw", poster_label("DRAW", 480, 180, hexc(CREAM), tilt=-2))
     p.put("stamp.rankup", stamp("RANK UP", 360, 120, (226, 162, 59)))
     p.put("stamp.rankdown", stamp("RANK DOWN", 400, 120, (178, 44, 30)))
     p.put("stamp.done", stamp("DONE", 200, 104, (127, 176, 105)))
@@ -788,11 +914,11 @@ def core():
             p.put("glyph." + name, svg_icon(GLYPH_ICONS[name], "#FFFFFF", 96, shadow=False))
         else:
             p.put("glyph." + name, block_strokes(96, paths, 3.6, circles=circles))
-    p.put("switch.on", metal(96, 52, 12, hexc("#F07A3C"), hexc("#C9521F"), outline=hexc("#2A1206"), edge=60, grain=0.12, seed="swon"), (22, 22, 22, 22))
-    p.put("switch.off", metal(96, 52, 12, hexc("#141618"), hexc("#1C1F22"), edge=10, grain=0.1, seed="swoff"), (22, 22, 22, 22))
-    p.put("knob", nut(64, hexc("#D9DCDC"), hexc("#8E9296"), hole=False))
-    p.put("seg.on", metal(64, 64, 10, hexc("#F07A3C"), hexc("#C9521F"), outline=hexc("#2A1206"), edge=70, grain=0.12, seed="segon"), (18, 18, 18, 18))
-    p.put("seg.off", metal(64, 64, 10, hexc("#1F2225"), hexc("#17191C"), edge=20, grain=0.1, seed="segoff"), (18, 18, 18, 18))
+    p.put("switch.on", slab(104, 56, hexc("#EB6A2B"), ow=4, shadow=4, notch=8), border(8, 4, 4))
+    p.put("switch.off", slab(104, 56, hexc("#1A1C1F"), ow=4, shadow=4, notch=8), border(8, 4, 4))
+    p.put("knob", slab(64, 64, hexc(CREAM), ow=4, shadow=4))
+    p.put("seg.on", slab(72, 64, hexc("#EB6A2B"), ow=4, shadow=5, notch=8), border(8, 4, 5))
+    p.put("seg.off", slab(72, 64, hexc("#3A3F46"), ow=4, shadow=5, notch=8), border(8, 4, 5))
     p.put("edgefade", vgrad(4, 256, (16, 18, 20, 0), (16, 18, 20, 235)).rotate(90, expand=True))
     p.put("shade", vgrad(4, 256, (10, 11, 12, 90), (10, 11, 12, 200)))
     p.put("shade.bottom", vgrad(4, 256, (8, 9, 10, 0), (8, 9, 10, 240)))
@@ -802,7 +928,7 @@ def core():
             r = math.hypot((x - 127.5) / 127.5, (y - 127.5) / 127.5)
             vig.putpixel((x, y), (0, 0, 0, int(150 * min(1, max(0, (r - 0.5) / 0.65)) ** 1.4)))
     p.put("vignette", vig)
-    p.put("bg.hall", yard_background())
+    p.put("bg.hall", poster_background())
 
     for key, (name, colour) in ICONS.items():
         p.put("icon." + key, svg_icon(name, colour))
@@ -905,39 +1031,61 @@ def hud():
     """Drawn at twice the HUD's design size, in light values: HudView tints every piece."""
     p = Pack("Hud", "hud")
     X = 2
-    p.put("hud/slot/frame", metal(64 * X, 64 * X, 12 * X, (40, 43, 47, 205), (20, 22, 25, 220),
-                                  outline=(235, 235, 230, 235), edge=40, grain=0.18, seed="slot"), (24, 24, 24, 24))
+    light = (241, 233, 214, 255)
+    p.put("hud/slot/frame", slab(64 * X, 64 * X, (28, 30, 34, 215), outline=light, ow=3 * X, shadow=3 * X, notch=8 * X),
+          (12, 15, 15, 12))
     W = 64 * X * SS
-    ring = ImageChops.subtract(mask_chamfer(W, W, 12 * X * SS, inset=SS), mask_chamfer(W, W, 12 * X * SS, inset=4 * SS))
+    ring = Image.new("L", (W, W), 0)
+    dr = ImageDraw.Draw(ring)
+    dr.polygon(notch_poly(W, W, 8 * X * SS), fill=255)
+    dr.polygon(notch_poly(W, W, 8 * X * SS, 3 * X * SS), fill=0)
     stripes = Image.new("L", (W, W), 0)
-    d = ImageDraw.Draw(stripes)
-    per = 18 * SS
+    ds = ImageDraw.Draw(stripes)
+    per = 16 * SS
     for i in range(-W, 2 * W, per):
-        d.polygon([(i, 0), (i + per * 0.55, 0), (i + per * 0.55 - W, W), (i - W, W)], fill=255)
+        ds.polygon([(i, 0), (i + per * 0.55, 0), (i + per * 0.55 - W, W), (i - W, W)], fill=255)
     dash = Image.new("RGBA", (W, W), (18, 20, 23, 0))
-    dash.putalpha(mask_chamfer(W, W, 12 * X * SS).point(lambda v: v * 95 // 255))
-    dash = layer(dash, (235, 235, 230), ImageChops.multiply(ring, stripes).point(lambda v: v * 210 // 255))
-    p.put("hud/slot/frame-dashed", dash.resize((64 * X, 64 * X), Image.LANCZOS), (24, 24, 24, 24))
-    g = mask_chamfer(88 * X * SS, 88 * X * SS, 26 * X * SS, inset=14 * X * SS).filter(ImageFilter.GaussianBlur(9 * X * SS))
-    gl = Image.new("RGBA", g.size, (255, 255, 255, 0))
-    gl.putalpha(g)
-    p.put("hud/slot/glow", gl.resize((88 * X, 88 * X), Image.LANCZOS))
-    sw = nut(44 * X, (255, 255, 255, 255), (214, 214, 210, 255), hole=False)
+    dash.putalpha(Image.new("L", (W, W), 0))
+    fillm = Image.new("L", (W, W), 0)
+    ImageDraw.Draw(fillm).polygon(notch_poly(W, W, 8 * X * SS), fill=90)
+    dash.putalpha(fillm)
+    dash = layer(dash, light, ImageChops.multiply(ring, stripes))
+    p.put("hud/slot/frame-dashed", dash.resize((64 * X, 64 * X), Image.LANCZOS), (12, 12, 12, 12))
+    gl = Image.new("RGBA", (88 * X, 88 * X), (0, 0, 0, 0))
+    ImageDraw.Draw(gl).rectangle((24 * X, 24 * X, 82 * X, 82 * X), fill=(255, 255, 255, 255))   # hard block behind, not a glow
+    p.put("hud/slot/glow", gl)
+    sw = disc(44 * X, (255, 255, 255, 255), (255, 255, 255, 255), INKC, 3)
     sw = Image.alpha_composite(sw, block_strokes(44 * X, [[(6, 9), (17, 9)], [(14, 6), (17, 9), (14, 12)],
-                                                           [(18, 15), (7, 15)], [(10, 12), (7, 15), (10, 18)]], 2.4, (28, 30, 33, 255)).resize((44 * X, 44 * X)))
+                                                           [(18, 15), (7, 15)], [(10, 12), (7, 15), (10, 18)]], 2.4, INKC).resize((44 * X, 44 * X)))
     p.put("hud/slot/swap-arrow", sw)
-    p.put("hud/bar/frame", metal(440 * X, 32 * X, 9 * X, (48, 51, 56, 235), (22, 24, 27, 240),
-                                 outline=(235, 235, 230, 225), edge=50, grain=0.15, seed="barf"), (20, 20, 20, 20))
-    p.put("hud/bar/fill", hazard(424 * X, 16 * X, 5 * X, (255, 255, 255, 255), (196, 196, 192, 255)), (12, 12, 12, 12))
-    p.put("hud/pip", nut(36 * X, (255, 255, 255, 255), (205, 205, 200, 255), hole=False))
-    p.put("hud/button/ring-154", octagon(154 * X, 5 * X, (30, 33, 37, 150), (12, 13, 15, 190)))
-    p.put("hud/button/ring-130", octagon(130 * X, 5 * X, (30, 33, 37, 150), (12, 13, 15, 190)))
-    p.put("hud/button/ring-101", octagon(116 * X, 4 * X, (30, 33, 37, 150), (12, 13, 15, 190)))
+    p.put("hud/bar/frame", slab(440 * X, 32 * X, (20, 18, 18, 235), outline=light, ow=3 * X, shadow=3 * X, notch=10 * X),
+          (13, 16, 16, 13))
+    p.put("hud/bar/fill", slab(424 * X, 16 * X, (255, 255, 255, 255), ow=0, shadow=0, notch=6 * X), (8, 8, 8, 8))
+    p.put("hud/pip", diamond(36 * X, (255, 255, 255, 255), ow=3 * X // 2))
+
+    def ring_button(size, rim):
+        Wb = size * SS
+        img = Image.new("RGBA", (Wb, Wb), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        sh = 3 * X * SS
+        d.ellipse((sh, sh, Wb - 1, Wb - 1), fill=(20, 18, 18, 200))
+        d.ellipse((0, 0, Wb - 1 - sh, Wb - 1 - sh), fill=light)
+        k = rim * SS
+        d.ellipse((k, k, Wb - 1 - sh - k, Wb - 1 - sh - k), fill=(24, 26, 30, 170))
+        return img.resize((size, size), Image.LANCZOS)
+    p.put("hud/button/ring-154", ring_button(154 * X, 6 * X))
+    p.put("hud/button/ring-130", ring_button(130 * X, 6 * X))
+    p.put("hud/button/ring-101", ring_button(116 * X, 5 * X))
     p.put("hud/button/glyph-block", svg_icon("willdabeast_round-shield", "#FFFFFF", 48 * X, shadow=False))
     p.put("hud/button/glyph-action", svg_icon("lorc_skeleton-key", "#FFFFFF", 44 * X, shadow=False))
     p.put("hud/button/glyph-jump", block_strokes(46 * X, GLYPHS["jump"][0], 3.4))
-    p.put("hud/joystick/ring", octagon(200 * X, 3 * X, (26, 28, 31, 70), (10, 11, 13, 110), (255, 255, 255, 200), cut=0.3))
-    p.put("hud/joystick/knob", nut(68 * X, (255, 255, 255, 255), (208, 208, 204, 255), hole=False))
+    jr = Image.new("RGBA", (200 * X * SS, 200 * X * SS), (0, 0, 0, 0))
+    dj = ImageDraw.Draw(jr)
+    Wj = 200 * X * SS
+    dj.ellipse((0, 0, Wj - 1, Wj - 1), fill=(241, 233, 214, 200))
+    dj.ellipse((4 * X * SS, 4 * X * SS, Wj - 1 - 4 * X * SS, Wj - 1 - 4 * X * SS), fill=(20, 22, 25, 90))
+    p.put("hud/joystick/ring", jr.resize((200 * X, 200 * X), Image.LANCZOS))
+    p.put("hud/joystick/knob", disc(68 * X, (255, 255, 255, 255), (255, 255, 255, 255), INKC, 4))
     # The kit in the five slots, as silhouettes from the same family as every other icon.
     for key, name in [("coif", "lorc_hood"), ("great-helm", "delapouite_closed-barbute"),
                       ("chainmail", "lorc_mail-shirt"), ("plate", "lorc_breastplate"),

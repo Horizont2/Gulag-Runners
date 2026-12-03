@@ -82,7 +82,15 @@ namespace GulagRunners.GameEditor
             toast.gameObject.SetActive(false);
             screen.toast = toast;
 
-            string entry = BuildEntry(scene, screen, art);
+            // The old menu's way in is a nicety -- the new main menu opens the road itself -- so a
+            // failure there must not cost the road.
+            string entry;
+            try { entry = BuildEntry(scene, screen, art); }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning("Trophy road: could not wire the old menu's way in: " + e.Message);
+                entry = "no way in from the old menu";
+            }
 
             rootGo.SetActive(false);
             Save(scene);

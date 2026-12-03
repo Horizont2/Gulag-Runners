@@ -33,13 +33,13 @@ namespace GulagRunners.Game
         // ---------------------------------------------------------------- interface
 
         /// <summary>Every line, outline and glyph of the interface. One colour, by rule.</summary>
-        public static readonly Color Ink = new Color(0.925f, 0.906f, 0.855f, 0.85f);
+        public static readonly Color Ink = new Color(0.945f, 0.914f, 0.839f, 0.85f);
 
         /// <summary>The same ink for what is secondary: a label beside a number.</summary>
-        public static readonly Color InkSoft = new Color(0.925f, 0.906f, 0.855f, 0.45f);
+        public static readonly Color InkSoft = new Color(0.945f, 0.914f, 0.839f, 0.45f);
 
         /// <summary>Ink on a filled shape, which is the only place dark text happens.</summary>
-        public static readonly Color InkOnAmber = new Color(0.12f, 0.05f, 0.016f, 1f);
+        public static readonly Color InkOnAmber = new Color(0.078f, 0.071f, 0.071f, 1f);
 
         /// <summary>
         /// The wash that puts the game behind a panel. Nearly black and nearly opaque: the
@@ -76,13 +76,13 @@ namespace GulagRunners.Game
         public static readonly Color Empty = new Color(0.40f, 0.42f, 0.45f, 1f);
 
         /// <summary>Common: plain steel. See the note above about the green.</summary>
-        public static readonly Color Common = new Color(0.725f, 0.71f, 0.66f, 1f);
+        public static readonly Color Common = new Color(0.788f, 0.757f, 0.682f, 1f);
 
-        /// <summary>Rare: cold cyan, which is not the blue that means "me".</summary>
-        public static readonly Color Rare = new Color(0.435f, 0.718f, 0.839f, 1f);
+        /// <summary>Rare: teal, which is not the blue that means "me".</summary>
+        public static readonly Color Rare = new Color(0.18f, 0.659f, 0.627f, 1f);
 
         /// <summary>Legendary: old gold -- the same colour the shop, the road and the crates call legendary.</summary>
-        public static readonly Color Legendary = new Color(0.886f, 0.635f, 0.231f, 1f);
+        public static readonly Color Legendary = new Color(0.949f, 0.757f, 0.306f, 1f);
 
         // ---------------------------------------------------------------- the verbs
 

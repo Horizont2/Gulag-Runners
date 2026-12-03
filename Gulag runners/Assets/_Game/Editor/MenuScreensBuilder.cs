@@ -62,9 +62,13 @@ namespace GulagRunners.GameEditor
                 Image paper = Img($"Contract {i + 1}", row, S("tag.paper"));
                 RectTransform pr = At(paper.rectTransform, i * (w + gap), 0, w, h);
                 pr.localEulerAngles = new Vector3(0f, 0f, tilt[i % tilt.Length]);
-                // A nail at the top: it is pinned to the wall, not floating.
-                Image nail = Pic("Nail", pr, S("knob"));
-                Pin(nail.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -18f), new Vector2(26f, 26f));
+                // Taped up, not floating.
+                Image tape = Pic("Tape", pr, S("tape"));
+                RectTransform tt = tape.rectTransform;
+                tt.anchorMin = tt.anchorMax = tt.pivot = new Vector2(0.5f, 1f);
+                tt.anchoredPosition = new Vector2(0f, 14f);
+                tt.sizeDelta = new Vector2(150f, 44f);
+                tt.localEulerAngles = new Vector3(0f, 0f, i % 2 == 0 ? 4f : -3f);
 
                 At(Pic("Icon", pr, S("icon.contract"), C("ink")).rectTransform, 30, 44, 56, 56);
                 At(Txt("No", pr, $"Contract No. {i + 1}", A.bold, 20, C("ink"), TextAlignmentOptions.Left).rectTransform, 98, 52, 360, 30);
