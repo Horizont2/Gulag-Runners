@@ -137,6 +137,10 @@ namespace GulagRunners.GameEditor
                     Pack p = packs[i];
                     EditorUtility.DisplayProgressBar("UI packs", $"Building {p.name}", 0.4f + 0.6f * i / packs.Count);
                     string built;
+                    // Fresh for every screen, for the same reason HudSkin reloads its list: an
+                    // asset saved and then reimported is a new object, and the old one is dead.
+                    UiArt live = AssetDatabase.LoadAssetAtPath<UiArt>(ArtPath);
+                    if (live != null) art = live;
                     try { built = Build(p, art); }
                     catch (Exception e)
                     {

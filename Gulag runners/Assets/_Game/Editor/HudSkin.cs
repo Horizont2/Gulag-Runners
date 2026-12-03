@@ -37,12 +37,19 @@ namespace GulagRunners.GameEditor
             EditorUtility.SetDirty(set);
             AssetDatabase.SaveAssets();
 
+            // Held by PATH, not by reference. Saving the list and opening scenes can reimport it,
+            // and a reference taken before that points at an object Unity has since destroyed --
+            // which is how the last install lost the HUD.
+            string setPath = AssetDatabase.GetAssetPath(set), setName = set.name;
             List<string> done = new List<string>();
             foreach (string path in Arenas())
             {
                 Scene scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
                 if (Object.FindFirstObjectByType<PlayerController>(FindObjectsInactive.Include) == null) continue;
-                HudBuilder.BuildHeadless(set);
+                UiSpriteSet fresh = AssetDatabase.LoadAssetAtPath<UiSpriteSet>(setPath);
+                UiArt live = AssetDatabase.LoadAssetAtPath<UiArt>(ArtPath);
+                if (live != null) art = live;
+                HudBuilder.BuildHeadless(fresh != null ? fresh : set);
                 HudView view = Object.FindFirstObjectByType<HudView>(FindObjectsInactive.Include);
                 if (view == null) continue;
                 Controls(view);
@@ -53,7 +60,7 @@ namespace GulagRunners.GameEditor
                 Save(scene);
                 done.Add(scene.name);
             }
-            return $"{put} HUD sprites in '{set.name}'; rebuilt in {done.Count} arena(s): {string.Join(", ", done)}";
+            return $"{put} HUD sprites in '{setName}'; rebuilt in {done.Count} arena(s): {string.Join(", ", done)}";
         }
 
         static UiSpriteSet FindSet()
