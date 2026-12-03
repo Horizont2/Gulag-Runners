@@ -331,6 +331,262 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 88bcb197a46f0a748a71b1bfd514cc09, type: 3}
   - key: tape
     sprite: {fileID: 21300000, guid: fcdcb2e6c619ea74d84b6bf21b9439fb, type: 3}
+  - key: item.runner.default
+    sprite: {fileID: 21300000, guid: e649bcc53f2d8f043aef3ca61a71d4c5, type: 3}
+  - key: item.runner.ash
+    sprite: {fileID: 21300000, guid: d9f7de520a60de44ba62627edf8773f7, type: 3}
+  - key: item.runner.copper
+    sprite: {fileID: 21300000, guid: 397fc0ce85ef7b246b7084443305bf43, type: 3}
+  - key: item.runner.nightjar
+    sprite: {fileID: 21300000, guid: 238e27cb8d146924aa3fde9f510acf74, type: 3}
+  - key: item.weapon.default
+    sprite: {fileID: 21300000, guid: 2730ab75ee9269b4a8548421de9a30c0, type: 3}
+  - key: item.weapon.bone
+    sprite: {fileID: 21300000, guid: f3858923b7c9f294a98fa58f5d1a75b5, type: 3}
+  - key: item.weapon.riverstone
+    sprite: {fileID: 21300000, guid: 31b4020e4d9acbe48823fc2f86328f9a, type: 3}
+  - key: item.weapon.goldleaf
+    sprite: {fileID: 21300000, guid: 25ef920a2dc97044abdde9925d8df590, type: 3}
+  - key: item.knockout.default
+    sprite: {fileID: 21300000, guid: 8b3162f87947f69409023abfdeeefa46, type: 3}
+  - key: item.knockout.dust
+    sprite: {fileID: 21300000, guid: 074f686e0a1bd3c4399ef1b1aaa156dd, type: 3}
+  - key: item.knockout.embers
+    sprite: {fileID: 21300000, guid: 1f8384b9b72b8f0409963a75049427d6, type: 3}
+  - key: item.knockout.flood
+    sprite: {fileID: 21300000, guid: ecc3abae22c8d89478d4504fd1c6d5d6, type: 3}
+  - key: item.lock.body.iron
+    sprite: {fileID: 21300000, guid: 80cae1a08e416dd44847e9f7d136b094, type: 3}
+  - key: item.lock.body.stone
+    sprite: {fileID: 21300000, guid: 3f73a1cc8ceab9f4f9d9e13137736bc8, type: 3}
+  - key: item.lock.body.bone
+    sprite: {fileID: 21300000, guid: 43405aca6fde40747b06578ae91a1748, type: 3}
+  - key: item.lock.body.brass
+    sprite: {fileID: 21300000, guid: deb0949ea9a408d43a31de0a539cc7a3, type: 3}
+  - key: item.lock.rim.none
+    sprite: {fileID: 21300000, guid: 18d0422a31953a4498cc974273572d87, type: 3}
+  - key: item.lock.rim.rope
+    sprite: {fileID: 21300000, guid: 3079e64f6e50e0a45b70e275fc9774e1, type: 3}
+  - key: item.lock.rim.band
+    sprite: {fileID: 21300000, guid: 298ff96ec74b896418374d4c1cb70b9d, type: 3}
+  - key: item.lock.rim.carved
+    sprite: {fileID: 21300000, guid: 086320648f3881543aad5ccba10798c9, type: 3}
+  - key: item.lock.keys.worn
+    sprite: {fileID: 21300000, guid: 4e15142d3b9ac684094bafe45a7b1763, type: 3}
+  - key: item.lock.keys.stone
+    sprite: {fileID: 21300000, guid: bf1c40981fb4786469d57203cb498079, type: 3}
+  - key: item.lock.keys.bone
+    sprite: {fileID: 21300000, guid: 6b82dcd0378b20546bf4e0fc22939c02, type: 3}
+  - key: item.lock.keys.gold
+    sprite: {fileID: 21300000, guid: ba2dbc06a72b2c847a2ab503e7f29709, type: 3}
+  - key: item.lock.bolts.plain
+    sprite: {fileID: 21300000, guid: 8658ae8c7870bd64b9ff680ddee03b44, type: 3}
+  - key: item.lock.bolts.square
+    sprite: {fileID: 21300000, guid: 4b7959ba4560f4d4a93b3d8565b649ba, type: 3}
+  - key: item.lock.bolts.star
+    sprite: {fileID: 21300000, guid: ed99f2e65e17bc746b2faf34627645b8, type: 3}
+  - key: item.lock.bolts.skull
+    sprite: {fileID: 21300000, guid: 1a7b9d45e2cd9d847a1fd65c592a9b76, type: 3}
+  - key: item.lock.glow.none
+    sprite: {fileID: 21300000, guid: 581226b00ca2a944ba2ee9b3d1ca4969, type: 3}
+  - key: item.lock.glow.ember
+    sprite: {fileID: 21300000, guid: ebb3a016a43cfa64f9ca10df730adc9b, type: 3}
+  - key: item.lock.glow.cold
+    sprite: {fileID: 21300000, guid: 89780ed552aac4341a27140c7f4052f9, type: 3}
+  - key: item.lock.glow.violet
+    sprite: {fileID: 21300000, guid: 1c6c03e769231864fb3f72e14bbd8ca5, type: 3}
+  - key: item.pose.default
+    sprite: {fileID: 21300000, guid: 5ea16dd8beae6ff45940df487649fb34, type: 3}
+  - key: item.pose.guard
+    sprite: {fileID: 21300000, guid: 5adc48e892ee2a84a8fdd0a94a9458a8, type: 3}
+  - key: item.pose.sit
+    sprite: {fileID: 21300000, guid: 78318ad9579a0474b91eefe15c5f5378, type: 3}
+  - key: item.plate.title.fresh
+    sprite: {fileID: 21300000, guid: 5e957fe83ddf85d4eae902fceeaede8e, type: 3}
+  - key: item.plate.title.brawler
+    sprite: {fileID: 21300000, guid: 7ae4bae7d8611fb4daefcb13699ca530, type: 3}
+  - key: item.plate.title.lockpick
+    sprite: {fileID: 21300000, guid: 292bac08c363f0d4a83265b26650da5a, type: 3}
+  - key: item.plate.title.runner
+    sprite: {fileID: 21300000, guid: aa285ea968992bf4bbb6e45497309b70, type: 3}
+  - key: item.plate.title.escapee
+    sprite: {fileID: 21300000, guid: 5d21a1146972b6a428b9d042f560fdc2, type: 3}
+  - key: item.plate.title.unbroken
+    sprite: {fileID: 21300000, guid: d7cb655f2f0ab2b459166b05517a336b, type: 3}
+  - key: item.plate.title.ironwill
+    sprite: {fileID: 21300000, guid: d5c7dc4f75634e246982c22b8aa0af9b, type: 3}
+  - key: item.plate.title.warden
+    sprite: {fileID: 21300000, guid: 93d54156a9e3a5b49bdb98b441f62357, type: 3}
+  - key: item.plate.title.master
+    sprite: {fileID: 21300000, guid: a01b4d05259546c4381016e833482d3a, type: 3}
+  - key: item.plate.title.grandmaster
+    sprite: {fileID: 21300000, guid: 45ea3adaa47baec4aab0a47dfb43443c, type: 3}
+  - key: item.plate.title.champion
+    sprite: {fileID: 21300000, guid: 6822898220efb2048afc143a6b0c864f, type: 3}
+  - key: item.plate.ink.rust
+    sprite: {fileID: 21300000, guid: be984daaa44d24e4caa0a68aed0d17c0, type: 3}
+  - key: item.plate.ink.moss
+    sprite: {fileID: 21300000, guid: c29649a186ce91c47ae657cbda9abc20, type: 3}
+  - key: item.plate.ink.frost
+    sprite: {fileID: 21300000, guid: eed414fb4a2afcc419b4904bf6668a10, type: 3}
+  - key: item.plate.ink.blood
+    sprite: {fileID: 21300000, guid: c200c2b5bbfe23742a081eafd273b6d1, type: 3}
+  - key: item.plate.ink.violet
+    sprite: {fileID: 21300000, guid: af96971d68afcee4eb4f7c4f7d68198a, type: 3}
+  - key: item.plate.ink.gold
+    sprite: {fileID: 21300000, guid: b3190a007da2af248a8f845738576cc7, type: 3}
+  - key: item.plate.badge.rank
+    sprite: {fileID: 21300000, guid: 9f522cad94414da4e8bbe8f7615e45a5, type: 3}
+  - key: item.runner.moss
+    sprite: {fileID: 21300000, guid: edea45fb020d37a44ade9fa0877a0017, type: 3}
+  - key: item.runner.frost
+    sprite: {fileID: 21300000, guid: 1cd5bb2916ef88c45be585a4f7295340, type: 3}
+  - key: item.runner.royal
+    sprite: {fileID: 21300000, guid: 6c3b6af51d812d146a449c769c653440, type: 3}
+  - key: item.runner.champion
+    sprite: {fileID: 21300000, guid: 972c264b9c09d9648b2b960b63990d4b, type: 3}
+  - key: item.weapon.obsidian
+    sprite: {fileID: 21300000, guid: 96ceb5668d6869a4ebe2949ce93b685c, type: 3}
+  - key: item.weapon.frost
+    sprite: {fileID: 21300000, guid: f8c1157b987995d4fb94b31a2f8f2356, type: 3}
+  - key: item.weapon.champion
+    sprite: {fileID: 21300000, guid: 00c4d7298ea833d418f22f9b298c82fe, type: 3}
+  - key: item.runner.orange
+    sprite: {fileID: 21300000, guid: 8cb241b70ded6eb47bc258fa6e403c9e, type: 3}
+  - key: item.runner.wool
+    sprite: {fileID: 21300000, guid: 00c3e029269737449bbbbcaa2ff54f3d, type: 3}
+  - key: item.runner.tar
+    sprite: {fileID: 21300000, guid: ccb3281230acc11489c1ff954588cc82, type: 3}
+  - key: item.runner.nightshift
+    sprite: {fileID: 21300000, guid: 8fcc4667b244f1747af983cc0a867ef7, type: 3}
+  - key: item.runner.bone
+    sprite: {fileID: 21300000, guid: 4528cd2e573693f45a07367a29adce29, type: 3}
+  - key: item.runner.bloodstone
+    sprite: {fileID: 21300000, guid: c833f9f4739ea584eb83c591821d894f, type: 3}
+  - key: item.weapon.rusted
+    sprite: {fileID: 21300000, guid: 74b2761e16527324693ad76590832012, type: 3}
+  - key: item.weapon.copper
+    sprite: {fileID: 21300000, guid: 6e751b113aab70a45b99e84e2c3bc322, type: 3}
+  - key: item.weapon.blued
+    sprite: {fileID: 21300000, guid: a82fb9eec99bc244888e452211726439, type: 3}
+  - key: item.weapon.bloodsteel
+    sprite: {fileID: 21300000, guid: 6a8a0a6094f864d4aa9849a34f0a5ca2, type: 3}
+  - key: item.plate.title.lifer
+    sprite: {fileID: 21300000, guid: 0b516cbb8d8d9694e9d59ed90911433e, type: 3}
+  - key: item.plate.title.shank
+    sprite: {fileID: 21300000, guid: 54e3d7770cb4ff342981d829182b7564, type: 3}
+  - key: item.plate.title.cell7
+    sprite: {fileID: 21300000, guid: 427081e298253b546abc0bf29d916d2f, type: 3}
+  - key: item.plate.title.tunnelrat
+    sprite: {fileID: 21300000, guid: 58efda7479360ea4e90ea87563ab5d43, type: 3}
+  - key: item.plate.title.nightowl
+    sprite: {fileID: 21300000, guid: 96b7ab606c854e54186623b04434ebf7, type: 3}
+  - key: item.plate.title.shotcaller
+    sprite: {fileID: 21300000, guid: 29d9982e74ac0204b88ef61990a18ca5, type: 3}
+  - key: item.plate.title.ghost
+    sprite: {fileID: 21300000, guid: 867284a43843c1e4e896fb1e28d40e65, type: 3}
+  - key: item.plate.title.kingpin
+    sprite: {fileID: 21300000, guid: 7d5ca781b9f925949b095900d92292d7, type: 3}
+  - key: item.plate.ink.sodium
+    sprite: {fileID: 21300000, guid: b9630c58c6dd6c446a79db0f96591a63, type: 3}
+  - key: item.plate.ink.ivory
+    sprite: {fileID: 21300000, guid: 12ce29c26d266b74b908d9df82d42f2b, type: 3}
+  - key: item.plate.ink.teal
+    sprite: {fileID: 21300000, guid: 327dde9462c46bf4e88f176a39806f80, type: 3}
+  - key: item.plate.ink.neon
+    sprite: {fileID: 21300000, guid: df432a28e93ea6842be23d605043fad3, type: 3}
+  - key: item.runner.khaki
+    sprite: {fileID: 21300000, guid: 276d0545839d7a94aa19cee7754dad9d, type: 3}
+  - key: item.runner.hivis
+    sprite: {fileID: 21300000, guid: f6be5601893a41e4db3653bbbda87221, type: 3}
+  - key: item.runner.teal
+    sprite: {fileID: 21300000, guid: 0573d521cd06b334f81896242b40f861, type: 3}
+  - key: item.runner.violet
+    sprite: {fileID: 21300000, guid: eb8766ca97999a4458387fbbf5dc942e, type: 3}
+  - key: item.runner.jade
+    sprite: {fileID: 21300000, guid: a90daff77c4a34d48b4b9f76a202bf29, type: 3}
+  - key: item.weapon.verdigris
+    sprite: {fileID: 21300000, guid: 60d96f748f92d5d44970e0bc6e3e3d14, type: 3}
+  - key: item.weapon.charred
+    sprite: {fileID: 21300000, guid: 04a983fe08343de4fbe6d5bf7af13a02, type: 3}
+  - key: item.weapon.jade
+    sprite: {fileID: 21300000, guid: d1f1d35bf23d7b14686fa57661b6ed04, type: 3}
+  - key: item.weapon.moonsilver
+    sprite: {fileID: 21300000, guid: 63503223d233fb345a7836c7c731fecc, type: 3}
+  - key: item.knockout.stars
+    sprite: {fileID: 21300000, guid: cabc80ffd0b7cf54a9629527294fa2b5, type: 3}
+  - key: item.knockout.feathers
+    sprite: {fileID: 21300000, guid: 8a4a6ab5cf6f0904e8967e6df63c2ea4, type: 3}
+  - key: item.knockout.snow
+    sprite: {fileID: 21300000, guid: 357ca01f8dec2b6478ebb46fbc92bf6a, type: 3}
+  - key: item.knockout.papers
+    sprite: {fileID: 21300000, guid: a577b4e3647ee9e429d88114115c440c, type: 3}
+  - key: item.knockout.lightsout
+    sprite: {fileID: 21300000, guid: 71aef4ca4dea7494b85e81904adaf3c7, type: 3}
+  - key: item.knockout.coins
+    sprite: {fileID: 21300000, guid: 24e26d2dd79a7e444a387d07b2ff4357, type: 3}
+  - key: item.pose.armed
+    sprite: {fileID: 21300000, guid: 8b875381906cf854f8d78acbf2c07c5a, type: 3}
+  - key: item.pose.warcry
+    sprite: {fileID: 21300000, guid: 2292d27eb4dc8824b8532227f7f0adf1, type: 3}
+  - key: item.pose.crouch
+    sprite: {fileID: 21300000, guid: 20c60aeb5419def4d9dbfdd92c5cd0f0, type: 3}
+  - key: item.lock.body.obsidian
+    sprite: {fileID: 21300000, guid: 71846e983f3653d41bf605213a48fcf3, type: 3}
+  - key: item.lock.rim.chain
+    sprite: {fileID: 21300000, guid: 8383441a70e71354693a6ed8864c00db, type: 3}
+  - key: item.lock.keys.jade
+    sprite: {fileID: 21300000, guid: 54398b894c1f0fc478b0a6799b5cc33b, type: 3}
+  - key: item.lock.bolts.gem
+    sprite: {fileID: 21300000, guid: 4251a1b7712468f4b9fe854826167be6, type: 3}
+  - key: item.lock.glow.gold
+    sprite: {fileID: 21300000, guid: 140d14f501636b64f938b077bf188bf5, type: 3}
+  - key: lock.body.iron
+    sprite: {fileID: 21300000, guid: c36a1cb7e8bab7841a0a2df7e84e2574, type: 3}
+  - key: lock.body.stone
+    sprite: {fileID: 21300000, guid: 1767debff3164a942900a6844cefe271, type: 3}
+  - key: lock.body.bone
+    sprite: {fileID: 21300000, guid: d627627676476264e980bf3f6ba1db6a, type: 3}
+  - key: lock.body.brass
+    sprite: {fileID: 21300000, guid: a7391a58e69178541a77abca4960434b, type: 3}
+  - key: lock.body.obsidian
+    sprite: {fileID: 21300000, guid: b15b743a6a0a7d8498b37d72b135fe62, type: 3}
+  - key: lock.rim.rope
+    sprite: {fileID: 21300000, guid: db65ef0ca2feaa24fa15568ef93f0ec0, type: 3}
+  - key: lock.rim.band
+    sprite: {fileID: 21300000, guid: 2ce50ef7d5354dd4d93f8d9cad109697, type: 3}
+  - key: lock.rim.carved
+    sprite: {fileID: 21300000, guid: c324b896da2416c46b9a2dde3a3d0aa6, type: 3}
+  - key: lock.rim.chain
+    sprite: {fileID: 21300000, guid: e2c34c5674fe23c4b9c304f67349ff02, type: 3}
+  - key: lock.keys.worn
+    sprite: {fileID: 21300000, guid: 4d6d2f0bac374b64ba11a280f03598f6, type: 3}
+  - key: lock.keys.stone
+    sprite: {fileID: 21300000, guid: a6e5f69233bfa484b9841ff39ab8ec4e, type: 3}
+  - key: lock.keys.bone
+    sprite: {fileID: 21300000, guid: 02a0a7a95eefa1941b6c8875a88d53c0, type: 3}
+  - key: lock.keys.gold
+    sprite: {fileID: 21300000, guid: 04f0524d8dcbf154bb1c27eaf0860ee0, type: 3}
+  - key: lock.keys.jade
+    sprite: {fileID: 21300000, guid: c412357de5207114b9d1330794f2fc24, type: 3}
+  - key: lock.bolts.plain
+    sprite: {fileID: 21300000, guid: 20c480aaf68d8b949bc25f234d739f8b, type: 3}
+  - key: lock.bolts.square
+    sprite: {fileID: 21300000, guid: c66995ecca721b54995e33baa8fff75f, type: 3}
+  - key: lock.bolts.star
+    sprite: {fileID: 21300000, guid: 4ff60930eaaf7814f95f7bbae4fddab1, type: 3}
+  - key: lock.bolts.skull
+    sprite: {fileID: 21300000, guid: 08bf4731743b13a4d930a336fe60ba56, type: 3}
+  - key: lock.bolts.gem
+    sprite: {fileID: 21300000, guid: 889f85be8a4128349a245651b5275299, type: 3}
+  - key: lock.glow.ember
+    sprite: {fileID: 21300000, guid: 34d97294fc6bb574ca4a691d4f5a5623, type: 3}
+  - key: lock.glow.cold
+    sprite: {fileID: 21300000, guid: 8cb624a75dd9fd542a7731f2abd00f69, type: 3}
+  - key: lock.glow.violet
+    sprite: {fileID: 21300000, guid: 5f03700d0d7a2d145b2e5dd3423dc7c3, type: 3}
+  - key: lock.glow.gold
+    sprite: {fileID: 21300000, guid: d6134a2144e4ea14fbbba3fbecd3b03a, type: 3}
   colours:
   - key: text
     colour: {r: 0.94509804, g: 0.9137255, b: 0.8392157, a: 1}

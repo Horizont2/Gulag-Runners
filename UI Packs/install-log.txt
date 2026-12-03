@@ -1,7 +1,8 @@
-2026-12-03 11:44:38Z
+2026-12-03 12:46:30Z
 
 Core v1 (130 sprites): art imported; Rubik is TextMeshPro's default face
 Hud v1 (23 sprites): 23 HUD sprites in 'UI Sprites'; rebuilt in 6 arena(s): Arena_Forest (28/28 sprites), Arena_Nordic fortress (28/28 sprites), Arena_Mine (28/28 sprites), Arena_Egypt (28/28 sprites), Arena_Sawmill (28/28 sprites), Arena_Pirates (28/28 sprites)
+Items v1 (128 sprites): 10 knockout effects; looks in 6 arena(s): Arena_Forest (+save) (no lock panel), Arena_Nordic fortress (+save) (no lock panel), Arena_Mine (+save) (no lock panel), Arena_Egypt (+save) (no lock panel), Arena_Sawmill (+save) (no lock panel), Arena_Pirates (+save) (no lock panel)
 Loading v1 (6 sprites): built 'Loading UI' and the search screen in Menu
 Settings v1 (0 sprites): built 'Settings UI' in Menu
 Shop v1 (0 sprites): built 'Shop UI' with 73 cards, opened by MenuUI.Shop
