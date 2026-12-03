@@ -329,39 +329,41 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 3d813a3acf863f849af2a951ad6c1340, type: 3}
   - key: hud/icon/bandage
     sprite: {fileID: 21300000, guid: 88bcb197a46f0a748a71b1bfd514cc09, type: 3}
+  - key: tape
+    sprite: {fileID: 21300000, guid: fcdcb2e6c619ea74d84b6bf21b9439fb, type: 3}
   colours:
   - key: text
-    colour: {r: 0.9254902, g: 0.90588236, b: 0.85490197, a: 1}
+    colour: {r: 0.94509804, g: 0.9137255, b: 0.8392157, a: 1}
   - key: muted
-    colour: {r: 0.654902, g: 0.6392157, b: 0.58431375, a: 1}
+    colour: {r: 0.6627451, g: 0.6392157, b: 0.5882353, a: 1}
   - key: faint
-    colour: {r: 0.43529412, g: 0.42352942, b: 0.3882353, a: 1}
+    colour: {r: 0.43529412, g: 0.41568628, b: 0.3764706, a: 1}
   - key: amber
     colour: {r: 0.92156863, g: 0.41568628, b: 0.16862746, a: 1}
   - key: amberInk
-    colour: {r: 0.11764706, g: 0.050980393, b: 0.015686275, a: 1}
+    colour: {r: 0.078431375, g: 0.07058824, b: 0.07058824, a: 1}
   - key: claimed
     colour: {r: 0.49803922, g: 0.6901961, b: 0.4117647, a: 1}
   - key: common
-    colour: {r: 0.7254902, g: 0.70980394, b: 0.65882355, a: 1}
+    colour: {r: 0.7882353, g: 0.75686276, b: 0.68235296, a: 1}
   - key: rare
-    colour: {r: 0.43529412, g: 0.7176471, b: 0.8392157, a: 1}
+    colour: {r: 0.18039216, g: 0.65882355, b: 0.627451, a: 1}
   - key: legendary
-    colour: {r: 0.8862745, g: 0.63529414, b: 0.23137255, a: 1}
+    colour: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}
   - key: premiumStroke
-    colour: {r: 0.8862745, g: 0.63529414, b: 0.23137255, a: 1}
+    colour: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}
   - key: danger
     colour: {r: 0.8235294, g: 0.27450982, b: 0.12156863, a: 1}
   - key: scrim
-    colour: {r: 0.02745098, g: 0.03529412, b: 0.050980393, a: 1}
+    colour: {r: 0.05490196, g: 0.05882353, b: 0.06666667, a: 1}
   - key: paper
-    colour: {r: 0.9137255, g: 0.8862745, b: 0.8117647, a: 1}
+    colour: {r: 0.9372549, g: 0.90588236, b: 0.83137256, a: 1}
   - key: ink
-    colour: {r: 0.08627451, g: 0.09411765, b: 0.101960786, a: 1}
+    colour: {r: 0.078431375, g: 0.07058824, b: 0.07058824, a: 1}
   - key: brass
-    colour: {r: 0.8509804, g: 0.6431373, b: 0.25490198, a: 1}
+    colour: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}
   - key: crystal
-    colour: {r: 0.3882353, g: 0.78039217, b: 0.827451, a: 1}
+    colour: {r: 0.30980393, g: 0.81960785, b: 0.77254903, a: 1}
   display: {fileID: 11400000, guid: 8d41a987f81e41647aba0191ecc08016, type: 2}
   bold: {fileID: 11400000, guid: 7551382ca19de5749982d2ab05f77b72, type: 2}
   body: {fileID: 11400000, guid: 73615074c5699184a94c3450c97aaf0e, type: 2}

@@ -1,21 +1,11 @@
-2026-12-02 21:48:03Z
+2026-12-03 11:44:38Z
 
-Core v1 (129 sprites): art imported; Rubik is TextMeshPro's default face
-Hud v1 (23 sprites): FAILED: The object of type 'GulagRunners.GameEditor.UiSpriteSet' has been destroyed but you are still trying to access it.
-Your script should either check if it is null or you should not destroy the object.
+Core v1 (130 sprites): art imported; Rubik is TextMeshPro's default face
+Hud v1 (23 sprites): 23 HUD sprites in 'UI Sprites'; rebuilt in 6 arena(s): Arena_Forest (28/28 sprites), Arena_Nordic fortress (28/28 sprites), Arena_Mine (28/28 sprites), Arena_Egypt (28/28 sprites), Arena_Sawmill (28/28 sprites), Arena_Pirates (28/28 sprites)
 Loading v1 (6 sprites): built 'Loading UI' and the search screen in Menu
 Settings v1 (0 sprites): built 'Settings UI' in Menu
-Shop v1 (0 sprites): stopped: Assets/_Game/Shop/Cosmetics.asset is missing
-TrophyRoad v1 (0 sprites): stopped: Assets/_Game/Shop/TrophyRoad.asset or Assets/_Game/Shop/Cosmetics.asset is missing
-MainMenu v1 (0 sprites): built 'Home' as the menu's home, with contracts and profile; 6 block(s) of the old menu switched off -- no trophy road; no shop;
+Shop v1 (0 sprites): built 'Shop UI' with 73 cards, opened by MenuUI.Shop
+TrophyRoad v1 (0 sprites): Built 'Trophy Road UI' in Menu with 50 tiers; opened from 'League'.
+MainMenu v1 (0 sprites): built 'Home' as the menu's home, with contracts and profile; 6 block(s) of the old menu switched off
 
---- Hud
-UnityEngine.MissingReferenceException: The object of type 'GulagRunners.GameEditor.UiSpriteSet' has been destroyed but you are still trying to access it.
-Your script should either check if it is null or you should not destroy the object.
-  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x0006a] in <2e73e675e85540d691359a460c857383>:0 
-  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00010] in <2e73e675e85540d691359a460c857383>:0 
-  at UnityEngine.Object.GetName () [0x00006] in <2e73e675e85540d691359a460c857383>:0 
-  at UnityEngine.Object.get_name () [0x00001] in <2e73e675e85540d691359a460c857383>:0 
-  at GulagRunners.GameEditor.HudSkin.Build (GulagRunners.Game.UiArt art, System.String spritesDir) [0x00129] in D:\Gulag runners\Gulag-Runners\Gulag runners\Assets\_Game\Editor\HudSkin.cs:56 
-  at GulagRunners.GameEditor.UiPackInstaller.Build (GulagRunners.GameEditor.UiPackInstaller+Pack p, GulagRunners.Game.UiArt art) [0x000fb] in D:\Gulag runners\Gulag-Runners\Gulag runners\Assets\_Game\Editor\UiPackInstaller.cs:171 
-  at GulagRunners.GameEditor.UiPackInstaller.Run (System.Collections.Generic.List`1[T] packs) [0x000bf] in D:\Gulag runners\Gulag-Runners\Gulag runners\Assets\_Game\Editor\UiPackInstaller.cs:140 
+
