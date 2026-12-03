@@ -66,6 +66,15 @@ MonoBehaviour:
     - plate.ink.ivory
     - plate.badge.handcuffs
     crystals: 640
+  - id: set.vault
+    shown: THE VAULT
+    art: item.knockout.coins
+    items:
+    - knockout.coins
+    - weapon.goldleaf
+    - lock.keys.gold
+    - lock.glow.gold
+    crystals: 840
   dealsPerDay: 6
   dealDiscount: 20
   featuredDiscount: 40

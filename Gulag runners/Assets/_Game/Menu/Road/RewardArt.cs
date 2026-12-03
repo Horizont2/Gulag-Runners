@@ -14,6 +14,9 @@ namespace GulagRunners.Game
         public string name;
         public string amount;
         public int rarity;          // -1 none, else Tier
+        public string kind;         // "WEAPON FINISH" -- empty for gold, crystals and crates
+        public string kindShort;    // "FINISH"
+        public string about;        // one line: what it changes and who sees it
     }
 
     /// <summary>
@@ -28,7 +31,7 @@ namespace GulagRunners.Game
             RewardLook look = new RewardLook
             {
                 iconTint = Color.white, bigTextColour = Color.white, rarity = -1,
-                name = "", amount = "", bigText = "",
+                name = "", amount = "", bigText = "", kind = "", kindShort = "", about = "",
             };
             if (r == null || art == null) return look;
 
@@ -70,8 +73,24 @@ namespace GulagRunners.Game
 
             look.name = item.shown;
             look.rarity = (int)item.tier;
+            look.kind = CosmeticText.Kind(item);
+            look.kindShort = CosmeticText.Short(item);
+            look.about = CosmeticText.About(item);
             int extra = r.more != null ? r.more.Length : 0;
             if (extra > 0) look.amount = "+" + extra;
+
+            // A picture of the thing itself, drawn for every item that is not already a
+            // picture (banners and frames are): the runner in that colour, the blade in that
+            // finish, the effect over a fallen man, the lock with that piece fitted.
+            bool pictured = item.slot == Slot.Plate &&
+                            (item.platePart == PlatePart.Banner || item.platePart == PlatePart.Frame ||
+                             (item.platePart == PlatePart.Badge && !item.isDefault));
+            Sprite own = pictured ? null : art.Get("item." + item.id);
+            if (own != null)
+            {
+                look.icon = own;
+                return look;
+            }
 
             switch (item.slot)
             {

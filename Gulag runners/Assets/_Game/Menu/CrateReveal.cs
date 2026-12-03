@@ -30,6 +30,8 @@ namespace GulagRunners.Game
         public TMP_Text big;
         public TMP_Text itemName;
         public TMP_Text rarity;
+        [Tooltip("Optional. One line under the rarity: what the item changes and who sees it.")]
+        public TMP_Text about;
         public Image stripe;
         public RectTransform stamp;
         public TMP_Text stampText;
@@ -160,6 +162,7 @@ namespace GulagRunners.Game
                 itemName.text = "YOU OWN IT ALL";
                 rarity.text = "THE GOLD COMES BACK";
                 rarity.color = art.Colour("muted", Color.grey);
+                if (about != null) about.text = "";
                 return;
             }
             RewardLook look = RewardArt.Of(item, catalogue, art);
@@ -172,8 +175,9 @@ namespace GulagRunners.Game
             big.color = look.bigTextColour;
             big.gameObject.SetActive(!string.IsNullOrEmpty(look.bigText));
             itemName.text = item.shown;
-            rarity.text = item.tier.ToString().ToUpperInvariant();
+            rarity.text = item.tier.ToString().ToUpperInvariant() + " · " + CosmeticText.Kind(item);
             rarity.color = tone;
+            if (about != null) about.text = CosmeticText.About(item);
         }
 
         void Update()

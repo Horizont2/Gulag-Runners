@@ -64,6 +64,7 @@ MonoBehaviour:
     isDefault: 0
     applies: 
     part: 0
+    tint: {r: 0.93, g: 0.89, b: 0.78, a: 1}
   - id: weapon.riverstone
     shown: RIVER STONE
     slot: 1
@@ -72,6 +73,7 @@ MonoBehaviour:
     isDefault: 0
     applies: 
     part: 0
+    tint: {r: 0.55, g: 0.6, b: 0.64, a: 1}
   - id: weapon.goldleaf
     shown: GOLD LEAF
     slot: 1
@@ -80,6 +82,7 @@ MonoBehaviour:
     isDefault: 0
     applies: 
     part: 0
+    tint: {r: 0.97, g: 0.78, b: 0.35, a: 1}
   - id: knockout.default
     shown: PLAIN
     slot: 2
@@ -1273,4 +1276,257 @@ MonoBehaviour:
     part: 0
     tint: {r: 1, g: 1, b: 1, a: 0}
     platePart: 4
+    earned: 0
+  - id: runner.khaki
+    shown: GUARD KHAKI
+    slot: 0
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.62, g: 0.58, b: 0.4, a: 1}
+    platePart: 0
+    earned: 0
+  - id: runner.hivis
+    shown: HI-VIS
+    slot: 0
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.95, g: 0.84, b: 0.16, a: 1}
+    platePart: 0
+    earned: 0
+  - id: runner.teal
+    shown: DEEP WATER
+    slot: 0
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.15, g: 0.55, b: 0.56, a: 1}
+    platePart: 0
+    earned: 0
+  - id: runner.violet
+    shown: BRUISE
+    slot: 0
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.45, g: 0.28, b: 0.62, a: 1}
+    platePart: 0
+    earned: 0
+  - id: runner.jade
+    shown: JADE
+    slot: 0
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.22, g: 0.7, b: 0.45, a: 1}
+    platePart: 0
+    earned: 0
+  - id: weapon.verdigris
+    shown: VERDIGRIS
+    slot: 1
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.45, g: 0.75, b: 0.68, a: 1}
+    platePart: 0
+    earned: 0
+  - id: weapon.charred
+    shown: CHARRED
+    slot: 1
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.3, g: 0.28, b: 0.27, a: 1}
+    platePart: 0
+    earned: 0
+  - id: weapon.jade
+    shown: JADE EDGE
+    slot: 1
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.55, g: 0.85, b: 0.65, a: 1}
+    platePart: 0
+    earned: 0
+  - id: weapon.moonsilver
+    shown: MOONSILVER
+    slot: 1
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 0.92, g: 0.95, b: 1, a: 1}
+    platePart: 0
+    earned: 0
+  - id: knockout.stars
+    shown: SEEING STARS
+    slot: 2
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: knockout.feathers
+    shown: PILLOW FIGHT
+    slot: 2
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: knockout.snow
+    shown: WHITEOUT
+    slot: 2
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: knockout.papers
+    shown: WANTED POSTERS
+    slot: 2
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: knockout.lightsout
+    shown: LIGHTS OUT
+    slot: 2
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: knockout.coins
+    shown: JACKPOT
+    slot: 2
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: pose.armed
+    shown: BLADE READY
+    slot: 5
+    tier: 0
+    price: 0
+    isDefault: 0
+    applies: Idle Armed
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: pose.warcry
+    shown: WAR CRY
+    slot: 5
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: War Cry
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: pose.crouch
+    shown: LOW STANCE
+    slot: 5
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: Crouch Idle Armed
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: lock.body.obsidian
+    shown: OBSIDIAN
+    slot: 4
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 0
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: lock.rim.chain
+    shown: CHAIN WRAP
+    slot: 4
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 1
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: lock.keys.jade
+    shown: JADE KEYS
+    slot: 4
+    tier: 1
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 2
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: lock.bolts.gem
+    shown: RUBY STUDS
+    slot: 4
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 3
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
+    earned: 0
+  - id: lock.glow.gold
+    shown: GOLD
+    slot: 4
+    tier: 2
+    price: 0
+    isDefault: 0
+    applies: 
+    part: 4
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    platePart: 0
     earned: 0

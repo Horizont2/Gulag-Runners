@@ -1,0 +1,1290 @@
+{
+  "name": "Items",
+  "kind": "items",
+  "version": 1,
+  "scene": "",
+  "fonts": [],
+  "colors": [],
+  "sprites": [
+    {
+      "key": "item.runner.default",
+      "file": "sprites/item.runner.default.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.ash",
+      "file": "sprites/item.runner.ash.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.copper",
+      "file": "sprites/item.runner.copper.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.nightjar",
+      "file": "sprites/item.runner.nightjar.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.default",
+      "file": "sprites/item.weapon.default.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.bone",
+      "file": "sprites/item.weapon.bone.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.riverstone",
+      "file": "sprites/item.weapon.riverstone.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.goldleaf",
+      "file": "sprites/item.weapon.goldleaf.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.default",
+      "file": "sprites/item.knockout.default.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.dust",
+      "file": "sprites/item.knockout.dust.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.embers",
+      "file": "sprites/item.knockout.embers.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.flood",
+      "file": "sprites/item.knockout.flood.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.body.iron",
+      "file": "sprites/item.lock.body.iron.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.body.stone",
+      "file": "sprites/item.lock.body.stone.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.body.bone",
+      "file": "sprites/item.lock.body.bone.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.body.brass",
+      "file": "sprites/item.lock.body.brass.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.rim.none",
+      "file": "sprites/item.lock.rim.none.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.rim.rope",
+      "file": "sprites/item.lock.rim.rope.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.rim.band",
+      "file": "sprites/item.lock.rim.band.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.rim.carved",
+      "file": "sprites/item.lock.rim.carved.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.keys.worn",
+      "file": "sprites/item.lock.keys.worn.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.keys.stone",
+      "file": "sprites/item.lock.keys.stone.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.keys.bone",
+      "file": "sprites/item.lock.keys.bone.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.keys.gold",
+      "file": "sprites/item.lock.keys.gold.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.bolts.plain",
+      "file": "sprites/item.lock.bolts.plain.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.bolts.square",
+      "file": "sprites/item.lock.bolts.square.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.bolts.star",
+      "file": "sprites/item.lock.bolts.star.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.bolts.skull",
+      "file": "sprites/item.lock.bolts.skull.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.glow.none",
+      "file": "sprites/item.lock.glow.none.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.glow.ember",
+      "file": "sprites/item.lock.glow.ember.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.glow.cold",
+      "file": "sprites/item.lock.glow.cold.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.glow.violet",
+      "file": "sprites/item.lock.glow.violet.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.pose.default",
+      "file": "sprites/item.pose.default.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.pose.guard",
+      "file": "sprites/item.pose.guard.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.pose.sit",
+      "file": "sprites/item.pose.sit.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.fresh",
+      "file": "sprites/item.plate.title.fresh.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.brawler",
+      "file": "sprites/item.plate.title.brawler.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.lockpick",
+      "file": "sprites/item.plate.title.lockpick.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.runner",
+      "file": "sprites/item.plate.title.runner.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.escapee",
+      "file": "sprites/item.plate.title.escapee.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.unbroken",
+      "file": "sprites/item.plate.title.unbroken.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.ironwill",
+      "file": "sprites/item.plate.title.ironwill.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.warden",
+      "file": "sprites/item.plate.title.warden.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.master",
+      "file": "sprites/item.plate.title.master.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.grandmaster",
+      "file": "sprites/item.plate.title.grandmaster.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.champion",
+      "file": "sprites/item.plate.title.champion.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.rust",
+      "file": "sprites/item.plate.ink.rust.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.moss",
+      "file": "sprites/item.plate.ink.moss.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.frost",
+      "file": "sprites/item.plate.ink.frost.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.blood",
+      "file": "sprites/item.plate.ink.blood.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.violet",
+      "file": "sprites/item.plate.ink.violet.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.gold",
+      "file": "sprites/item.plate.ink.gold.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.badge.rank",
+      "file": "sprites/item.plate.badge.rank.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.moss",
+      "file": "sprites/item.runner.moss.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.frost",
+      "file": "sprites/item.runner.frost.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.royal",
+      "file": "sprites/item.runner.royal.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.champion",
+      "file": "sprites/item.runner.champion.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.obsidian",
+      "file": "sprites/item.weapon.obsidian.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.frost",
+      "file": "sprites/item.weapon.frost.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.champion",
+      "file": "sprites/item.weapon.champion.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.orange",
+      "file": "sprites/item.runner.orange.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.wool",
+      "file": "sprites/item.runner.wool.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.tar",
+      "file": "sprites/item.runner.tar.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.nightshift",
+      "file": "sprites/item.runner.nightshift.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.bone",
+      "file": "sprites/item.runner.bone.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.bloodstone",
+      "file": "sprites/item.runner.bloodstone.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.rusted",
+      "file": "sprites/item.weapon.rusted.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.copper",
+      "file": "sprites/item.weapon.copper.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.blued",
+      "file": "sprites/item.weapon.blued.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.bloodsteel",
+      "file": "sprites/item.weapon.bloodsteel.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.lifer",
+      "file": "sprites/item.plate.title.lifer.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.shank",
+      "file": "sprites/item.plate.title.shank.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.cell7",
+      "file": "sprites/item.plate.title.cell7.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.tunnelrat",
+      "file": "sprites/item.plate.title.tunnelrat.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.nightowl",
+      "file": "sprites/item.plate.title.nightowl.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.shotcaller",
+      "file": "sprites/item.plate.title.shotcaller.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.ghost",
+      "file": "sprites/item.plate.title.ghost.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.title.kingpin",
+      "file": "sprites/item.plate.title.kingpin.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.sodium",
+      "file": "sprites/item.plate.ink.sodium.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.ivory",
+      "file": "sprites/item.plate.ink.ivory.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.teal",
+      "file": "sprites/item.plate.ink.teal.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.plate.ink.neon",
+      "file": "sprites/item.plate.ink.neon.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.khaki",
+      "file": "sprites/item.runner.khaki.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.hivis",
+      "file": "sprites/item.runner.hivis.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.teal",
+      "file": "sprites/item.runner.teal.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.violet",
+      "file": "sprites/item.runner.violet.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.runner.jade",
+      "file": "sprites/item.runner.jade.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.verdigris",
+      "file": "sprites/item.weapon.verdigris.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.charred",
+      "file": "sprites/item.weapon.charred.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.jade",
+      "file": "sprites/item.weapon.jade.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.weapon.moonsilver",
+      "file": "sprites/item.weapon.moonsilver.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.stars",
+      "file": "sprites/item.knockout.stars.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.feathers",
+      "file": "sprites/item.knockout.feathers.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.snow",
+      "file": "sprites/item.knockout.snow.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.papers",
+      "file": "sprites/item.knockout.papers.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.lightsout",
+      "file": "sprites/item.knockout.lightsout.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.knockout.coins",
+      "file": "sprites/item.knockout.coins.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.pose.armed",
+      "file": "sprites/item.pose.armed.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.pose.warcry",
+      "file": "sprites/item.pose.warcry.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.pose.crouch",
+      "file": "sprites/item.pose.crouch.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.body.obsidian",
+      "file": "sprites/item.lock.body.obsidian.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.rim.chain",
+      "file": "sprites/item.lock.rim.chain.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.keys.jade",
+      "file": "sprites/item.lock.keys.jade.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.bolts.gem",
+      "file": "sprites/item.lock.bolts.gem.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item.lock.glow.gold",
+      "file": "sprites/item.lock.glow.gold.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "lock.body.iron",
+      "file": "sprites/lock.body.iron.png",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "key": "lock.body.stone",
+      "file": "sprites/lock.body.stone.png",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "key": "lock.body.bone",
+      "file": "sprites/lock.body.bone.png",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "key": "lock.body.brass",
+      "file": "sprites/lock.body.brass.png",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "key": "lock.body.obsidian",
+      "file": "sprites/lock.body.obsidian.png",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "key": "lock.rim.rope",
+      "file": "sprites/lock.rim.rope.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "key": "lock.rim.band",
+      "file": "sprites/lock.rim.band.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "key": "lock.rim.carved",
+      "file": "sprites/lock.rim.carved.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "key": "lock.rim.chain",
+      "file": "sprites/lock.rim.chain.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "key": "lock.keys.worn",
+      "file": "sprites/lock.keys.worn.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "key": "lock.keys.stone",
+      "file": "sprites/lock.keys.stone.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "key": "lock.keys.bone",
+      "file": "sprites/lock.keys.bone.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "key": "lock.keys.gold",
+      "file": "sprites/lock.keys.gold.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "key": "lock.keys.jade",
+      "file": "sprites/lock.keys.jade.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "key": "lock.bolts.plain",
+      "file": "sprites/lock.bolts.plain.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "lock.bolts.square",
+      "file": "sprites/lock.bolts.square.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "lock.bolts.star",
+      "file": "sprites/lock.bolts.star.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "lock.bolts.skull",
+      "file": "sprites/lock.bolts.skull.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "lock.bolts.gem",
+      "file": "sprites/lock.bolts.gem.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "lock.glow.ember",
+      "file": "sprites/lock.glow.ember.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "key": "lock.glow.cold",
+      "file": "sprites/lock.glow.cold.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "key": "lock.glow.violet",
+      "file": "sprites/lock.glow.violet.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "key": "lock.glow.gold",
+      "file": "sprites/lock.glow.gold.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ]
+    }
+  ]
+}

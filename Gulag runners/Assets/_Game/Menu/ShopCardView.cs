@@ -47,7 +47,8 @@ namespace GulagRunners.Game
             Color tone = RewardArt.RarityColour(Mathf.Max(0, look.rarity), art);
             stripe.color = tone;
             rarity.color = tone;
-            rarity.text = ((GulagRunners.Meta.Tier)Mathf.Max(0, look.rarity)).ToString().ToUpperInvariant();
+            string tier = ((GulagRunners.Meta.Tier)Mathf.Max(0, look.rarity)).ToString().ToUpperInvariant();
+            rarity.text = string.IsNullOrEmpty(look.kindShort) ? tier : tier + " · " + look.kindShort;
 
             selected.enabled = picked;
             priceRow.SetActive(!owned);

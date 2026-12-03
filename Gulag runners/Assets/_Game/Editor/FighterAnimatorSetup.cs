@@ -59,6 +59,7 @@ namespace GulagRunners.GameEditor
             ("Run Fast",          "Run Fast"),
             ("Jumping Up",        "Jumping Up"),
             ("Sitting",           "Sitting"),
+            ("War Cry",           "Yelling"),
 
             // The seven the climb needs. Six of them have never existed in this project.
             ("Ladder Idle",       "Ladder_Idle"),

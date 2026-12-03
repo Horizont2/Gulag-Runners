@@ -1111,12 +1111,24 @@ def loading():
     return p.save()
 
 
+def items():
+    """One picture per cosmetic, and the pieces the arena builds the lock from."""
+    import catalogue_items
+    import item_art
+    p = Pack("Items", "items")
+    for key, img in item_art.item_pictures(catalogue_items.all_items()):
+        p.put(key, img)
+    for key, img, b in item_art.lock_pieces():
+        p.put(key, img, b)
+    return p.save()
+
+
 def screen_pack(name, kind, scene="Assets/Scenes/Menu.unity"):
     return Pack(name, kind, scene).save()
 
 
 def main():
-    made = [core(), hud(), loading(),
+    made = [core(), hud(), items(), loading(),
             screen_pack("Settings", "settings"),
             screen_pack("TrophyRoad", "trophy-road"),
             screen_pack("Shop", "shop"),

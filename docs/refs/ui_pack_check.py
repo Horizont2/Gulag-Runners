@@ -31,7 +31,7 @@ SOURCES = [os.path.join(GAME, *p) for p in [
     ("Menu", "ShopScreen.cs"), ("Menu", "ShopCardView.cs"), ("Menu", "MainMenuScreen.cs"),
     ("Presentation", "ResultScreen.cs"), ("Menu", "CrateReveal.cs"),
 ]]
-PACK_NAMES = ["Core", "Hud", "Loading", "Settings", "TrophyRoad", "Shop", "MainMenu"]
+PACK_NAMES = ["Core", "Hud", "Items", "Loading", "Settings", "TrophyRoad", "Shop", "MainMenu"]
 ARENAS = ["Arena_Egypt", "Arena_Forest", "Arena_Mine", "Arena_Nordic fortress", "Arena_Pirates", "Arena_Sawmill"]
 HUD_KEYS = ["hud/slot/frame", "hud/slot/frame-dashed", "hud/slot/glow", "hud/slot/swap-arrow", "hud/bar/frame",
             "hud/bar/fill", "hud/pip", "hud/button/ring-154", "hud/button/ring-130", "hud/button/ring-101",
@@ -114,6 +114,14 @@ def main():
     keys |= {"rank." + r for r in RANKS}
     keys |= {"loading." + a for a in ARENAS}
     keys |= set(HUD_KEYS)
+    # Every card shows the thing it sells: a picture of its own for everything that is not a
+    # banner, a frame or a badge (those ARE pictures), and the lock's pieces for the arena.
+    for it in items:
+        slot, part, default = it.get("slot"), it.get("platePart", "0"), it.get("isDefault") == "1"
+        if slot in ("0", "1", "2", "4", "5") or (slot == "3" and part in ("2", "3") and not default):
+            keys.add("item." + it["id"])
+        if slot == "4" and not it["id"].endswith(".none"):
+            keys.add(it["id"])
     for it in items:
         if it.get("slot") != "3":
             continue

@@ -322,7 +322,10 @@ namespace GulagRunners.GameEditor
             c.rarityPill = Img("Stripe", rar, S("rarity"));
             At(c.rarityPill.rectTransform, 0, 136, 176, 4);
             c.rarityText = Txt("Label", rar, "Rare", A.bold, 13, C("text"), TextAlignmentOptions.Left);
-            At(c.rarityText.rectTransform, prem ? 42 : 8, 2, 120, 20);
+            At(c.rarityText.rectTransform, prem ? 42 : 8, 2, prem ? 126 : 160, 20);
+            c.rarityText.enableAutoSizing = true;
+            c.rarityText.fontSizeMin = 10;
+            c.rarityText.fontSizeMax = 13;
             c.rarity = rar.gameObject;
 
             c.amount = Txt("Amount", tile, "", A.display, 28, C("text"), TextAlignmentOptions.Right, false);

@@ -60,7 +60,38 @@ NEW_ITEMS = [
     ("plate.badge.padlock", "PADLOCK", "Plate", "C", "Badge", None, 0),
     ("plate.badge.prisoner", "BEHIND BARS", "Plate", "R", "Badge", None, 0),
     ("plate.badge.knockout", "SEEING STARS", "Plate", "R", "Badge", None, 0),
+    ("runner.khaki", "GUARD KHAKI", "Runner", "C", 0, (0.62, 0.58, 0.40), 0),
+    ("runner.hivis", "HI-VIS", "Runner", "C", 0, (0.95, 0.84, 0.16), 0),
+    ("runner.teal", "DEEP WATER", "Runner", "R", 0, (0.15, 0.55, 0.56), 0),
+    ("runner.violet", "BRUISE", "Runner", "R", 0, (0.45, 0.28, 0.62), 0),
+    ("runner.jade", "JADE", "Runner", "L", 0, (0.22, 0.70, 0.45), 0),
+    ("weapon.verdigris", "VERDIGRIS", "Weapon", "C", 0, (0.45, 0.75, 0.68), 0),
+    ("weapon.charred", "CHARRED", "Weapon", "R", 0, (0.30, 0.28, 0.27), 0),
+    ("weapon.jade", "JADE EDGE", "Weapon", "R", 0, (0.55, 0.85, 0.65), 0),
+    ("weapon.moonsilver", "MOONSILVER", "Weapon", "L", 0, (0.92, 0.95, 1.00), 0),
+    ("knockout.stars", "SEEING STARS", "Knockout", "C", 0, None, 0),
+    ("knockout.feathers", "PILLOW FIGHT", "Knockout", "C", 0, None, 0),
+    ("knockout.snow", "WHITEOUT", "Knockout", "R", 0, None, 0),
+    ("knockout.papers", "WANTED POSTERS", "Knockout", "R", 0, None, 0),
+    ("knockout.lightsout", "LIGHTS OUT", "Knockout", "L", 0, None, 0),
+    ("knockout.coins", "JACKPOT", "Knockout", "L", 0, None, 0),
+    ("pose.armed", "BLADE READY", "Pose", "C", 0, None, 0, dict(applies="Idle Armed")),
+    ("pose.warcry", "WAR CRY", "Pose", "R", 0, None, 0, dict(applies="War Cry")),
+    ("pose.crouch", "LOW STANCE", "Pose", "R", 0, None, 0, dict(applies="Crouch Idle Armed")),
+    ("lock.body.obsidian", "OBSIDIAN", "Lock", "L", 0, None, 0, dict(part=0)),
+    ("lock.rim.chain", "CHAIN WRAP", "Lock", "R", 0, None, 0, dict(part=1)),
+    ("lock.keys.jade", "JADE KEYS", "Lock", "R", 0, None, 0, dict(part=2)),
+    ("lock.bolts.gem", "RUBY STUDS", "Lock", "L", 0, None, 0, dict(part=3)),
+    ("lock.glow.gold", "GOLD", "Lock", "L", 0, None, 0, dict(part=4)),
 ]
+
+# Finishes that shipped as names only. In the arena a finish IS a colour on the blade, so a
+# finish with no colour would be bought and never seen.
+TINTS = {
+    "weapon.bone": (0.93, 0.89, 0.78),
+    "weapon.riverstone": (0.55, 0.60, 0.64),
+    "weapon.goldleaf": (0.97, 0.78, 0.35),
+}
 
 CRATES = [
     # id, shown, art, gold, common, rare, legendary, pity
@@ -77,6 +108,8 @@ BUNDLES = [
      ["runner.nightshift", "weapon.blued", "plate.banner.brick", "plate.badge.prisoner"]),
     ("set.wanted", "MOST WANTED", "plate.banner.wanted", 640,
      ["plate.banner.wanted", "plate.frame.barbed", "plate.title.ghost", "plate.ink.ivory", "plate.badge.handcuffs"]),
+    ("set.vault", "THE VAULT", "item.knockout.coins", 840,
+     ["knockout.coins", "weapon.goldleaf", "lock.keys.gold", "lock.glow.gold"]),
 ]
 
 STARTER = dict(productId="gr.starter", crystals=300, gold=3000, price="$2.99", shown="STARTER PACK",
@@ -124,7 +157,9 @@ def catalogue():
     text = open(path, encoding="utf-8").read()
     have = set(re.findall(r"\n  - id: (\S+)", text))
     added = []
-    for i, shown, slot, tier, part, tint, earned in NEW_ITEMS:
+    for row in NEW_ITEMS:
+        i, shown, slot, tier, part, tint, earned = row[:7]
+        extra = row[7] if len(row) > 7 else {}
         if i in have:
             continue
         p = PART[part] if isinstance(part, str) else part
@@ -135,14 +170,23 @@ def catalogue():
     tier: {TIER[tier]}
     price: 0
     isDefault: 0
-    applies:
-    part: 0
+    applies: {extra.get('applies', '')}
+    part: {extra.get('part', 0)}
     tint: {t}
     platePart: {p}
     earned: {earned}
 """)
     if added:
-        write(path, text.rstrip("\n") + "\n" + "".join(added))
+        text = text.rstrip("\n") + "\n" + "".join(added)
+    for i, tint in TINTS.items():
+        block = re.search(r"\n  - id: %s\n(?:    .*\n)*" % re.escape(i), text + "\n")
+        if not block or "a: 1}" in block.group(0):
+            continue
+        body = block.group(0)
+        t = "    tint: {r: %g, g: %g, b: %g, a: 1}\n" % tint
+        new = re.sub(r"    tint: .*\n", t, body) if "    tint:" in body else body.replace("    part: 0\n", "    part: 0\n" + t, 1)
+        text = text.replace(body, new, 1)
+    write(path, text)
     return len(added)
 
 

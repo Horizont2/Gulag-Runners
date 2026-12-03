@@ -346,7 +346,16 @@ namespace GulagRunners.GameEditor
             r.itemName.fontSizeMin = 20;
             r.itemName.fontSizeMax = 40;
             r.rarity = Txt("Rarity", card, "Rare", A.bold, 24, C("rare"));
-            At(r.rarity.rectTransform, 20, 404, 380, 32);
+            At(r.rarity.rectTransform, 20, 400, 380, 32);
+            r.rarity.enableAutoSizing = true;
+            r.rarity.fontSizeMin = 16;
+            r.rarity.fontSizeMax = 24;
+            r.about = Txt("About", card, "", A.body, 18, C("muted"), TextAlignmentOptions.Center, false);
+            At(r.about.rectTransform, 24, 434, 372, 56);
+            r.about.textWrappingMode = TextWrappingModes.Normal;
+            r.about.enableAutoSizing = true;
+            r.about.fontSizeMin = 13;
+            r.about.fontSizeMax = 18;
 
             Image stamp = Pic("New", card, S("badge.new"));
             RectTransform sr = stamp.rectTransform;
@@ -447,7 +456,10 @@ namespace GulagRunners.GameEditor
             c.stripe = Img("Stripe", tr, S("rarity"));
             At(c.stripe.rectTransform, 0, 136, CardW - 24f, 4);
             c.rarity = Txt("Rarity", tr, "Common", A.bold, 13, C("common"), TextAlignmentOptions.Left);
-            At(c.rarity.rectTransform, 8, 2, 120, 20);
+            At(c.rarity.rectTransform, 8, 2, CardW - 40f, 20);
+            c.rarity.enableAutoSizing = true;
+            c.rarity.fontSizeMin = 10;
+            c.rarity.fontSizeMax = 13;
 
             c.label = Txt("Name", cr, "", A.bold, 17, C("muted"));
             At(c.label.rectTransform, 8, 158, CardW - 16f, 34);
@@ -492,11 +504,11 @@ namespace GulagRunners.GameEditor
             screen.detailName.fontSizeMax = 40;
 
             Image tile = Img("Tile", p, S("tile.free"));
-            RectTransform tr = At(tile.rectTransform, 24, 120, inner, 300);
+            RectTransform tr = At(tile.rectTransform, 24, 120, inner, 262);
             screen.detailIcon = Pic("Icon", tr, null);
-            At(screen.detailIcon.rectTransform, 40, 24, inner - 80f, 252);
+            At(screen.detailIcon.rectTransform, 40, 16, inner - 80f, 230);
             screen.detailOverlay = Pic("Overlay", tr, null);
-            At(screen.detailOverlay.rectTransform, 40, 24, inner - 80f, 252);
+            At(screen.detailOverlay.rectTransform, 40, 16, inner - 80f, 230);
             screen.detailBig = Txt("Big", tr, "", A.display, 56, C("text"), TextAlignmentOptions.Center, false);
             Fill(screen.detailBig.rectTransform, 16, 16, 16, 16);
             screen.detailBig.textWrappingMode = TextWrappingModes.Normal;
@@ -504,12 +516,21 @@ namespace GulagRunners.GameEditor
             screen.detailBig.fontSizeMin = 20;
             screen.detailBig.fontSizeMax = 60;
             screen.detailStripe = Img("Stripe", p, S("rarity"));
-            At(screen.detailStripe.rectTransform, 24, 420, inner, 5);
+            At(screen.detailStripe.rectTransform, 24, 382, inner, 5);
 
-            screen.plate = Nameplate(p, A, (DetailW - 356f) / 2f, 448);
+            // What it is for, in a sentence: the name alone ("EMBER") does not say whether it
+            // is a colour, an effect or a piece of the lock.
+            screen.detailAbout = Txt("About", p, "", A.body, 19, C("muted"), TextAlignmentOptions.TopLeft, false);
+            At(screen.detailAbout.rectTransform, 24, 396, inner, 84);
+            screen.detailAbout.textWrappingMode = TextWrappingModes.Normal;
+            screen.detailAbout.enableAutoSizing = true;
+            screen.detailAbout.fontSizeMin = 14;
+            screen.detailAbout.fontSizeMax = 19;
+
+            screen.plate = Nameplate(p, A, (DetailW - 356f) / 2f, 486);
 
             screen.said = Txt("Said", p, "", A.bold, 20, C("amber"), TextAlignmentOptions.Center);
-            At(screen.said.rectTransform, 24, 560, inner, 60);
+            At(screen.said.rectTransform, 24, 588, inner, 60);
             screen.said.textWrappingMode = TextWrappingModes.Normal;
 
             Image act = Img("Act", p, S("btn.primary"), null, true);

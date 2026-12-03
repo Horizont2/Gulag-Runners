@@ -72,6 +72,8 @@ namespace GulagRunners.Game
         public TMP_Text detailBig;
         public TMP_Text detailName;
         public TMP_Text detailKind;
+        [Tooltip("What the picked item changes and who sees it.")]
+        public TMP_Text detailAbout;
         public Image detailStripe;
         public NameplateView plate;
         public Image actPlate;
@@ -444,7 +446,8 @@ namespace GulagRunners.Game
             detailName.text = picked.shown;
             Color tone = RewardArt.RarityColour((int)picked.tier, art);
             detailStripe.color = tone;
-            detailKind.text = $"{Kind(picked)}  ·  <color=#{ColorUtility.ToHtmlStringRGB(tone)}>{picked.tier.ToString().ToUpperInvariant()}</color>";
+            detailKind.text = $"{CosmeticText.Kind(picked)}  ·  <color=#{ColorUtility.ToHtmlStringRGB(tone)}>{picked.tier.ToString().ToUpperInvariant()}</color>";
+            if (detailAbout != null) detailAbout.text = CosmeticText.About(picked);
 
             bool isPlate = picked.slot == Slot.Plate;
             if (plate != null)
@@ -526,14 +529,5 @@ namespace GulagRunners.Game
             notice.gameObject.SetActive(false);
         }
 
-        static string Kind(Cosmetic c) => c.slot switch
-        {
-            Slot.Plate => "PLATE " + CosmeticCatalogue.Name(c.platePart),
-            Slot.Lock => "LOCK " + CosmeticCatalogue.Name(c.part),
-            Slot.Runner => "RUNNER",
-            Slot.Weapon => "WEAPON FINISH",
-            Slot.Knockout => "KNOCKOUT",
-            _ => "POSE",
-        };
     }
 }
