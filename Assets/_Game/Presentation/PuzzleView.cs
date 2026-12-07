@@ -192,7 +192,17 @@ namespace GulagRunners.Game
 
             PlayerController f = matchState.fighters[at];
             if (f == null) return null;
-            if (_pad == null) _pad = f.GetComponentInChildren<PuzzlePad>(true);
+            if (_pad == null)
+            {
+                // The pad beside the on-screen controls, which is not always the local
+                // fighter's: a networked guest plays fighter two through fighter one's
+                // controls, and a tap left on fighter two's pad never reached the match.
+                int thumbs = matchState.ControlsFighter;
+                PlayerController owner = thumbs >= 0 && thumbs < matchState.fighters.Count
+                    ? matchState.fighters[thumbs] : null;
+                if (owner != null) _pad = owner.GetComponentInChildren<PuzzlePad>(true);
+                if (_pad == null) _pad = f.GetComponentInChildren<PuzzlePad>(true);
+            }
             return f;
         }
 

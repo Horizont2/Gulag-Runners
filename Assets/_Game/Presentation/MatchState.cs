@@ -105,6 +105,13 @@ namespace GulagRunners.Game
             }
         }
 
+        /// <summary>
+        /// The fighter whose input this device's own controls feed: the first one no brain is
+        /// driving. Not always LocalFighter -- a networked guest is fighter two, played through
+        /// fighter one's controls, which NetMatch reads and sends.
+        /// </summary>
+        public int ControlsFighter => HumanFighter();
+
         int HumanFighter()
         {
             for (int i = 0; i < fighters.Count; i++)
