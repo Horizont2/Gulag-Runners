@@ -49,6 +49,8 @@ namespace GulagRunners.GameEditor
             screen.road = FindInScene<TrophyRoadScreen>(scene);
             screen.settings = FindInScene<SettingsScreen>(scene);
             screen.shop = FindInScene<ShopScreen>(scene);
+            screen.friends = FindInScene<FriendsScreen>(scene);
+            screen.squads = FindInScene<SquadQueue>(scene);
             screen.catalogue = AssetDatabase.LoadAssetAtPath<CosmeticCatalogue>(CatalogueAsset);
 
             // A soft dark at the top and the bottom, so type reads over any wall of the cell.
@@ -183,6 +185,7 @@ namespace GulagRunners.GameEditor
                 ("Shop", "icon.shop", screen.OpenShop),
                 ("Inventory", "icon.bag", screen.OpenInventory),
                 ("Contracts", "icon.scroll", screen.OpenContracts),
+                ("Friends", "icon.person", screen.OpenFriends),
             };
             for (int i = 0; i < buttons.Length; i++)
             {
@@ -209,6 +212,20 @@ namespace GulagRunners.GameEditor
                     screen.contracts = Txt("Label", tag.transform, "0/3", A.bold, 18, C("ink"), TextAlignmentOptions.Center, false);
                     Fill(screen.contracts.rectTransform, 0, 0, 0, 2);
                 }
+                if (buttons[i].name == "Friends")
+                {
+                    // Requests and invites waiting: the same red dot as the road's.
+                    Image dot = Img("Waiting", br, S("dot.reached"), C("danger"));
+                    dot.type = Image.Type.Simple;
+                    RectTransform dr = dot.rectTransform;
+                    dr.anchorMin = dr.anchorMax = dr.pivot = new Vector2(1f, 1f);
+                    dr.anchoredPosition = new Vector2(12f, 12f);
+                    dr.sizeDelta = new Vector2(40f, 40f);
+                    screen.friendsCount = Txt("Count", dr, "1", A.display, 20, Color.white, TextAlignmentOptions.Center, false);
+                    Fill(screen.friendsCount.rectTransform, 0, 0, 0, 2);
+                    screen.friendsDot = dot.gameObject;
+                    dot.gameObject.SetActive(false);
+                }
                 Wire(Press(b.gameObject, b), buttons[i].call);
             }
         }
@@ -231,14 +248,18 @@ namespace GulagRunners.GameEditor
             Wire(Press(play.gameObject, play), screen.Play);
             screen.playButton = pr;
 
-            Image tag = Img("Mode", home, S("tag.paper"));
+            // The mode tag is a switch: one on one, or two on two with whoever is looking.
+            Image tag = Img("Mode", home, S("tag.paper"), null, true);
             RectTransform tg = tag.rectTransform;
             tg.anchorMin = tg.anchorMax = tg.pivot = new Vector2(1f, 0f);
             tg.anchoredPosition = new Vector2(-60f, 214f);
-            tg.sizeDelta = new Vector2(230f, 40f);
+            tg.sizeDelta = new Vector2(280f, 46f);
             tg.localEulerAngles = new Vector3(0f, 0f, -2f);
             screen.mode = Txt("Label", tag.transform, "Ranked  1 v 1", A.bold, 20, C("ink"), TextAlignmentOptions.Center);
-            Fill(screen.mode.rectTransform, 0, 0, 0, 2);
+            Fill(screen.mode.rectTransform, 0, 0, 40, 2);
+            Image swap = Pic("Swap", tag.transform, S("glyph.chevron-right"), C("ink"));
+            Pin(swap.rectTransform, new Vector2(1f, 0.5f), new Vector2(-24f, 0f), new Vector2(24f, 24f));
+            Wire(Press(tag.gameObject, tag), screen.ToggleMode);
         }
 
         static Transform FindChild(Transform root, string name)

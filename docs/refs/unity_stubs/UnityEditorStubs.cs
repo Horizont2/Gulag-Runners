@@ -328,8 +328,16 @@ namespace UnityEditor
 
     public static class EditorApplication
     {
+        public delegate void CallbackFunction();
+        public static CallbackFunction delayCall;
         public static Action<PlayModeStateChange> playModeStateChanged;
         public static bool isPlaying { get; set; }
+    }
+
+    public static class PlayerSettings
+    {
+        public static string GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget target) => "";
+        public static void SetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget target, string defines) { }
     }
 
     public static class EditorPrefs
@@ -424,6 +432,12 @@ namespace UnityEditor.Build
 {
     public interface IOrderedCallback { int callbackOrder { get; } }
 
+    public struct NamedBuildTarget
+    {
+        public static readonly NamedBuildTarget Android = default, iOS = default, Standalone = default;
+        public string TargetName => "";
+    }
+
     public interface IProcessSceneWithReport : IOrderedCallback
     {
         void OnProcessScene(UnityEngine.SceneManagement.Scene scene,
@@ -506,4 +520,12 @@ namespace UnityEditor.Animations
         public Vector3 position;
     
 }
+}
+
+namespace UnityEditor.PackageManager
+{
+    public static class Client
+    {
+        public static object Add(string identifier) => null;
+    }
 }

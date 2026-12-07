@@ -38,6 +38,9 @@ namespace GulagRunners.Meta
         /// <summary>The room is full (one-on-one) or has been started (two on two).</summary>
         public bool Ready => _waiting;
 
+        /// <summary>The search screen has the match: nothing more to hand over.</summary>
+        public bool Taken => _taken;
+
         public IReadOnlyList<string> Members => _members;
 
         ISession _session;
@@ -81,7 +84,11 @@ namespace GulagRunners.Meta
             _members.Clear();
             Set(QueueState.Idle, "");
             Say("no room");
-            if (left != null) _ = OnlineSession.Leave(left);
+            if (left != null)
+            {
+                _ = OnlineSession.Leave(left);
+                FriendsHub.Tell(FriendsHub.InTheYard);
+            }
         }
 
         async Task Run(Func<Task> what)
@@ -134,6 +141,7 @@ namespace GulagRunners.Meta
             _session = session;
             _size = size;
             OnlineSession.Current = session;
+            FriendsHub.Tell(FriendsHub.InARoom);
             Look();
         }
 

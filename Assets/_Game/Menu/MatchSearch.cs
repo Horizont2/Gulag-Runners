@@ -256,6 +256,9 @@ namespace GulagRunners.Game
             if (squadGate == null) squadGate = GetComponent<SquadGate>();
             _squadGate = squadGate;
 
+            // Back from a match: the session it was played in has nothing left to do.
+            OnlineSession.LeaveLeftover();
+
             shownChanged?.Invoke(false);
         }
 
@@ -296,6 +299,7 @@ namespace GulagRunners.Game
             _stillHeld = 0f;                // the backdrop already has one up
             Enter(SearchPhase.Searching);
             shownChanged?.Invoke(true);
+            FriendsHub.Tell(FriendsHub.Searching);
         }
 
         /// <summary>
@@ -336,6 +340,7 @@ namespace GulagRunners.Game
 
             Enter(SearchPhase.Cancelled);
             shownChanged?.Invoke(false);
+            FriendsHub.Tell(FriendsHub.InTheYard);
             if (director != null) director.Rewind();
         }
 
@@ -433,6 +438,7 @@ namespace GulagRunners.Game
                 // the player can refuse it would be sitting here waiting to be played by
                 // whatever loads an arena next.
                 MatchHandover.Hand(_opponent);
+                FriendsHub.Tell(FriendsHub.InAMatch);
 
                 director.waitForRelease = true;
                 director.Play();

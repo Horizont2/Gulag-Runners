@@ -113,6 +113,7 @@ namespace TMPro
         public string text;
         public TMP_Text textComponent;
         public TMP_Text placeholder;
+        public UnityEngine.RectTransform textViewport;
         public int characterLimit;
         public Graphic targetGraphic;
         public LineType lineType;

@@ -45,13 +45,32 @@ namespace GulagRunners.Game
         public RectTransform playButton;
         public TMP_Text mode;
 
+        [Header("Friends and squads")]
+        public FriendsScreen friends;
+        public GameObject friendsDot;
+        public TMP_Text friendsCount;
+        [Tooltip("Found when empty: the two-on-two queue PLAY uses when the mode says squads.")]
+        public SquadQueue squads;
+
+        const string ModeKey = "menu.mode.squads";
         float _next;
+        FriendsHub _hub;
+
+        /// <summary>PLAY is two on two rather than one on one. Kept on this phone.</summary>
+        public bool Squads
+        {
+            get => PlayerPrefs.GetInt(ModeKey, 0) == 1;
+            set { PlayerPrefs.SetInt(ModeKey, value ? 1 : 0); PlayerPrefs.Save(); }
+        }
 
         PlayerProgress P => progress != null ? progress : PlayerProgress.Instance;
 
         void Awake()
         {
             if (menu == null) menu = FindFirstObjectByType<MenuUI>(FindObjectsInactive.Include);
+            if (squads == null) squads = FindFirstObjectByType<SquadQueue>(FindObjectsInactive.Include);
+            if (friends == null) friends = FindFirstObjectByType<FriendsScreen>(FindObjectsInactive.Include);
+            _hub = FindFirstObjectByType<FriendsHub>(FindObjectsInactive.Include);
         }
 
         void OnEnable()
@@ -100,14 +119,34 @@ namespace GulagRunners.Game
             if (gold != null) gold.text = p.gold.ToString("N0");
             if (crystals != null) crystals.text = p.crystals.ToString("N0");
             if (contracts != null) contracts.text = $"{p.dailiesDone}/{Purse.DailiesPerDay}";
-            if (mode != null) mode.text = p.matchesPlayed < 5 ? Loc.T("TRAINING  1 V 1") : Loc.T("RANKED  1 V 1");
+            if (mode != null)
+                mode.text = Squads && squads != null ? Loc.T("SQUADS  2 V 2")
+                    : p.matchesPlayed < 5 ? Loc.T("TRAINING  1 V 1") : Loc.T("RANKED  1 V 1");
+
+            int asks = _hub != null ? _hub.Waiting : 0;
+            if (friendsDot != null) friendsDot.SetActive(asks > 0);
+            if (friendsCount != null) friendsCount.text = asks.ToString();
         }
 
         // ------------------------------------------------------------------ buttons
 
         public void Play()
         {
-            if (menu != null) menu.Play();
+            if (menu == null) return;
+            if (Squads && squads != null) menu.PlayWith(squads);
+            else menu.Play();
+        }
+
+        /// <summary>The tag over PLAY: one on one, or two on two with whoever is looking.</summary>
+        public void ToggleMode()
+        {
+            Squads = !Squads;
+            Refresh();
+        }
+
+        public void OpenFriends()
+        {
+            if (friends != null) friends.Open();
         }
 
         public void OpenRoad()

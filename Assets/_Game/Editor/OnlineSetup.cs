@@ -73,6 +73,7 @@ namespace GulagRunners.GameEditor
             // same reason: they poll and pump, so they must outlive the panel.
             if (go.GetComponent<FriendRoom>() == null) { Undo.AddComponent<FriendRoom>(go); wired.Add("a FriendRoom"); }
             if (go.GetComponent<SquadQueue>() == null) { Undo.AddComponent<SquadQueue>(go); wired.Add("a SquadQueue"); }
+            if (go.GetComponent<FriendsHub>() == null) { Undo.AddComponent<FriendsHub>(go); wired.Add("a FriendsHub"); }
             SquadGate squads = go.GetComponent<SquadGate>();
             if (squads == null) { squads = Undo.AddComponent<SquadGate>(go); wired.Add("a SquadGate"); }
 

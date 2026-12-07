@@ -40,6 +40,7 @@ namespace Unity.Services.Authentication
         public string PlayerName { get; set; }
         public Task SignInAnonymouslyAsync() => Task.CompletedTask;
         public Task<string> UpdatePlayerNameAsync(string name) => Task.FromResult(name);
+        public Task<string> GetPlayerNameAsync() => Task.FromResult("");
     }
 }
 

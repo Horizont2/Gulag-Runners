@@ -1,0 +1,9 @@
+{
+  "name": "Friends",
+  "kind": "friends",
+  "version": 1,
+  "scene": "Assets/Scenes/Menu.unity",
+  "fonts": [],
+  "colors": [],
+  "sprites": []
+}

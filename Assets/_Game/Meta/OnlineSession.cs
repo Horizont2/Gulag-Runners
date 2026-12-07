@@ -128,6 +128,13 @@ namespace GulagRunners.Meta
             return said.ToUpperInvariant();
         }
 
+        /// <summary>The menu is back, so the session the last match was played in is done with.</summary>
+        public static void LeaveLeftover()
+        {
+            ISession left = Current;
+            if (left != null) _ = Leave(left);
+        }
+
         public static async Task Leave(ISession session)
         {
             if (session == null) return;
