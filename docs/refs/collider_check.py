@@ -523,7 +523,13 @@ SIM_COLLIDER_GUID = "a92ea500d0103a36b3143c8a534b18b2"
 
 
 def batched_without_a_collider(path):
-    """Marked objects that read their shape from a mesh the build will have replaced."""
+    """Marked objects that read their shape from a mesh the build will have replaced,
+    and carry no measured meshBox to read instead.
+
+    Prefab instances count too. Every ladder in Arena_Pirates, Arena_Egypt and Arena_Mine
+    is a Stairs_01.fbx instance with a SimCollider added and Batching Static set in the
+    instance's overrides, and skipping stripped objects is how all of them went unseen
+    while no build could climb them."""
     text = open(path, encoding="utf-8", errors="ignore").read()
     docs = documents(text)
     owners, kinds = {}, {}
@@ -539,20 +545,38 @@ def batched_without_a_collider(path):
             if m:
                 kinds.setdefault(int(m.group(1)), set()).add(cls)
 
+    def measured(fids):
+        for fid in fids:
+            m = re.search(r"meshBox:\n\s+m_Center: \{[^}]*\}\n\s+m_Extent: \{([^}]*)\}",
+                          docs[fid]["body"])
+            if m and any(float(v.split(":")[1]) for v in m.group(1).split(",")):
+                return True
+        return False
+
     out = []
     for go in sorted(owners):
-        if go not in docs or docs[go]["stripped"]:
-            continue                       # stripped: the prefab carries its own parts
+        if go not in docs or measured(owners[go]):
+            continue
         have = kinds.get(go, set())
         if have & {65, 136, 135, 64}:
             continue                       # a Collider, which batching cannot touch
-        if 33 not in have:
-            continue                       # no mesh either: LocalBox falls back to a unit cube
         body = docs[go]["body"]
-        flags = re.search(r"^  m_StaticEditorFlags: (\d+)", body, re.M)
+        if docs[go]["stripped"]:
+            pi = ref(body, "m_PrefabInstance")
+            inst = docs.get(pi, {}).get("body", "")
+            src = re.search(r"m_SourcePrefab: \{fileID: \d+, guid: ([0-9a-f]{32})", inst)
+            src = guid_index().get(src.group(1), "") if src else ""
+            if not src.lower().endswith(".fbx"):
+                continue                   # a .prefab carries its own parts
+            flags = re.search(r"propertyPath: m_StaticEditorFlags\n\s+value: (\d+)", inst)
+            name = re.search(r"propertyPath: m_Name\n\s+value: (.*)", inst)
+        else:
+            if 33 not in have:
+                continue                   # no mesh either: LocalBox falls back to a unit cube
+            flags = re.search(r"^  m_StaticEditorFlags: (\d+)", body, re.M)
+            name = re.search(r"^  m_Name: (.*)$", body, re.M)
         if not flags or not (int(flags.group(1)) & BATCHING_STATIC):
             continue
-        name = re.search(r"^  m_Name: (.*)$", body, re.M)
         out.append(name.group(1).strip() if name else str(go))
     return out
 
@@ -589,6 +613,10 @@ def local_box_is_batch_proof():
         statement = " ".join(lines[max(0, i - 1):i + 1])
         if "Batched(" not in statement:
             guarded = False
+    if "meshBox" not in body:
+        out.append("SimCollider.LocalBox does not read the meshBox measured in the editor, so "
+                   "a Batching Static marker with no collider has nothing of its own left to "
+                   "read in a player, and every Stairs_01 ladder bakes metres from its art.")
     if not guarded:
         out.append("SimCollider.LocalBox falls back to MeshFilter.sharedMesh.bounds without "
                    "asking whether that mesh is the one static batching combined the batch "
@@ -692,8 +720,8 @@ def main(argv):
                 f"-- and in a build that is the COMBINED batch mesh, not theirs. The same "
                 f"arena then bakes one way in the editor and another in the player: the "
                 f"world fingerprint disagrees at the handshake and the two simulations "
-                f"part within a second. Give each a BoxCollider; a Collider is read first "
-                f"and the build pipeline does not touch it. ("
+                f"part within a second. Open the scene and save it, so each SimCollider "
+                f"records its meshBox, or give it a BoxCollider. ("
                 + ", ".join(batched[:6]) + (", ..." if len(batched) > 6 else "") + ")")
 
     for n in notes:

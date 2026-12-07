@@ -473,6 +473,16 @@ class Scene:
                         [size['x'] / 2, size['y'] / 2, size['z'] / 2])
         for c in self.gos[go]['comps']:
             cls, body = self.docs.get(c, (0, ''))
+            if cls == 114 and 'meshBox:' in body:           # SimCollider's measured mesh
+                m = re.search(r'meshBox:\n\s+m_Center: (\{[^}]*\})\n\s+m_Extent: (\{[^}]*\})',
+                              body)
+                if m:
+                    c3 = _vec('  m_Center: ' + m.group(1), 'm_Center')
+                    e3 = _vec('  m_Extent: ' + m.group(2), 'm_Extent')
+                    if c3 and e3 and any(e3[a] for a in 'xyz'):
+                        return ([c3['x'], c3['y'], c3['z']], [e3['x'], e3['y'], e3['z']])
+        for c in self.gos[go]['comps']:
+            cls, body = self.docs.get(c, (0, ''))
             if cls != 33:                                   # MeshFilter
                 continue
             m = re.search(r'm_Mesh: \{fileID: (-?\d+)', body)

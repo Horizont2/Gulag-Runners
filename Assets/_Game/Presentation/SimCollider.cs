@@ -40,6 +40,35 @@ namespace GulagRunners.Game
         public SimColliderKind kind = SimColliderKind.Solid;
 
         /// <summary>
+        /// The render mesh's own bounds, measured where the mesh is still this object's own:
+        /// in the editor, and by SimColliderMeasure while a build processes the scene. Zero
+        /// size means never measured.
+        ///
+        /// A Batching Static object in a player has no mesh of its own to ask -- its
+        /// MeshFilter holds the batch's combined mesh, and its renderer draws those vertices
+        /// already in world space, so Renderer.localBounds is not in this object's space
+        /// either. Every ladder in Arena_Pirates, Arena_Egypt and Arena_Mine is a Stairs_01
+        /// with no collider: the editor baked each one where it is drawn and a player baked
+        /// it somewhere else, so in a build pressing up beside one did nothing.
+        /// </summary>
+        [SerializeField, HideInInspector] Bounds meshBox;
+
+        /// <summary>Re-reads <see cref="meshBox"/>; keeps the last one when the mesh is batched.</summary>
+        public void Measure()
+        {
+            MeshFilter mf = GetComponent<MeshFilter>();
+            if (mf != null && mf.sharedMesh != null && !Batched(mf.sharedMesh))
+                meshBox = mf.sharedMesh.bounds;
+        }
+
+#if UNITY_EDITOR
+        void OnValidate()
+        {
+            if (!Application.isPlaying) Measure();
+        }
+#endif
+
+        /// <summary>
         /// The box this marker stands for, in world space: the collider's own bounds when
         /// there is one, and the transform's own box when there is not. A level can be marked
         /// up with no Unity colliders at all, which is the cheaper way to author one.
@@ -96,12 +125,32 @@ namespace GulagRunners.Game
             if (mf != null && mf.sharedMesh != null && !Batched(mf.sharedMesh))
                 return mf.sharedMesh.bounds;
 
-            // Batched, so the mesh is no use. The renderer keeps its own local bounds
-            // through batching -- that is how per-object culling still works.
+            // Batched, so the mesh is no use: the box measured before it was.
+            SimCollider marker = owner != null ? owner.GetComponent<SimCollider>() : null;
+            if (marker != null && marker.meshBox.extents != Vector3.zero) return marker.meshBox;
+
+            // Never measured. The renderer's WORLD box is still the object's own -- culling
+            // depends on it -- so bring that back into this object's space.
             Renderer r = owner != null ? owner.GetComponent<Renderer>() : null;
-            if (r != null) return r.localBounds;
+            if (r != null)
+            {
+                if (mf == null || mf.sharedMesh == null || !Batched(mf.sharedMesh))
+                    return r.localBounds;
+                return Local(owner.transform, r.bounds);
+            }
 
             return new Bounds(Vector3.zero, Vector3.one);
+        }
+
+        static Bounds Local(Transform t, Bounds world)
+        {
+            Vector3 c = world.center, e = world.extents;
+            Bounds box = new Bounds(t.InverseTransformPoint(c), Vector3.zero);
+            for (int i = -1; i <= 1; i += 2)
+            for (int j = -1; j <= 1; j += 2)
+            for (int k = -1; k <= 1; k += 2)
+                box.Encapsulate(t.InverseTransformPoint(c + new Vector3(e.x * i, e.y * j, e.z * k)));
+            return box;
         }
 
         /// <summary>Is this the single mesh Unity's static batching combined a batch into?</summary>

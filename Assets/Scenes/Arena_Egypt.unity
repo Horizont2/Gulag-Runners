@@ -126130,6 +126130,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 2
+  meshBox:
+    m_Center: {x: 0, y: 1.75, z: 0.0138044311}
+    m_Extent: {x: 0.339951545, y: 1.75, z: 0.0514111333}
 --- !u!1 &1078853050
 GameObject:
   m_ObjectHideFlags: 0
@@ -127148,6 +127151,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1172239951
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -128533,6 +128539,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1306261155
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -132265,6 +132274,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 2
+  meshBox:
+    m_Center: {x: 0, y: 1.75, z: 0.0138044311}
+    m_Extent: {x: 0.339951545, y: 1.75, z: 0.0514111333}
 --- !u!1 &1635756472 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8972777865294516069, guid: 181b55f9c40e5431ea7722ec76d64448, type: 3}
@@ -134042,6 +134054,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1748545005
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -134699,6 +134714,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 2
+  meshBox:
+    m_Center: {x: 0, y: 1.75, z: 0.0138044311}
+    m_Extent: {x: 0.339951545, y: 1.75, z: 0.0514111333}
 --- !u!4 &1798114804 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -4216859302048453862, guid: 2ec0205ea18ad844597cc2589f33473e, type: 3}
@@ -134727,6 +134745,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 2
+  meshBox:
+    m_Center: {x: 0, y: 1.75, z: 0.0138044311}
+    m_Extent: {x: 0.339951545, y: 1.75, z: 0.0514111333}
 --- !u!4 &1816293959 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 592fe8a64e0abaf4494b76f13c33a3ac, type: 3}
@@ -134745,6 +134766,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 2
+  meshBox:
+    m_Center: {x: 0, y: 1.75, z: 0.0138044311}
+    m_Extent: {x: 0.339951545, y: 1.75, z: 0.0514111333}
 --- !u!1 &1820268663
 GameObject:
   m_ObjectHideFlags: 0

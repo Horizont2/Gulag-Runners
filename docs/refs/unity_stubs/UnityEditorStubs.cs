@@ -420,6 +420,22 @@ namespace UnityEditor.SceneManagement
 
 }
 
+namespace UnityEditor.Build
+{
+    public interface IOrderedCallback { int callbackOrder { get; } }
+
+    public interface IProcessSceneWithReport : IOrderedCallback
+    {
+        void OnProcessScene(UnityEngine.SceneManagement.Scene scene,
+                            UnityEditor.Build.Reporting.BuildReport report);
+    }
+}
+
+namespace UnityEditor.Build.Reporting
+{
+    public sealed class BuildReport { }
+}
+
 namespace UnityEditor.Events
 {
     using UnityEngine.Events;

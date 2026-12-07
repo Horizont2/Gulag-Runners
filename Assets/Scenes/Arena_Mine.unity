@@ -2436,6 +2436,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &105063093
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7086,6 +7089,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &343602669
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8778,6 +8784,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &454113312
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12460,6 +12469,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &620500439
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -16120,6 +16132,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &827179558
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18824,6 +18839,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 2
+  meshBox:
+    m_Center: {x: 0, y: 1.75, z: 0.0138044311}
+    m_Extent: {x: 0.339951545, y: 1.75, z: 0.0514111333}
 --- !u!1 &950100020 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 592fe8a64e0abaf4494b76f13c33a3ac, type: 3}
@@ -18842,6 +18860,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 2
+  meshBox:
+    m_Center: {x: 0, y: 1.75, z: 0.0138044311}
+    m_Extent: {x: 0.339951545, y: 1.75, z: 0.0514111333}
 --- !u!1 &950200001 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2639654014294276431, guid: a2b21baf50fb023478ee35b93c0c27a1, type: 3}
@@ -135182,6 +135203,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1001782956
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -135895,6 +135919,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1022454024
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -138839,6 +138866,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1172239951
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -141652,6 +141682,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1306261155
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -146260,6 +146293,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1546110018
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147036,6 +147072,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1578545986
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -150536,6 +150575,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SimCollider
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1748545005
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -152263,6 +152305,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1839468790
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -155205,6 +155250,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &1994089271
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -158454,6 +158502,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kind: 0
+  meshBox:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
 --- !u!23 &2145851104
 MeshRenderer:
   m_ObjectHideFlags: 0
