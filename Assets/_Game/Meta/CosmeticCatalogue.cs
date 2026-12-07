@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using GulagRunners.Game;
 
 namespace GulagRunners.Meta
 {
@@ -65,11 +66,11 @@ namespace GulagRunners.Meta
 
         public static string Name(PlatePart part) => part switch
         {
-            PlatePart.Banner => "BANNER",
-            PlatePart.Frame => "FRAME",
-            PlatePart.Title => "TITLE",
-            PlatePart.Ink => "INK",
-            _ => "BADGE",
+            PlatePart.Banner => Loc.T("BANNER"),
+            PlatePart.Frame => Loc.T("FRAME"),
+            PlatePart.Title => Loc.T("TITLE"),
+            PlatePart.Ink => Loc.T("INK"),
+            _ => Loc.T("BADGE"),
         };
 
         public List<Cosmetic> InPart(PlatePart part)
@@ -98,11 +99,11 @@ namespace GulagRunners.Meta
         /// <summary>What to call a piece of the lock, on its row.</summary>
         public static string Name(LockPart part) => part switch
         {
-            LockPart.Plate => "BODY",
-            LockPart.Bezel => "RIM",
-            LockPart.Keys => "KEYS",
-            LockPart.Bolts => "BOLTS",
-            _ => "GLOW",
+            LockPart.Plate => Loc.T("BODY"),
+            LockPart.Bezel => Loc.T("RIM"),
+            LockPart.Keys => Loc.T("KEYS"),
+            LockPart.Bolts => Loc.T("BOLTS"),
+            _ => Loc.T("GLOW"),
         };
 
         /// <summary>Everything in the Lock slot that is this piece, in catalogue order.</summary>
@@ -128,12 +129,12 @@ namespace GulagRunners.Meta
         /// <summary>What to call a slot on a tab.</summary>
         public static string Name(Slot slot) => slot switch
         {
-            Slot.Runner => "RUNNERS",
-            Slot.Weapon => "WEAPONS",
-            Slot.Knockout => "KNOCKOUTS",
-            Slot.Plate => "PLATES",
-            Slot.Lock => "LOCKS",
-            _ => "POSES",
+            Slot.Runner => Loc.T("RUNNERS"),
+            Slot.Weapon => Loc.T("WEAPONS"),
+            Slot.Knockout => Loc.T("KNOCKOUTS"),
+            Slot.Plate => Loc.T("PLATES"),
+            Slot.Lock => Loc.T("LOCKS"),
+            _ => Loc.T("POSES"),
         };
     }
 }

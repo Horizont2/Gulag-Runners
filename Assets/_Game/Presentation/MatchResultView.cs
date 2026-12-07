@@ -141,12 +141,13 @@ namespace GulagRunners.Game
             // that answers it.
             if (match != null) localPlayer = match.LocalFighter;
 
-            int mine = match != null ? match.Wins(localPlayer) : 0;
-            int theirs = match != null ? match.Wins(1 - localPlayer) : 0;
+            int side = GulagRunners.Sim.MatchMotor.TeamOf(localPlayer);
+            int mine = match != null ? match.Wins(side) : 0;
+            int theirs = match != null ? match.Wins(1 - side) : 0;
 
-            string headline = _winner == localPlayer ? wonText
-                            : _winner < 0 || _winner > 1 ? drawText
-                            : lostText;
+            string headline = Loc.T(_winner == side ? wonText
+                                  : _winner < 0 || _winner > 1 ? drawText
+                                  : lostText);
 
             if (panel != null)
             {

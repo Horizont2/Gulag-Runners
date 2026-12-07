@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using GulagRunners.Game;
 
 namespace GulagRunners.Meta
 {
@@ -64,8 +65,8 @@ namespace GulagRunners.Meta
         /// <summary>Buys a crystal pack through the store; the crystals arrive when it says yes.</summary>
         public static void Buy(PlayerProgress progress, CrystalOffers.Pack pack, Action<bool, string> done)
         {
-            if (progress == null || pack == null) { done?.Invoke(false, "Nothing to buy."); return; }
-            if (pack.once && progress.boughtOnce.Contains(pack.productId)) { done?.Invoke(false, "Already bought."); return; }
+            if (progress == null || pack == null) { done?.Invoke(false, Loc.T("Nothing to buy.")); return; }
+            if (pack.once && progress.boughtOnce.Contains(pack.productId)) { done?.Invoke(false, Loc.T("Already bought.")); return; }
             Store.Current.Buy(pack.productId, (ok, why) =>
             {
                 if (ok) Grant(progress, pack);

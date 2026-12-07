@@ -46,7 +46,7 @@ namespace GulagRunners.Game
             if (Time.unscaledTime < _next) return;
             _next = Time.unscaledTime + 1f;
             int s = Commerce.SecondsToNewDeals();
-            if (clock != null) clock.text = $"NEW CONTRACTS IN {s / 3600:00}:{s / 60 % 60:00}:{s % 60:00}";
+            if (clock != null) clock.text = Loc.F("NEW CONTRACTS IN {0}", $"{s / 3600:00}:{s / 60 % 60:00}:{s % 60:00}");
         }
 
         public void Refresh()
@@ -66,7 +66,7 @@ namespace GulagRunners.Game
                 if (finished) done++;
                 sh.title.text = Dailies.Title(task);
                 string said = Dailies.Progress(task, p);
-                sh.progress.text = finished ? "DONE" : said.ToUpperInvariant();
+                sh.progress.text = finished ? Loc.T("DONE") : said.ToUpperInvariant();
                 if (sh.fill != null) sh.fill.anchorMax = new Vector2(finished ? 1f : Share(said), 1f);
                 if (sh.reward != null) sh.reward.text = "+" + Purse.PerDaily;
                 if (sh.stamp != null) sh.stamp.SetActive(finished);
@@ -77,8 +77,8 @@ namespace GulagRunners.Game
             for (int i = 0; i < streak.Length; i++)
                 if (streak[i] != null) streak[i].sprite = art != null ? art.Get(i < into ? "dot.reached" : "dot.locked") : streak[i].sprite;
             if (streakText != null)
-                streakText.text = into == 0 ? $"PLAY SEVEN DAYS IN A ROW FOR {Purse.WeeklyStreak} GOLD"
-                                            : $"DAY {into} OF 7  ·  {Purse.WeeklyStreak} GOLD ON THE SEVENTH";
+                streakText.text = into == 0 ? Loc.F("PLAY SEVEN DAYS IN A ROW FOR {0} GOLD", Purse.WeeklyStreak)
+                                            : Loc.F("DAY {0} OF 7  ·  {1} GOLD ON THE SEVENTH", into, Purse.WeeklyStreak);
             if (earned != null) earned.text = $"{done * Purse.PerDaily} / {Dailies.Count * Purse.PerDaily}";
             _next = 0f;
         }

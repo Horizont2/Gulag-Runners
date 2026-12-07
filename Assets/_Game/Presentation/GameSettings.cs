@@ -44,6 +44,7 @@ namespace GulagRunners.Game
             ControlOpacity = Mathf.Clamp(PlayerPrefs.GetFloat(Key + "opacity", 0.85f), MinOpacity, 1f);
             LeftHanded = PlayerPrefs.GetInt(Key + "lefty", 0) == 1;
             Language = PlayerPrefs.GetString(Key + "language", DefaultLanguage());
+            if (Loc.IndexOf(Language) < 0) Language = "en";
             _loaded = true;
         }
 
@@ -84,13 +85,19 @@ namespace GulagRunners.Game
         public static void SetControlOpacity(float a) { ControlOpacity = Mathf.Clamp(a, MinOpacity, 1f); Commit(); }
         public static void SetLeftHanded(bool on) { LeftHanded = on; Commit(); }
         public static void SetHaptics(bool on) { Haptics.Wanted = on; Commit(); }
-        public static void SetLanguage(string code) { Language = code == "uk" ? "uk" : "en"; Commit(); }
+        public static void SetLanguage(string code)
+        {
+            Language = Loc.IndexOf(code) >= 0 ? code : "en";
+            Commit();
+        }
 
         static void Commit()
         {
             _loaded = true;
             Save();
             Apply();
+            // The words first, so a screen redrawing on Changed already reads the new language.
+            Loc.Use(Language);
             Changed?.Invoke();
         }
 
@@ -106,7 +113,6 @@ namespace GulagRunners.Game
             SystemInfo.systemMemorySize >= 6000 ? Graphics.High :
             SystemInfo.systemMemorySize >= 3500 ? Graphics.Medium : Graphics.Low;
 
-        static string DefaultLanguage() =>
-            Application.systemLanguage == SystemLanguage.Ukrainian ? "uk" : "en";
+        static string DefaultLanguage() => Loc.FromSystem(Application.systemLanguage);
     }
 }

@@ -71,7 +71,7 @@ namespace GulagRunners.Game
                 // The kind rather than the tier word: the colour already says the tier, and
                 // "RARE" alone does not say whether the thing is a colour, an effect or a lock part.
                 rarityText.text = string.IsNullOrEmpty(look.kindShort)
-                    ? ((Tier)look.rarity).ToString().ToUpperInvariant()
+                    ? Loc.T(((Tier)look.rarity).ToString().ToUpperInvariant())
                     : look.kindShort;
             }
 

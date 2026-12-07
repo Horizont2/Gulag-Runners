@@ -84,6 +84,8 @@ namespace GulagRunners.Game
         /// the same numbers and move in lockstep — which reads as one opponent mirrored
         /// rather than two.
         /// </summary>
+        public void Reseed() => Seed();
+
         void Seed()
         {
             uint seed = (uint)((self != null ? self.playerIndex : 0) * 2654435761u + 12345u);
@@ -104,7 +106,17 @@ namespace GulagRunners.Game
         public TickInput Read()
         {
             if (!TakingOver) { pressing = ""; return TickInput.None; }
+            return Decide();
+        }
 
+        /// <summary>
+        /// One decision, whether or not the tick box is on. A lockstep match calls this
+        /// exactly once a tick for every seat the computer plays, on every device in the
+        /// same order, so all of them roll the same numbers.
+        /// </summary>
+        public TickInput Decide()
+        {
+            if (self == null) return TickInput.None;
             if (!_seeded) Seed();
             if (tuningFromSkill && skill != _tuned)
             {
@@ -140,13 +152,7 @@ namespace GulagRunners.Game
 
             MatchState match = MatchState.Instance;
             if (match == null || match.fighters == null) return null;
-
-            for (int i = 0; i < match.fighters.Count; i++)
-            {
-                PlayerController f = match.fighters[i];
-                if (f != null && f != self) return f;
-            }
-            return null;
+            return match.Opponent(self);
         }
     }
 }

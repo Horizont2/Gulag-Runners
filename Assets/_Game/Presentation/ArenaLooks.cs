@@ -91,6 +91,8 @@ namespace GulagRunners.Game
         {
             if (matchState == null || matchState.fighters == null) return;
             _local = matchState.LocalFighter;
+            // Two on two is read by side: blue and red, nobody's personal colours.
+            if (matchState.Squads) return;
             int other = 1 - Mathf.Clamp(_local, 0, 1);
 
             List<string> mine = PlayerProgress.Instance != null

@@ -1,4 +1,5 @@
 using System;
+using GulagRunners.Game;
 
 namespace GulagRunners.Meta
 {
@@ -111,8 +112,8 @@ namespace GulagRunners.Meta
         public static string Name(int trophies)
         {
             Rank rank = RankOf(trophies);
-            if (rank == Rank.Champion) return "Champion";
-            return $"{rank} {Roman(DivisionOf(trophies))}";
+            if (rank == Rank.Champion) return Loc.T("Champion");
+            return $"{Loc.T(rank.ToString())} {Roman(DivisionOf(trophies))}";
         }
 
         /// <summary>How far through the current rank, 0 to 1. Champion is always full.</summary>

@@ -80,8 +80,13 @@ namespace GulagRunners.Meta
         public string state = "idle";
 
         /// <summary>The session, while there is one. Named so the transport can find it.</summary>
-        public static ISession Current { get; private set; }
+        public static ISession Current
+        {
+            get => OnlineSession.Current;
+            private set => OnlineSession.Current = value;
+        }
 
+        ISession _mine;
         volatile int _state = (int)QueueState.Idle;
         volatile string _status = "";
         MatchFound _found;
@@ -130,8 +135,10 @@ namespace GulagRunners.Meta
             // Leaving matters more than it looks. A ticket left in the pool keeps being
             // matched, and the other player is then paired with somebody who walked
             // away -- which to them is a match that never starts.
-            ISession session = Current;
-            Current = null;
+            // Only the session this queue made: a friend's room may be the current one.
+            ISession session = _mine;
+            _mine = null;
+            if (session != null && Current == session) Current = null;
             if (session != null) _ = Leave(session);
 
             Set(QueueState.Idle, "");
@@ -177,6 +184,7 @@ namespace GulagRunners.Meta
                 if (stop.IsCancellationRequested || session == null) return;
 
                 Current = session;
+                _mine = session;
 
                 // AND NOT A MOMENT SOONER. See WaitForOpponent: the pairing is worked out
                 // from the two player ids, so it cannot be worked out while there is one.

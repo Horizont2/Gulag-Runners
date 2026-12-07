@@ -428,7 +428,10 @@ namespace GulagRunners.Game
         /// </summary>
         void OnChestOpened(int playerIndex, int chestIndex)
         {
-            if (playerIndex == localPlayer) return;
+            bool ours = matchState != null && matchState.Squads
+                ? MatchMotor.SameSide(playerIndex, matchState.LocalFighter)
+                : playerIndex == localPlayer;
+            if (ours) return;
 
             PlayerController me = localPlayer == 0 ? player1 : player2;
             SimWorld world = me != null ? me.World : null;
@@ -666,7 +669,7 @@ namespace GulagRunners.Game
 
             if (roundLabel != null)
             {
-                Label(roundLabel, $"ROUND {round} / {total}");
+                Label(roundLabel, Loc.F("ROUND {0} / {1}", round, total));
                 Tint(roundLabel, palette.line);
             }
 
@@ -678,8 +681,13 @@ namespace GulagRunners.Game
         {
             if (marks == null || marks.Length == 0) return;
 
+            // Two on two: bar one is this device's fighter whatever seat it sits in, so the
+            // marks under it are its side's.
+            int side = player;
+            if (matchState != null && matchState.Squads)
+                side = player == localPlayer ? matchState.LocalSide : 1 - matchState.LocalSide;
             int won = matchState != null && Application.isPlaying
-                ? matchState.Wins(player) : 0;
+                ? matchState.Wins(side) : 0;
             bool mine = player == localPlayer;
             Color accent = mine ? palette.self : palette.enemy;
 

@@ -1,5 +1,7 @@
 using UnityEngine;
 
+using GulagRunners.Game;
+
 namespace GulagRunners.Meta
 {
     /// <summary>What the search screen is doing. The bar means a different thing in each.</summary>
@@ -183,10 +185,10 @@ namespace GulagRunners.Meta
             string band = $"±{Band(rules, seconds)}";
 
             if (Ladder.PoolFor(matchesPlayed) == Pool.Training)
-                return $"TRAINING  ·  {band}  ·  {Mathf.FloorToInt(seconds)} S";
+                return Loc.F("TRAINING  ·  {0}  ·  {1} S", band, Mathf.FloorToInt(seconds));
 
-            return $"{Ladder.Name(rating).ToUpperInvariant()}  ·  {band}  ·  "
-                   + $"{Mathf.FloorToInt(seconds)} S";
+            return Loc.F("{0}  ·  {1}  ·  {2} S", Ladder.Name(rating).ToUpperInvariant(), band,
+                         Mathf.FloorToInt(seconds));
         }
     }
 }

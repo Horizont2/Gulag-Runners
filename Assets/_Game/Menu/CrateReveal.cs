@@ -143,7 +143,7 @@ namespace GulagRunners.Game
                 stamp.localScale = Vector3.one;
             }
 
-            if (takeLabel != null) takeLabel.text = _queue.Count > 0 ? "NEXT" : "TAKE IT";
+            if (takeLabel != null) takeLabel.text = Loc.T(_queue.Count > 0 ? "NEXT" : "TAKE IT");
             take.SetActive(true);
             _playing = false;
         }
@@ -159,8 +159,8 @@ namespace GulagRunners.Game
                 icon.enabled = true;
                 overlay.enabled = false;
                 big.gameObject.SetActive(false);
-                itemName.text = "YOU OWN IT ALL";
-                rarity.text = "THE GOLD COMES BACK";
+                itemName.text = Loc.T("YOU OWN IT ALL");
+                rarity.text = Loc.T("THE GOLD COMES BACK");
                 rarity.color = art.Colour("muted", Color.grey);
                 if (about != null) about.text = "";
                 return;
@@ -175,7 +175,7 @@ namespace GulagRunners.Game
             big.color = look.bigTextColour;
             big.gameObject.SetActive(!string.IsNullOrEmpty(look.bigText));
             itemName.text = item.shown;
-            rarity.text = item.tier.ToString().ToUpperInvariant() + " · " + CosmeticText.Kind(item);
+            rarity.text = Loc.T(item.tier.ToString().ToUpperInvariant()) + " · " + CosmeticText.Kind(item);
             rarity.color = tone;
             if (about != null) about.text = CosmeticText.About(item);
         }

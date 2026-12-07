@@ -103,10 +103,10 @@ namespace GulagRunners.Game
             if (phase != null)
                 phase.text = search.phase switch
                 {
-                    SearchPhase.Found => "OPPONENT FOUND",
-                    SearchPhase.Waiting => "WAITING FOR " + Them(),
-                    SearchPhase.Starting => "THE GATE IS OPEN",
-                    _ => "LOADING THE ARENA",
+                    SearchPhase.Found => Loc.T("OPPONENT FOUND"),
+                    SearchPhase.Waiting => Loc.F("WAITING FOR {0}", Them()),
+                    SearchPhase.Starting => Loc.T("THE GATE IS OPEN"),
+                    _ => Loc.T("LOADING THE ARENA"),
                 };
 
             if (versus != null)
@@ -119,7 +119,7 @@ namespace GulagRunners.Game
             if (tip != null && search.tips != null && search.tips.Length > 0 && Time.unscaledTime >= _tipAt)
             {
                 _tip = (_tip + 1) % search.tips.Length;
-                tip.text = search.tips[_tip];
+                tip.text = Loc.T(search.tips[_tip]);
                 _tipAt = Time.unscaledTime + tipSeconds;
             }
         }
@@ -127,7 +127,7 @@ namespace GulagRunners.Game
         string Them()
         {
             string n = search != null ? search.Opponent.OpponentName : null;
-            return string.IsNullOrEmpty(n) ? "THE OTHER RUNNER" : n.ToUpperInvariant();
+            return string.IsNullOrEmpty(n) ? Loc.T("THE OTHER RUNNER") : n.ToUpperInvariant();
         }
 
         void Fill()
@@ -151,7 +151,7 @@ namespace GulagRunners.Game
         void ShowArena()
         {
             _arena = director.SceneToLoad;
-            if (arenaName != null) arenaName.text = (director.SceneShown ?? "").ToUpperInvariant();
+            if (arenaName != null) arenaName.text = Loc.T(director.SceneShown ?? "").ToUpperInvariant();
             if (picture != null && art != null)
             {
                 Sprite s = art.Get("loading." + _arena);

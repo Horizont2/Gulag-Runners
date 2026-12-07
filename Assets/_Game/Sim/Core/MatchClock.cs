@@ -303,6 +303,30 @@ namespace GulagRunners.Sim
     public static class MatchMotor
     {
         /// <summary>
+        /// Which side a fighter is on. Fighters alternate, so a one-on-one is fighter one
+        /// against fighter two exactly as it always was, and two-on-two puts one and three
+        /// against two and four.
+        /// </summary>
+        public static int TeamOf(int fighter) => fighter & 1;
+
+        public static bool SameSide(int a, int b) => (a & 1) == (b & 1);
+
+        static bool SideDown(PlayerSimState[] fighters, int side)
+        {
+            for (int i = side; i < fighters.Length; i += 2)
+                if (!fighters[i].Dead) return false;
+            return true;
+        }
+
+        static int SideHealth(PlayerSimState[] fighters, int side)
+        {
+            int sum = 0;
+            for (int i = side; i < fighters.Length; i += 2)
+                if (!fighters[i].Dead) sum += fighters[i].Health;
+            return sum;
+        }
+
+        /// <summary>
         /// One tick of the match itself. Called once per tick for the whole match, by whoever
         /// owns the tick, with every fighter's state so a death can end it.
         /// </summary>
@@ -324,11 +348,12 @@ namespace GulagRunners.Sim
                 return;
             }
 
-            // A death ends it wherever the clock had got to. Both at once is a draw, which is
-            // rare and has to be decided rather than raced for.
+            // A death ends it wherever the clock had got to -- the last death of a side,
+            // when a side is more than one fighter. Both at once is a draw, which is rare
+            // and has to be decided rather than raced for.
             if (fighters != null && fighters.Length >= 2)
             {
-                bool a = fighters[0].Dead, b = fighters[1].Dead;
+                bool a = SideDown(fighters, 0), b = SideDown(fighters, 1);
                 if (a || b)
                 {
                     End(ref s, a && b ? 2 : a ? 1 : 0);
@@ -347,7 +372,7 @@ namespace GulagRunners.Sim
                 int winner = 2;
                 if (fighters != null && fighters.Length >= 2)
                 {
-                    int ha = fighters[0].Health, hb = fighters[1].Health;
+                    int ha = SideHealth(fighters, 0), hb = SideHealth(fighters, 1);
                     winner = ha == hb ? 2 : ha > hb ? 0 : 1;
                 }
                 End(ref s, winner);

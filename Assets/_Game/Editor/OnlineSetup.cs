@@ -69,8 +69,21 @@ namespace GulagRunners.GameEditor
                 wired.Add("an OnlineMatch");
             }
 
+            // Friends' rooms, the two-on-two queue and its relay door live here too, for the
+            // same reason: they poll and pump, so they must outlive the panel.
+            if (go.GetComponent<FriendRoom>() == null) { Undo.AddComponent<FriendRoom>(go); wired.Add("a FriendRoom"); }
+            if (go.GetComponent<SquadQueue>() == null) { Undo.AddComponent<SquadQueue>(go); wired.Add("a SquadQueue"); }
+            SquadGate squads = go.GetComponent<SquadGate>();
+            if (squads == null) { squads = Undo.AddComponent<SquadGate>(go); wired.Add("a SquadGate"); }
+
             Undo.RecordObject(search, "Set up online matchmaking");
             Undo.RecordObject(online, "Set up online matchmaking");
+
+            if (search.squadGate != squads)
+            {
+                search.squadGate = squads;
+                wired.Add("the two-on-two gate");
+            }
 
             if (search.queueSource != queue)
             {

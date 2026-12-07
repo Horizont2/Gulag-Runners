@@ -498,14 +498,18 @@ namespace GulagRunners.Sim
                 players[i].DealtPermille = 0;
             }
 
+            // Blades meet and land only across sides: a teammate's swing passes through.
             for (int a = 0; a < players.Length; a++)
                 for (int b = a + 1; b < players.Length; b++)
+                {
+                    if (MatchMotor.SameSide(a, b)) continue;
                     Clash(ref players[a], ref players[b], in move, in cfg);
+                }
 
             for (int a = 0; a < players.Length; a++)
                 for (int b = 0; b < players.Length; b++)
                 {
-                    if (a == b) continue;
+                    if (a == b || MatchMotor.SameSide(a, b)) continue;
                     Strike(ref players[a], ref players[b], in move, in cfg, in combat,
                            suddenDeath);
                 }

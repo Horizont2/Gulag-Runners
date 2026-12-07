@@ -48,7 +48,7 @@ namespace GulagRunners.Game
                 if (knob != null) knob.anchoredPosition = new Vector2(on ? travel : -travel, knob.anchoredPosition.y);
                 if (state != null)
                 {
-                    state.text = on ? "ON" : "OFF";
+                    state.text = Loc.T(on ? "On" : "Off");
                     state.color = on ? art.Colour("text", Color.white) : art.Colour("faint", Color.grey);
                 }
             }
@@ -74,6 +74,8 @@ namespace GulagRunners.Game
 
         [Header("Language")]
         public Choice language = new Choice();
+        /// <summary>The stepper's readout; when it is there the plates above are its arrows.</summary>
+        public TMP_Text languageName;
 
         Coroutine _fade;
 
@@ -106,7 +108,8 @@ namespace GulagRunners.Game
             if (art == null) return;
             quality.Show((int)GameSettings.Quality, art);
             frameRate.Show(GameSettings.FrameRate >= 60 ? 1 : 0, art);
-            language.Show(GameSettings.Language == "uk" ? 1 : 0, art);
+            if (languageName != null) languageName.text = Loc.NameOf(GameSettings.Language);
+            else language.Show(Loc.IndexOf(GameSettings.Language), art);
             leftHanded.Show(GameSettings.LeftHanded, art);
             haptics.Show(GameSettings.HapticsOn, art);
 
@@ -120,7 +123,16 @@ namespace GulagRunners.Game
 
         public void SetQuality(int level) => GameSettings.SetQuality((GameSettings.Graphics)Mathf.Clamp(level, 0, 2));
         public void SetFrameRate(int which) => GameSettings.SetFrameRate(which == 1 ? 60 : 30);
-        public void SetLanguage(int which) => GameSettings.SetLanguage(which == 1 ? "uk" : "en");
+        public void SetLanguage(int which) =>
+            GameSettings.SetLanguage(Loc.Languages[Mathf.Clamp(which, 0, Loc.Languages.Length - 1)].Code);
+
+        /// <summary>The next language one way or the other, round the end of the list.</summary>
+        public void StepLanguage(int step)
+        {
+            int n = Loc.Languages.Length;
+            int at = Mathf.Max(0, Loc.IndexOf(GameSettings.Language));
+            SetLanguage(((at + step) % n + n) % n);
+        }
         public void ToggleLeftHanded() => GameSettings.SetLeftHanded(!GameSettings.LeftHanded);
 
         public void ToggleHaptics() => GameSettings.SetHaptics(!GameSettings.HapticsOn);

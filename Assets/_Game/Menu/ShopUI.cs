@@ -372,10 +372,10 @@ namespace GulagRunners.Game
             tierChanged?.Invoke((int)item.tier);
 
             bool mine = Wardrobe.Owns(catalogue, owned, item.id);
-            priceChanged?.Invoke(mine ? "OWNED" : item.Cost.ToString("N0"));
-            verbChanged?.Invoke(Wardrobe.Verb(catalogue, owned, worn,
-                                              progress != null ? progress.parts : null,
-                                              item.id));
+            priceChanged?.Invoke(mine ? Loc.T("OWNED") : item.Cost.ToString("N0"));
+            verbChanged?.Invoke(Loc.T(Wardrobe.Verb(catalogue, owned, worn,
+                                                    progress != null ? progress.parts : null,
+                                                    item.id)));
 
             bool canAfford = progress != null && progress.gold >= item.Cost;
             bool already = Wardrobe.IsPieced(item.slot)
@@ -390,6 +390,6 @@ namespace GulagRunners.Game
         const string Hint = "ONE TOUCH TRIES IT ON - NOTHING IS SPENT";
         const string Owned = "SHOWING WHAT YOU OWN";
 
-        void Say(string line) => saidChanged?.Invoke(string.IsNullOrEmpty(line) ? Hint : line);
+        void Say(string line) => saidChanged?.Invoke(Loc.T(string.IsNullOrEmpty(line) ? Hint : line));
     }
 }

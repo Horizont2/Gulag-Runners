@@ -188,7 +188,7 @@ namespace GulagRunners.Game
             bool picked = item.id == shop.picked;
 
             Write(row, "Name", item.shown);
-            Write(row, "Kind", owned ? "OWNED" : item.tier.ToString().ToUpperInvariant());
+            Write(row, "Kind", Loc.T(owned ? "OWNED" : item.tier.ToString().ToUpperInvariant()));
             Write(row, "Price", owned ? "" : item.Cost.ToString("N0"));
 
             Color tier = UiPalette.Ramp()[Mathf.Clamp((int)item.tier + 1, 0, 3)];

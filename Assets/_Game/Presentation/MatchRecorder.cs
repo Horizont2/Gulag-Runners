@@ -133,7 +133,7 @@ namespace GulagRunners.Game
             // disk by the time anybody wonders.
             if (match != null) localPlayer = match.LocalFighter;
 
-            bool won = winner == localPlayer;
+            bool won = winner == Sim.MatchMotor.TeamOf(localPlayer);
             MatchFacts facts = Facts(won);
 
             // Who was actually fought.
@@ -163,8 +163,11 @@ namespace GulagRunners.Game
             {
                 MatchFound found = MatchHandover.Current;
                 opponent.Value = found.OpponentRating;
-                facts.AgainstBot = found.AgainstBot;
-                state = found.AgainstBot ? "training, against a bot" : "against a player";
+                // A friendly -- a friend's room, or two on two -- pays and counts for the
+                // day like any match, and leaves the ladder alone like a bot match.
+                facts.AgainstBot = found.AgainstBot || found.Friendly;
+                state = found.AgainstBot ? "training, against a bot"
+                      : found.Friendly ? "a friendly" : "against a player";
             }
             else
             {

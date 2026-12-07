@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using GulagRunners.Game;
 
 namespace GulagRunners.Meta
 {
@@ -218,7 +219,7 @@ namespace GulagRunners.Meta
 
         /// <summary>The league to show, and how far through it this player is.</summary>
         public string LeagueName => matchesPlayed < 5
-            ? "Training" : Trophies.Name(trophies);
+            ? Loc.T("Training") : Trophies.Name(trophies);
 
         public float LeagueProgress => (float)Trophies.Progress(trophies);
 

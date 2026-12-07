@@ -1,5 +1,7 @@
 using UnityEngine;
 
+using GulagRunners.Game;
+
 namespace GulagRunners.Meta
 {
     /// <summary>
@@ -284,7 +286,7 @@ namespace GulagRunners.Meta
             if (!_liveGaveUp) { Status = _live.Status; return; }
 
             Status = string.IsNullOrEmpty(_liveSaid)
-                ? "" : $"{_liveSaid} · PRACTICE MATCH INSTEAD";
+                ? "" : Loc.F("{0} · PRACTICE MATCH INSTEAD", Loc.T(_liveSaid));
         }
     }
 }

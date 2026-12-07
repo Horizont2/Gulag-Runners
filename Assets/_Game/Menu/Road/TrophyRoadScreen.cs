@@ -94,12 +94,12 @@ namespace GulagRunners.Game
             if (rankFill != null) rankFill.fillAmount = (float)Trophies.Progress(now);
             if (rankProgress != null)
                 rankProgress.text = rank == Rank.Champion
-                    ? "CHAMPION"
+                    ? Loc.T("CHAMPION")
                     : $"{now:N0} / {Trophies.Floors[(int)rank + 1]:N0}";
             if (nextRank != null)
                 nextRank.text = rank == Rank.Champion
-                    ? "THE TOP OF THE YARD"
-                    : $"NEXT: {((Rank)((int)rank + 1)).ToString().ToUpperInvariant()}";
+                    ? Loc.T("THE TOP OF THE YARD")
+                    : Loc.F("NEXT: {0}", Loc.T(((Rank)((int)rank + 1)).ToString()).ToUpperInvariant());
             if (nameplate != null) nameplate.Show(p, catalogue, art);
             if (gold != null) gold.text = p.gold.ToString("N0");
             if (crystals != null) crystals.text = p.crystals.ToString("N0");
@@ -125,7 +125,7 @@ namespace GulagRunners.Game
                 if (floor > 0)
                 {
                     if (v.rankEmblem != null) v.rankEmblem.sprite = art.Get(RewardArt.RankKey((Rank)floor));
-                    if (v.rankName != null) v.rankName.text = ((Rank)floor).ToString().ToUpperInvariant();
+                    if (v.rankName != null) v.rankName.text = Loc.T(((Rank)floor).ToString()).ToUpperInvariant();
                 }
             }
 
@@ -133,7 +133,7 @@ namespace GulagRunners.Game
 
             int waiting = p.RoadWaiting(road);
             if (claimAll != null) claimAll.SetActive(waiting > 1);
-            if (claimAllLabel != null) claimAllLabel.text = $"CLAIM ALL ({waiting})";
+            if (claimAllLabel != null) claimAllLabel.text = Loc.F("CLAIM ALL ({0})", waiting);
         }
 
         void Draw(RewardCardView card, int i, Lane lane, RoadTier t, int best, PlayerProgress p)
@@ -171,7 +171,7 @@ namespace GulagRunners.Game
                 progressFill.sizeDelta = new Vector2(Mathf.Max(0f, x - lineStartX), progressFill.sizeDelta.y);
             if (youMarker != null)
                 youMarker.anchoredPosition = new Vector2(x, youMarker.anchoredPosition.y);
-            if (youText != null && P != null) youText.text = "BEST " + P.bestTrophies.ToString("N0");
+            if (youText != null && P != null) youText.text = Loc.F("BEST {0:N0}", P.bestTrophies);
         }
 
         void ScrollToReached()
@@ -197,19 +197,19 @@ namespace GulagRunners.Game
                     RoadReward r = TrophyRoad.Of(road.At(card.tier), card.lane);
                     if (p.ClaimRoad(road, catalogue, card.tier, card.lane) == Claim.Claimed)
                     {
-                        Say(r != null && r.kind == RewardKind.Gold ? $"+{r.amount:N0} GOLD"
-                            : r != null && r.kind == RewardKind.Crystals ? $"+{r.amount:N0} CRYSTALS"
-                            : r != null && r.kind == RewardKind.Crate ? "OPENING " + RewardArt.Look(r, catalogue, art).name
-                            : "NEW: " + RewardArt.Look(r, catalogue, art).name);
+                        Say(r != null && r.kind == RewardKind.Gold ? Loc.F("+{0:N0} GOLD", r.amount)
+                            : r != null && r.kind == RewardKind.Crystals ? Loc.F("+{0:N0} CRYSTALS", r.amount)
+                            : r != null && r.kind == RewardKind.Crate ? Loc.F("OPENING {0}", RewardArt.Look(r, catalogue, art).name)
+                            : Loc.F("NEW: {0}", RewardArt.Look(r, catalogue, art).name));
                         StartCoroutine(Pop(card.transform));
                         if (reveal != null) reveal.Show(p.lastDraws);
                     }
                     break;
                 case RewardCardView.State.NeedsPremium:
-                    Say("UNLOCK THE PREMIUM ROAD FIRST");
+                    Say(Loc.T("UNLOCK THE PREMIUM ROAD FIRST"));
                     break;
                 case RewardCardView.State.NotReached:
-                    Say($"REACH {road.At(card.tier).trophies:N0} TROPHIES");
+                    Say(Loc.F("REACH {0:N0} TROPHIES", road.At(card.tier).trophies));
                     break;
             }
             Refresh();
@@ -220,7 +220,7 @@ namespace GulagRunners.Game
             PlayerProgress p = P;
             if (p == null) return;
             int n = p.ClaimAllRoad(road, catalogue);
-            if (n > 0) Say($"{n} REWARDS CLAIMED");
+            if (n > 0) Say(Loc.F("{0} REWARDS CLAIMED", n));
             if (reveal != null) reveal.Show(p.lastDraws);
             Refresh();
         }
@@ -231,8 +231,8 @@ namespace GulagRunners.Game
             if (p == null) return;
             switch (p.UnlockRoadPremium(road))
             {
-                case Claim.Unlocked: Say("PREMIUM ROAD UNLOCKED"); break;
-                case Claim.NotEnoughCrystals: Say($"NEEDS {road.premiumCrystals:N0} CRYSTALS"); break;
+                case Claim.Unlocked: Say(Loc.T("PREMIUM ROAD UNLOCKED")); break;
+                case Claim.NotEnoughCrystals: Say(Loc.F("NEEDS {0:N0} CRYSTALS", road.premiumCrystals)); break;
             }
             Refresh();
         }

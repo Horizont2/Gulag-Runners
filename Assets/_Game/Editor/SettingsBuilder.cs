@@ -50,7 +50,7 @@ namespace GulagRunners.GameEditor
             // ---- language
             Header(left, "Language", "icon.scroll", 356);
             Label(left, "Interface", 438);
-            screen.language = Segments(left, 438, new[] { "English", "Українська" }, screen.SetLanguage);
+            screen.language = Stepper(left, 438, screen.StepLanguage, out screen.languageName);
 
             // ---- credits
             Header(left, "Credits", "icon.banner", 540);
@@ -132,6 +132,31 @@ namespace GulagRunners.GameEditor
                 c.labels[i] = t;
             }
             return c;
+        }
+
+        /// <summary>Arrows either side of a readout: one tap per language, round the list.</summary>
+        static SettingsScreen.Choice Stepper(RectTransform panel, float y, UnityEngine.Events.UnityAction<int> step,
+                                             out TMP_Text readout)
+        {
+            const float right = 40f, h = 64f, gap = 8f, arrow = 72f, plate = 300f;
+            float x = PanelW - right - arrow * 2f - plate - gap * 2f;
+            Button back = IconBtn("Previous", panel, A, "btn.secondary", "glyph.arrow-left", C("text"), 30);
+            At((RectTransform)back.transform, x, y, arrow, h);
+            Wire(back, step, -1);
+            Image middle = Img("Language", panel, S("seg.on"));
+            At(middle.rectTransform, x + arrow + gap, y, plate, h);
+            // Each language in its own name and its own letters, never translated.
+            readout = Txt("Name", middle.transform, "English", A.display, 26, C("amberInk"),
+                          TextAlignmentOptions.Center, false);
+            Fill(readout.rectTransform, 8, 0, 8, 4);
+            Button next = IconBtn("Next", panel, A, "btn.secondary", "glyph.arrow-right", C("text"), 30);
+            At((RectTransform)next.transform, x + arrow + plate + gap * 2f, y, arrow, h);
+            Wire(next, step, 1);
+            return new SettingsScreen.Choice
+            {
+                plates = new[] { (Image)back.targetGraphic, (Image)next.targetGraphic },
+                labels = new TMP_Text[0],
+            };
         }
 
         static Slider SliderRow(RectTransform panel, float y, float min, float max, out TMP_Text value)

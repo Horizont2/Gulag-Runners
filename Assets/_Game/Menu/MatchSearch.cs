@@ -6,17 +6,25 @@ using GulagRunners.Net;
 namespace GulagRunners.Game
 {
     /// <summary>
-    /// Something that knows whether the other runner has finished loading.
-    ///
-    /// There is no net layer yet, and this is the shape of the hole where one goes. The
-    /// alternative was to invent a wait -- spin for a plausible second and call it the
-    /// opponent -- which is the same lie as a progress bar that is not measuring anything,
-    /// and it would have to be found and removed the day a real one arrives.
+    /// Something that knows whether the other runners have finished loading: the relay to
+    /// one opponent, or to a whole squad.
     /// </summary>
     public interface IMatchGate
     {
         /// <summary>True once the other side says it is in.</summary>
         bool OpponentReady { get; }
+
+        /// <summary>Why the match cannot happen, in capitals; empty while it still can.</summary>
+        string Broken { get; }
+
+        /// <summary>Seconds before whichever deadline is running gives up.</summary>
+        float SecondsLeft { get; }
+
+        /// <summary>This device's arena is up.</summary>
+        void WeHaveLoaded();
+
+        /// <summary>The search is over without a match: close whatever was opened.</summary>
+        void Drop();
     }
 
     /// <summary>
@@ -62,6 +70,9 @@ namespace GulagRunners.Game
                  "player deciding the game is dead. That floor stays under every real " +
                  "pool that is ever put here.")]
         public MonoBehaviour queueSource;
+
+        [Tooltip("The relay for two on two. Found on this object when empty.")]
+        public SquadGate squadGate;
 
         [Tooltip("Optional. The stills behind it all.")]
         public MenuBackdrop backdrop;
@@ -178,6 +189,11 @@ namespace GulagRunners.Game
         public float elapsed;
 
         IMatchGate _gate;
+        IMatchGate _squadGate;
+        IMatchQueue _special;
+
+        /// <summary>The gate for this pairing: the squad's for two on two, else the one-on-one relay.</summary>
+        IMatchGate Gate => _opponent.IsSquad && _squadGate != null ? _squadGate : _gate;
         IMatchQueue _queue;
 
         /// <summary>
@@ -205,7 +221,7 @@ namespace GulagRunners.Game
         float _stillHeld;
 
         /// <summary>No gate wired means nobody to wait for, and that is not a stub.</summary>
-        bool OpponentReady => _gate == null || _gate.OpponentReady;
+        bool OpponentReady => Gate == null || Gate.OpponentReady;
 
         void Awake()
         {
@@ -237,14 +253,31 @@ namespace GulagRunners.Game
             _pool = new MatchPool(live, rules);
             _queue = _pool;
 
+            if (squadGate == null) squadGate = GetComponent<SquadGate>();
+            _squadGate = squadGate;
+
             shownChanged?.Invoke(false);
         }
 
         /// <summary>Wire PLAY to this instead of to MenuDirector.Play.</summary>
+        /// <summary>
+        /// One search through a queue other than the ranked pool: a friend's room, or two
+        /// on two. The next plain Begin goes back to the pool.
+        /// </summary>
+        public void BeginWith(IMatchQueue queue)
+        {
+            if (_running || queue == null) return;
+            _special = queue;
+            _queue = queue;
+            Begin();
+        }
+
         public void Begin()
         {
             if (_running) return;
 
+            if (_special == null) _queue = _pool;
+            _special = null;
             _running = true;
 
             // Whoever the last search found is not in this one. A pairing left behind by
@@ -287,8 +320,11 @@ namespace GulagRunners.Game
             // UgsQueue.Cancel has just left, and parks the result in the statics it hands to
             // whatever loads an arena next. Drop cancels the task, closes the wire and
             // clears those statics, which is all four problems.
-            if (_gate is OnlineMatch online) online.Drop();
+            if (_gate != null) _gate.Drop();
             else if (OnlineMatch.Live != null) OnlineMatch.Live.Drop();
+            if (_squadGate != null) _squadGate.Drop();
+            _special = null;
+            _queue = _pool;
 
             // The cross puts the load back (Rewind, below) and the pairing goes back with
             // it. Nothing is waiting this early as the code stands -- the handover is made
@@ -329,7 +365,7 @@ namespace GulagRunners.Game
             // giving up and the practice opponent coming due -- up to twenty-five seconds in
             // which the league-and-seconds line is technically true and says nothing about
             // the only thing that has happened.
-            string said = _pool != null ? _pool.Status : "";
+            string said = _queue != null ? _queue.Status : "";
             Say(string.IsNullOrEmpty(said)
                     ? Matchmaker.Detail(rules, rating, elapsed, played) : said);
             Fill(Matchmaker.Cast(rules, elapsed));
@@ -346,7 +382,7 @@ namespace GulagRunners.Game
             // to nobody.
             if (_queue.State == QueueState.Failed)
             {
-                Say(string.IsNullOrEmpty(_queue.Status) ? "NO CONNECTION" : _queue.Status);
+                Say(string.IsNullOrEmpty(_queue.Status) ? Loc.T("NO CONNECTION") : _queue.Status);
                 return;
             }
 
@@ -355,7 +391,7 @@ namespace GulagRunners.Game
             _held = 0f;
             Enter(SearchPhase.Found);
             Say(string.IsNullOrEmpty(_opponent.OpponentName)
-                ? "OPPONENT FOUND" : _opponent.OpponentName);
+                ? Loc.T("OPPONENT FOUND") : _opponent.OpponentName);
             Fill(1f);
 
             // The arena is dealt from the pairing's own number, before either device
@@ -373,7 +409,9 @@ namespace GulagRunners.Game
                 Debug.LogWarning("MatchSearch found no MenuDirector, so the arena seed goes "
                                  + "nowhere and every match will be dealt the same map.");
 
-            Paired?.Invoke(_opponent.AgainstBot);
+            // Two on two opens its own relay, to every seat; the one-on-one gate stays shut.
+            if (_opponent.IsSquad) { if (squadGate != null) squadGate.Begin(_opponent); }
+            else Paired?.Invoke(_opponent.AgainstBot);
         }
 
         void Found()
@@ -405,7 +443,7 @@ namespace GulagRunners.Game
         {
             if (director == null) { Enter(SearchPhase.Starting); Done(); return; }
 
-            Say(director.state);
+            Say(Loc.F("LOADING {0}", Loc.T(director.SceneShown ?? "").ToUpperInvariant()));
             Fill(director.LoadProgress);
 
             if (!director.ReadyToHandOver) return;
@@ -414,7 +452,7 @@ namespace GulagRunners.Game
             // is waiting on exactly this, and until it was sent the gate opened on "the
             // relay is up" -- which is true well before either arena has finished
             // loading, and is what let one phone start the match alone.
-            if (_gate is OnlineMatch online) online.WeHaveLoaded();
+            if (Gate != null) Gate.WeHaveLoaded();
 
             if (Failed()) return;
 
@@ -450,7 +488,7 @@ namespace GulagRunners.Game
         /// </summary>
         bool Failed()
         {
-            string broken = _gate is OnlineMatch online ? online.Broken : "";
+            string broken = Gate != null ? Gate.Broken : "";
             if (string.IsNullOrEmpty(broken)) return false;
 
             Fill(1f);
@@ -472,18 +510,18 @@ namespace GulagRunners.Game
             }
 
             string who = string.IsNullOrEmpty(_opponent.OpponentName)
-                ? "THE OTHER RUNNER" : _opponent.OpponentName.ToUpperInvariant();
+                ? Loc.T("THE OTHER RUNNER") : _opponent.OpponentName.ToUpperInvariant();
 
             // Whichever deadline is actually in force -- the relay opening, or the other
             // phone saying its arena is up. This used to read readyTimeout only, which has
             // not started yet while the relay is still being opened: the count sat on zero
             // for however long the handshake took, which was up to a minute and read as a
             // hang. OnlineMatch.SecondsLeft has the account.
-            float left = _gate is OnlineMatch online ? online.SecondsLeft : 0f;
+            float left = Gate != null ? Gate.SecondsLeft : 0f;
 
             Say(left > 0f
-                ? string.Format(waitingForThem, who, Mathf.CeilToInt(left))
-                : string.Format(waitingForThem, who, 0).Split('…')[0].TrimEnd());
+                ? Loc.F(waitingForThem, who, Mathf.CeilToInt(left))
+                : Loc.F(waitingForThem, who, 0).Split('…')[0].TrimEnd());
         }
 
         void Done()
@@ -512,7 +550,7 @@ namespace GulagRunners.Game
             // Walked rather than rolled: a random pick repeats, and a repeat on a screen
             // somebody sees twenty times a session reads as the game being broken.
             _tip = (_tip + 1) % tips.Length;
-            tipChanged?.Invoke(tips[_tip]);
+            tipChanged?.Invoke(Loc.T(tips[_tip]));
         }
 
         void Backdrops()
@@ -529,10 +567,12 @@ namespace GulagRunners.Game
         void Enter(SearchPhase next)
         {
             phase = next;
-            phaseChanged?.Invoke(Label(next));
+            phaseChanged?.Invoke(Loc.T(Label(next)));
         }
 
-        void Say(string detail) => detailChanged?.Invoke(detail);
+        // Through the table: a line that is a key reads in the player's language, and one
+        // already put together from keys (or a name) passes through as it is.
+        void Say(string detail) => detailChanged?.Invoke(Loc.T(detail));
         void Fill(float share) => barFilled?.Invoke(Mathf.Clamp01(share));
 
         static string Label(SearchPhase p) => p switch

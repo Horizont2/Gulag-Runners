@@ -157,7 +157,10 @@ namespace GulagRunners.Game
         // ------------------------------------------------------------------ the buttons
 
         /// <summary>PLAY. Opens the gate and leaves.</summary>
-        public void Play()
+        public void Play() => PlayWith(null);
+
+        /// <summary>PLAY through a particular queue: a friend's room, or two on two. Null is the ranked pool.</summary>
+        public void PlayWith(GulagRunners.Meta.IMatchQueue queue)
         {
             CloseAll();
 
@@ -185,7 +188,8 @@ namespace GulagRunners.Game
                     search.shownChanged.RemoveListener(Searching);
                     search.shownChanged.AddListener(Searching);
                 }
-                search.Begin();
+                if (queue != null) search.BeginWith(queue);
+                else search.Begin();
                 return;
             }
 

@@ -1,5 +1,7 @@
 using System;
 
+using GulagRunners.Game;
+
 namespace GulagRunners.Meta
 {
     /// <summary>The six docs/09 names, lowest first.</summary>
@@ -79,8 +81,8 @@ namespace GulagRunners.Meta
         public static string Name(double rating)
         {
             League league = LeagueOf(rating);
-            if (league == League.Runner) return "Runner";
-            return $"{league} {Roman(DivisionOf(rating))}";
+            if (league == League.Runner) return Loc.T("Runner");
+            return $"{Loc.T(league.ToString())} {Roman(DivisionOf(rating))}";
         }
 
         /// <summary>

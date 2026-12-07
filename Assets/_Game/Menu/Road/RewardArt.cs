@@ -38,7 +38,7 @@ namespace GulagRunners.Game
             if (r.kind == RewardKind.Crystals)
             {
                 look.icon = art.Get("icon.crystals");
-                look.name = "CRYSTALS";
+                look.name = Loc.T("CRYSTALS");
                 look.amount = "×" + r.amount.ToString("N0");
                 look.rarity = 2;
                 return look;
@@ -50,7 +50,8 @@ namespace GulagRunners.Game
                 look.icon = art.Get("icon." + r.cosmetic);
                 if (look.icon == null) look.icon = art.Get("icon.chest");
                 string id = r.cosmetic ?? "";
-                look.name = id.Contains("strongbox") ? "STRONGBOX" : id.Substring(id.LastIndexOf('.') + 1).ToUpperInvariant() + " CRATE";
+                look.name = id.Contains("strongbox") ? Loc.T("STRONGBOX")
+                    : Loc.F("{0} CRATE", Loc.T(id.Substring(id.LastIndexOf('.') + 1).ToUpperInvariant()));
                 look.amount = r.amount > 1 ? "×" + r.amount : "";
                 look.rarity = id.Contains("strongbox") ? 2 : id.Contains("contraband") ? 1 : 0;
                 return look;
@@ -59,7 +60,7 @@ namespace GulagRunners.Game
             if (r.kind == RewardKind.Gold)
             {
                 look.icon = art.Get(r.amount >= 500 ? "icon.pouch" : "icon.coins");
-                look.name = "GOLD";
+                look.name = Loc.T("GOLD");
                 look.amount = "×" + r.amount.ToString("N0");
                 return look;
             }
@@ -108,12 +109,12 @@ namespace GulagRunners.Game
                         case PlatePart.Title:
                             look.bigText = item.shown;
                             look.bigTextColour = art.Colour("amber", Color.white);
-                            look.name = "TITLE";
+                            look.name = Loc.T("TITLE");
                             break;
                         case PlatePart.Ink:
                             look.bigText = "Aa";
                             look.bigTextColour = item.Tints ? (Color)item.tint : Color.white;
-                            look.name = item.shown + " INK";
+                            look.name = Loc.F("{0} INK", item.shown);
                             break;
                         default:
                             look.icon = art.Get(BadgeIcon(item.id));

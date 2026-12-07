@@ -116,7 +116,7 @@ namespace GulagRunners.Game
             {
                 _said = true;
                 _hold = 0f;
-                Write(Shorten(link.Desync), refused);
+                Write(Loc.T(Shorten(link.Desync)), refused);
                 return;
             }
             if (_said) return;
@@ -130,7 +130,7 @@ namespace GulagRunners.Game
         public void Rematch()
         {
             _hold = holdSeconds;
-            Write(rematchLine, settled);
+            Write(Loc.T(rematchLine), settled);
         }
 
         /// <summary>

@@ -37,7 +37,9 @@ namespace Unity.Services.Authentication
         public static AuthenticationService Instance { get; } = new AuthenticationService();
         public bool IsSignedIn { get; set; }
         public string PlayerId { get; set; }
+        public string PlayerName { get; set; }
         public Task SignInAnonymouslyAsync() => Task.CompletedTask;
+        public Task<string> UpdatePlayerNameAsync(string name) => Task.FromResult(name);
     }
 }
 
@@ -64,6 +66,9 @@ namespace Unity.Services.Multiplayer
         IReadOnlyPlayer CurrentPlayer { get; }
         IReadOnlyList<IReadOnlyPlayer> Players { get; }
         IReadOnlyDictionary<string, SessionProperty> Properties { get; }
+        bool IsHost { get; }
+        int PlayerCount { get; }
+        int AvailableSlots { get; }
         IHostSession AsHost();
         Task RefreshAsync();
         Task LeaveAsync();
@@ -78,7 +83,13 @@ namespace Unity.Services.Multiplayer
     public class SessionOptions
     {
         public int MaxPlayers { get; set; }
+        public Dictionary<string, PlayerProperty> PlayerProperties { get; set; }
         public SessionOptions WithRelayNetwork() => this;
+    }
+
+    public class JoinSessionOptions
+    {
+        public Dictionary<string, PlayerProperty> PlayerProperties { get; set; }
     }
 
     public class MultiplayerService
@@ -88,6 +99,12 @@ namespace Unity.Services.Multiplayer
         public Task<ISession> MatchmakeSessionAsync(MatchmakerOptions ticket,
                                                     SessionOptions session,
                                                     CancellationToken stop = default)
+            => Task.FromResult<ISession>(null);
+
+        public Task<IHostSession> CreateSessionAsync(SessionOptions options)
+            => Task.FromResult<IHostSession>(null);
+
+        public Task<ISession> JoinSessionByCodeAsync(string code, JoinSessionOptions options = null)
             => Task.FromResult<ISession>(null);
     }
 }
@@ -195,7 +212,7 @@ namespace Unity.Services.Multiplayer
         public string Value { get; set; }
     }
 
-    public interface IHostSession
+    public interface IHostSession : ISession
     {
         void SetProperty(string key, SessionProperty property);
         Task SavePropertiesAsync();

@@ -55,6 +55,26 @@ namespace GulagRunners.Meta
         /// against a bot or an opponent who said nothing: the arena dresses those itself.
         /// </summary>
         public string OpponentLook;
+
+        /// <summary>
+        /// Played for the fun of it: a friend's room, or two on two. Paid and counted for the
+        /// day like any match; the ladder is left alone.
+        /// </summary>
+        public bool Friendly;
+
+        /// <summary>Fighters in the arena: 2, or 4 for two on two. 0 reads as 2.</summary>
+        public int Seats;
+
+        /// <summary>Two on two: who sits in each seat, by fighter. Empty for a one-on-one.</summary>
+        public string[] SeatNames;
+
+        /// <summary>Two on two: what each seat wears, encoded as <see cref="Looks.Encode"/> writes it.</summary>
+        public string[] SeatLooks;
+
+        /// <summary>Two on two: the seats nobody took, played by the computer on every device.</summary>
+        public bool[] SeatBots;
+
+        public bool IsSquad => Seats > 2;
     }
 
     /// <summary>

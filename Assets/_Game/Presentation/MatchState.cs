@@ -72,14 +72,14 @@ namespace GulagRunners.Game
         MatchSimState _match = MatchSimState.Fresh();
         readonly int[] _wins = new int[2];
         PlayerSimState[] _scratch = System.Array.Empty<PlayerSimState>();
-        readonly PlayerSimState[] _stepStates = new PlayerSimState[2];
+        PlayerSimState[] _stepStates = new PlayerSimState[2];
         PlayerController _tickOwner;
         bool _warnedNoFighters;
         uint _rollingSeed = 0x5EED1234u;
 
-        readonly int[] _pryingAt = { -1, -1 };
-        readonly int[] _pryingFor = new int[2];
-        readonly bool[] _warnedStall = new bool[2];
+        readonly int[] _pryingAt = { -1, -1, -1, -1 };
+        readonly int[] _pryingFor = new int[4];
+        readonly bool[] _warnedStall = new bool[4];
 
         public event System.Action<MatchPhase> PhaseBegan;
         public event System.Action<int> Ended;
@@ -124,8 +124,15 @@ namespace GulagRunners.Game
             return 0;
         }
 
-        public int Wins(int player) =>
-            player >= 0 && player < _wins.Length ? _wins[player] : 0;
+        /// <summary>Rounds won by a side: 0 is fighter one's, 1 fighter two's.</summary>
+        public int Wins(int side) =>
+            side >= 0 && side < _wins.Length ? _wins[side] : 0;
+
+        /// <summary>The side this device's fighter is on.</summary>
+        public int LocalSide => MatchMotor.TeamOf(LocalFighter);
+
+        /// <summary>More than one fighter a side.</summary>
+        public bool Squads => fighters.Count > 2;
 
         public int RoundsInSeries => Mathf.Max(1, roundsToWin) * 2 - 1;
 
@@ -136,9 +143,11 @@ namespace GulagRunners.Game
             _wins[0] >= Mathf.Max(1, roundsToWin) ? 0 :
             _wins[1] >= Mathf.Max(1, roundsToWin) ? 1 : -1;
 
+        /// <summary>A side gives the series up: the side the fighter given is on.</summary>
         public void Concede(int loser)
         {
-            if (loser < 0 || loser > 1) return;
+            if (loser < 0) return;
+            loser = MatchMotor.TeamOf(loser);
             if (SeriesOver) return;
 
             int winner = 1 - loser;
@@ -388,8 +397,9 @@ namespace GulagRunners.Game
             _warnedNoFighters = false;
 
             GateDef[] gates = world != null ? world.Gates : null;
-            _stepStates[0] = fighters[0].State;
-            _stepStates[1] = fighters[1].State;
+            if (_stepStates.Length != fighters.Count) _stepStates = new PlayerSimState[fighters.Count];
+            for (int i = 0; i < fighters.Count; i++)
+                _stepStates[i] = fighters[i] != null ? fighters[i].State : default;
             MatchConfig rules = MatchRules;
             MatchMotor.Step(ref _match, in rules, _stepStates, gates);
 
@@ -405,8 +415,8 @@ namespace GulagRunners.Game
             if (_match.GatesJustShut != 0)
             {
                 GateMotor.Shove(_stepStates, gates, _match.GatesJustShut, fighters[0].Config);
-                fighters[0].OverwriteState(in _stepStates[0]);
-                fighters[1].OverwriteState(in _stepStates[1]);
+                for (int i = 0; i < fighters.Count; i++)
+                    if (fighters[i] != null) fighters[i].OverwriteState(in _stepStates[i]);
 
                 if (logMatch)
                     Debug.Log($"{name}: gate(s) shut — mask {_match.GatesShut:x}", this);
@@ -451,14 +461,36 @@ namespace GulagRunners.Game
             for (int i = 0; i < fighters.Count; i++) fighters[i].OverwriteState(in _scratch[i]);
         }
 
+        /// <summary>
+        /// The living fighter on the other side nearest to this one -- in a one-on-one,
+        /// simply the other fighter. Read inside the tick, so it is decided from sim state
+        /// alone and ties go to the lower index: every device picks the same foe.
+        /// </summary>
         public PlayerController Opponent(PlayerController mine)
         {
+            int me = fighters.IndexOf(mine);
+            PlayerController best = null;
+            long bestDistance = long.MaxValue;
             for (int i = 0; i < fighters.Count; i++)
             {
                 PlayerController p = fighters[i];
-                if (p != null && p != mine && !p.State.Dead) return p;
+                if (p == null || p == mine || p.State.Dead) continue;
+                if (me >= 0 && MatchMotor.SameSide(me, i)) continue;
+                if (mine == null) return p;
+                long dx = (long)p.State.Position.X.Raw - mine.State.Position.X.Raw;
+                long dy = (long)p.State.Position.Y.Raw - mine.State.Position.Y.Raw;
+                long d = (dx < 0 ? -dx : dx) + (dy < 0 ? -dy : dy);
+                if (d < bestDistance) { bestDistance = d; best = p; }
             }
-            return null;
+            return best;
+        }
+
+        /// <summary>The fighters on one side, living or not.</summary>
+        public void Side(int side, System.Collections.Generic.List<PlayerController> into)
+        {
+            into.Clear();
+            for (int i = side; i < fighters.Count; i += 2)
+                if (fighters[i] != null) into.Add(fighters[i]);
         }
 
         [ContextMenu("Reset fighters")]

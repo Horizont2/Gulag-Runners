@@ -1,3 +1,5 @@
+using GulagRunners.Game;
+
 namespace GulagRunners.Meta
 {
     /// <summary>
@@ -214,9 +216,9 @@ namespace GulagRunners.Meta
         /// </summary>
         public static string Title(DailyTask task) => task switch
         {
-            DailyTask.PickFiveLocks => $"PICK {PicksNeeded} LOCKS",
-            DailyTask.WinWithoutT3 => $"WIN WITHOUT A T{TopTier}",
-            DailyTask.KillWithHazard => "KILL WITH THE GAS",
+            DailyTask.PickFiveLocks => Loc.F("PICK {0} LOCKS", PicksNeeded),
+            DailyTask.WinWithoutT3 => Loc.F("WIN WITHOUT A T{0}", TopTier),
+            DailyTask.KillWithHazard => Loc.T("KILL WITH THE GAS"),
             _ => "",
         };
 
@@ -230,8 +232,8 @@ namespace GulagRunners.Meta
         /// </summary>
         public static string Progress(DailyTask task, PlayerProgress p)
         {
-            if (Done(task, p)) return "done";
-            if (task != DailyTask.PickFiveLocks) return "not yet";
+            if (Done(task, p)) return Loc.T("done");
+            if (task != DailyTask.PickFiveLocks) return Loc.T("not yet");
 
             int picks = p != null ? p.picksToday : 0;
             if (picks < 0) picks = 0;

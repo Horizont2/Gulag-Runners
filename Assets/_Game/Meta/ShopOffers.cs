@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using GulagRunners.Game;
 
 namespace GulagRunners.Meta
 {
@@ -29,7 +30,7 @@ namespace GulagRunners.Meta
             [Tooltip("This many crates in a row with nothing better than common, and the next is rare at least. 0: off.")]
             public int pity = 10;
 
-            public string Odds => $"{common}% COMMON  ·  {rare}% RARE  ·  {legendary}% LEGENDARY";
+            public string Odds => Loc.F("{0}% COMMON  ·  {1}% RARE  ·  {2}% LEGENDARY", common, rare, legendary);
         }
 
         [Serializable]

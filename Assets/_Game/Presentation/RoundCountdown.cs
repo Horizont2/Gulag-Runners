@@ -163,7 +163,7 @@ namespace GulagRunners.Game
                 float t = _goTimer / Mathf.Max(0.0001f, goSeconds);
                 if (t >= 1f) { _goTimer = -1f; label.text = string.Empty; return; }
 
-                label.text = goWord;
+                label.text = Loc.T(goWord);
                 label.color = Tint(goColour, 1f - t * t);
                 Size(Beat(t));
                 return;

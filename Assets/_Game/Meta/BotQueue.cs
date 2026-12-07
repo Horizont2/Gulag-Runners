@@ -1,5 +1,7 @@
 using UnityEngine;
 
+using GulagRunners.Game;
+
 namespace GulagRunners.Meta
 {
     /// <summary>
@@ -68,7 +70,7 @@ namespace GulagRunners.Meta
                 // way: fighter one has the controls and fighter two has the brain.
                 LocalPlayer = 0,
                 Seed = _seed,
-                OpponentName = placing ? "TRAINING OPPONENT" : "A BOT, WHILE THE QUEUE IS THIN",
+                OpponentName = Loc.T(placing ? "TRAINING OPPONENT" : "A BOT, WHILE THE QUEUE IS THIN"),
 
                 // Scored against a middling, settled player rather than against yourself:
                 // a ladder that marks your own homework swings wildly on a bot that was

@@ -47,7 +47,7 @@ namespace GulagRunners.Game
             Color tone = RewardArt.RarityColour(Mathf.Max(0, look.rarity), art);
             stripe.color = tone;
             rarity.color = tone;
-            string tier = ((GulagRunners.Meta.Tier)Mathf.Max(0, look.rarity)).ToString().ToUpperInvariant();
+            string tier = Loc.T(((GulagRunners.Meta.Tier)Mathf.Max(0, look.rarity)).ToString().ToUpperInvariant());
             rarity.text = string.IsNullOrEmpty(look.kindShort) ? tier : tier + " · " + look.kindShort;
 
             selected.enabled = picked;
@@ -55,7 +55,7 @@ namespace GulagRunners.Game
             price.text = cost.ToString("N0");
             price.color = affordable ? art.Colour("text", Color.white) : art.Colour("danger", Color.red);
             ownedTag.SetActive(owned);
-            ownedText.text = worn ? "WORN" : "OWNED";
+            ownedText.text = Loc.T(worn ? "WORN" : "OWNED");
         }
 
         public void Press()

@@ -93,7 +93,7 @@ namespace GulagRunners.Game
         IEnumerator Sequence(int winner)
         {
             _skip = false;
-            int me = match != null ? match.LocalFighter : 0;
+            int me = match != null ? match.LocalSide : 0;
             bool won = winner == me, draw = winner < 0 || winner > 1;
             PlayerProgress p = P;
             bool ranked = p != null && p.lastWasRanked;
@@ -194,9 +194,9 @@ namespace GulagRunners.Game
             stamp.sprite = art.Get(draw ? "stamp.draw" : won ? "stamp.victory" : "stamp.defeat");
             stamp.gameObject.SetActive(false);
 
-            string mine = P != null ? P.playerName : "YOU";
+            string mine = P != null ? P.playerName : Loc.T("YOU");
             string theirs = MatchHandover.Current.OpponentName;
-            youName.text = (mine ?? "YOU").ToUpperInvariant();
+            youName.text = (mine ?? Loc.T("YOU")).ToUpperInvariant();
             themName.text = string.IsNullOrEmpty(theirs) ? "RUNNER" : theirs.ToUpperInvariant();
             score.text = $"{(match != null ? match.Wins(me) : 0)}  —  {(match != null ? match.Wins(1 - me) : 0)}";
             score.rectTransform.localScale = Vector3.zero;
@@ -207,7 +207,7 @@ namespace GulagRunners.Game
 
             Hidden(trophyBlock);
             ShowTrophies(before);
-            delta.text = !ranked ? "TRAINING" : change > 0 ? "+" + change : change < 0 ? "−" + (-change) : "±0";
+            delta.text = !ranked ? Loc.T(MatchHandover.Current.Friendly ? "FRIENDLY" : "TRAINING") : change > 0 ? "+" + change : change < 0 ? "−" + (-change) : "±0";
             delta.color = !ranked || change == 0 ? art.Colour("muted", Color.grey)
                         // Brass, not green: the arena keeps green for the poison and nothing else.
                         : change > 0 ? art.Colour("brass", Color.yellow) : art.Colour("danger", Color.red);
@@ -220,12 +220,12 @@ namespace GulagRunners.Game
             {
                 int value = Amount(i, pay);
                 rows[i].gameObject.SetActive(value > 0);
-                rowLabel[i].text = labels[i];
+                rowLabel[i].text = Loc.T(labels[i]);
                 rowAmount[i].text = "+0";
                 Hidden(rows[i]);
             }
             total.text = "0";
-            if (contracts != null && P != null) contracts.text = $"CONTRACTS {P.dailiesDone}/{Purse.DailiesPerDay}";
+            if (contracts != null && P != null) contracts.text = Loc.F("CONTRACTS {0}/{1}", P.dailiesDone, Purse.DailiesPerDay);
 
             int waiting = P != null && road != null ? P.RoadWaiting(road) : 0;
             if (roadNudge != null)
@@ -233,8 +233,8 @@ namespace GulagRunners.Game
                 roadNudge.SetActive(waiting > 0);
                 roadNudge.transform.localScale = Vector3.zero;
                 if (roadText != null)
-                    roadText.text = waiting == 1 ? "A REWARD IS WAITING ON THE TROPHY ROAD"
-                                                 : $"{waiting} REWARDS ARE WAITING ON THE TROPHY ROAD";
+                    roadText.text = waiting == 1 ? Loc.T("A REWARD IS WAITING ON THE TROPHY ROAD")
+                                                 : Loc.F("{0} REWARDS ARE WAITING ON THE TROPHY ROAD", waiting);
             }
 
             if (_buttonsHome == 0f) _buttonsHome = buttons.anchoredPosition.y;
@@ -261,8 +261,9 @@ namespace GulagRunners.Game
             if (s != null) rank.sprite = s;
             if (rankFill != null) rankFill.anchorMax = new Vector2(Mathf.Clamp01((float)Trophies.Progress(value)), 1f);
             if (toNext != null)
-                toNext.text = r == Rank.Champion ? "THE TOP OF THE YARD"
-                    : $"{Trophies.ToNextRank(value):N0} TO {((Rank)((int)r + 1)).ToString().ToUpperInvariant()}";
+                toNext.text = r == Rank.Champion ? Loc.T("THE TOP OF THE YARD")
+                    : Loc.F("{0:N0} TO {1}", Trophies.ToNextRank(value),
+                            Loc.T(((Rank)((int)r + 1)).ToString()).ToUpperInvariant());
         }
 
         void Mark(Image pip, bool mine)

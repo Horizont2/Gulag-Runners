@@ -124,7 +124,7 @@ namespace GulagRunners.Game
             {
                 _clockAt = Time.unscaledTime + 1f;
                 int s = Commerce.SecondsToNewDeals();
-                dealsClock.text = $"NEW DEALS IN {s / 3600:00}:{s / 60 % 60:00}:{s % 60:00}";
+                dealsClock.text = Loc.F("NEW DEALS IN {0}", $"{s / 3600:00}:{s / 60 % 60:00}:{s % 60:00}");
                 if (s <= 1) Refresh();
             }
         }
@@ -181,19 +181,19 @@ namespace GulagRunners.Game
             Cosmetic item = cat.Find(today[index]);
             if (item == null) return;
             if (shop != null) shop.Pick(item.id);
-            if (Wardrobe.Owns(cat, p.owned, item.id)) { Notice("ALREADY YOURS"); _armed = -1; Refresh(); return; }
+            if (Wardrobe.Owns(cat, p.owned, item.id)) { Notice(Loc.T("ALREADY YOURS")); _armed = -1; Refresh(); return; }
 
             int price = Commerce.DealPrice(item, index == 0, sales);
             if (_armed != index)
             {
                 _armed = index;
-                Notice($"TAP AGAIN TO BUY {item.shown} FOR {price:N0} GOLD");
+                Notice(Loc.F("TAP AGAIN TO BUY {0} FOR {1:N0} GOLD", item.shown, price));
                 Refresh();
                 return;
             }
             _armed = -1;
             Sale s = p.BuyDeal(cat, sales, index, PlayerProgress.Today);
-            Notice(s == Sale.Bought ? "BOUGHT: " + item.shown : s == Sale.NotEnoughGold ? "NOT ENOUGH GOLD" : "NOT BOUGHT");
+            Notice(s == Sale.Bought ? Loc.F("BOUGHT: {0}", item.shown) : Loc.T(s == Sale.NotEnoughGold ? "NOT ENOUGH GOLD" : "NOT BOUGHT"));
             if (s == Sale.Bought && shop != null) shop.Wear();
             Refresh();
         }
@@ -209,10 +209,13 @@ namespace GulagRunners.Game
             {
                 case Sale.Bought:
                     if (reveal != null) reveal.Show(p.lastDraws);
-                    else Notice("NEW: " + d.item);
+                    else Notice(Loc.F("NEW: {0}", d.item));
                     break;
-                case Sale.NotEnoughGold: Notice($"NEEDS {sales.crates[i].gold:N0} GOLD"); break;
-                case Sale.NothingLeft: Notice($"NOTHING {Commerce.MainTier(sales.crates[i]).ToString().ToUpperInvariant()} LEFT FOR YOU IN THIS CRATE"); break;
+                case Sale.NotEnoughGold: Notice(Loc.F("NEEDS {0:N0} GOLD", sales.crates[i].gold)); break;
+                case Sale.NothingLeft:
+                    Notice(Loc.F("NOTHING {0} LEFT FOR YOU IN THIS CRATE",
+                                 Loc.T(Commerce.MainTier(sales.crates[i]).ToString().ToUpperInvariant())));
+                    break;
             }
             Refresh();
         }
@@ -224,10 +227,10 @@ namespace GulagRunners.Game
             Sale s = p.BuyBundle(Cat, sales.bundles[i]);
             Notice(s switch
             {
-                Sale.Bought => "SET BOUGHT: " + sales.bundles[i].shown,
-                Sale.NotEnoughCrystals => "NOT ENOUGH CRYSTALS",
-                Sale.AlreadyOwned => "YOU OWN THE WHOLE SET",
-                _ => "NOT BOUGHT",
+                Sale.Bought => Loc.F("SET BOUGHT: {0}", sales.bundles[i].shown),
+                Sale.NotEnoughCrystals => Loc.T("NOT ENOUGH CRYSTALS"),
+                Sale.AlreadyOwned => Loc.T("YOU OWN THE WHOLE SET"),
+                _ => Loc.T("NOT BOUGHT"),
             });
             Refresh();
         }
@@ -245,8 +248,8 @@ namespace GulagRunners.Game
             Notice("...");
             Treasury.Buy(P, pack, (ok, why) =>
             {
-                Notice(ok ? (pack.IsBundle ? "THANK YOU -- IT IS ALL YOURS" : $"+{pack.Total:N0} CRYSTALS")
-                          : (why ?? "NOT BOUGHT").ToUpperInvariant());
+                Notice(ok ? (pack.IsBundle ? Loc.T("THANK YOU -- IT IS ALL YOURS") : Loc.F("+{0:N0} CRYSTALS", pack.Total))
+                          : (why ?? Loc.T("NOT BOUGHT")).ToUpperInvariant());
                 Refresh();
             });
         }
@@ -255,7 +258,7 @@ namespace GulagRunners.Game
         {
             if (offers == null || i < 0 || i >= offers.gold.Length) return;
             CrystalOffers.GoldDeal deal = offers.gold[i];
-            Notice(Treasury.Exchange(P, deal) ? $"+{deal.gold:N0} GOLD" : "NOT ENOUGH CRYSTALS");
+            Notice(Treasury.Exchange(P, deal) ? Loc.F("+{0:N0} GOLD", deal.gold) : Loc.T("NOT ENOUGH CRYSTALS"));
             Refresh();
         }
 
@@ -337,12 +340,12 @@ namespace GulagRunners.Game
                 ShopOffers.Crate crate = sales != null && crateIndex[i] >= 0 && crateIndex[i] < sales.crates.Length
                     ? sales.crates[crateIndex[i]] : null;
                 if (crate == null) continue;
-                if (i < crateName.Length) crateName[i].text = crate.shown;
+                if (i < crateName.Length) crateName[i].text = Loc.T(crate.shown);
                 if (i < crateOdds.Length) crateOdds[i].text = crate.Odds;
                 bool left = Commerce.CanDraw(cat, p != null ? p.owned : null, crate);
                 if (i < cratePrice.Length)
                 {
-                    cratePrice[i].text = left ? crate.gold.ToString("N0") : "SOLD OUT";
+                    cratePrice[i].text = left ? crate.gold.ToString("N0") : Loc.T("SOLD OUT");
                     cratePrice[i].color = left && p != null && p.gold >= crate.gold
                         ? art.Colour("amberInk", Color.black) : art.Colour("danger", Color.red);
                 }
@@ -372,10 +375,10 @@ namespace GulagRunners.Game
                 if (b == null) continue;
                 bundleName[i].text = b.shown;
                 int price = Commerce.BundlePrice(cat, p != null ? p.owned : null, b);
-                if (i < bundleSaving.Length) bundleSaving[i].text = price == 0 ? "ALL OWNED" : $"SAVE {Commerce.BundleSaving(cat, b)}%";
+                if (i < bundleSaving.Length) bundleSaving[i].text = price == 0 ? Loc.T("ALL OWNED") : Loc.F("SAVE {0}%", Commerce.BundleSaving(cat, b));
                 if (i < bundlePrice.Length)
                 {
-                    bundlePrice[i].text = price == 0 ? "OWNED" : price.ToString("N0");
+                    bundlePrice[i].text = price == 0 ? Loc.T("OWNED") : price.ToString("N0");
                     bundlePrice[i].color = p != null && p.crystals >= price ? art.Colour("ink", Color.black) : art.Colour("danger", Color.red);
                 }
                 if (i < bundleArt.Length && bundleArt[i] != null)
@@ -422,12 +425,12 @@ namespace GulagRunners.Game
                                                             : Wardrobe.IsWorn(cat, worn, item.id);
                 c.Show(RewardArt.Of(item, cat, art), item.Cost, mine, wearing, shop.picked == item.id,
                        p != null && p.gold >= item.Cost, art);
-                if (!mine && item.earned && c.ownedText != null) c.ownedText.text = "ROAD ONLY";
+                if (!mine && item.earned && c.ownedText != null) c.ownedText.text = Loc.T("ROAD ONLY");
             }
             if (empty != null)
             {
                 empty.gameObject.SetActive(_showing.Count == 0);
-                empty.text = shop != null && shop.ownedOnly ? "NOTHING OWNED HERE YET" : "NOTHING ON SALE HERE";
+                empty.text = Loc.T(shop != null && shop.ownedOnly ? "NOTHING OWNED HERE YET" : "NOTHING ON SALE HERE");
             }
 
             Cosmetic picked = cat != null && shop != null ? cat.Find(shop.picked) : null;
@@ -446,7 +449,7 @@ namespace GulagRunners.Game
             detailName.text = picked.shown;
             Color tone = RewardArt.RarityColour((int)picked.tier, art);
             detailStripe.color = tone;
-            detailKind.text = $"{CosmeticText.Kind(picked)}  ·  <color=#{ColorUtility.ToHtmlStringRGB(tone)}>{picked.tier.ToString().ToUpperInvariant()}</color>";
+            detailKind.text = $"{CosmeticText.Kind(picked)}  ·  <color=#{ColorUtility.ToHtmlStringRGB(tone)}>{Loc.T(picked.tier.ToString().ToUpperInvariant())}</color>";
             if (detailAbout != null) detailAbout.text = CosmeticText.About(picked);
 
             bool isPlate = picked.slot == Slot.Plate;
@@ -461,7 +464,7 @@ namespace GulagRunners.Game
             bool buying = verb == "BUY" && !roadOnly;
             bool done = verb == "WORN" || verb == "FITTED" || roadOnly;
             bool afford = p != null && p.gold >= picked.Cost;
-            actLabel.text = roadOnly ? "ON THE TROPHY ROAD" : buying ? "BUY" : verb;
+            actLabel.text = Loc.T(roadOnly ? "ON THE TROPHY ROAD" : buying ? "BUY" : verb);
             actLabel.alignment = buying ? TextAlignmentOptions.Left : TextAlignmentOptions.Center;
             actPrice.SetActive(buying);
             actCost.text = picked.Cost.ToString("N0");
@@ -483,13 +486,13 @@ namespace GulagRunners.Game
                 CrystalOffers.Pack pk = offers.packs[k];
                 packAmount[i].text = pk.crystals.ToString("N0");
                 if (i < packBonus.Length && packBonus[i] != null)
-                    packBonus[i].text = pk.bonus > 0 ? $"+{pk.bonus:N0} BONUS" : "";
+                    packBonus[i].text = pk.bonus > 0 ? Loc.F("+{0:N0} BONUS", pk.bonus) : "";
                 string local = Store.Current.PriceOf(pk.productId);
                 if (i < packPrice.Length && packPrice[i] != null)
                     packPrice[i].text = string.IsNullOrEmpty(local) ? pk.fallbackPrice : local;
                 bool ribbon = !string.IsNullOrEmpty(pk.ribbon);
                 if (i < packRibbon.Length && packRibbon[i] != null) packRibbon[i].SetActive(ribbon);
-                if (ribbon && i < packRibbonText.Length && packRibbonText[i] != null) packRibbonText[i].text = pk.ribbon;
+                if (ribbon && i < packRibbonText.Length && packRibbonText[i] != null) packRibbonText[i].text = Loc.T(pk.ribbon);
             }
             for (int i = 0; i < dealGold.Length; i++)
             {

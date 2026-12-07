@@ -1,3 +1,5 @@
+using GulagRunners.Game;
+
 namespace GulagRunners.Meta
 {
     /// <summary>
@@ -13,12 +15,12 @@ namespace GulagRunners.Meta
             if (c == null) return "";
             return c.slot switch
             {
-                Slot.Runner => "RUNNER COLOURWAY",
-                Slot.Weapon => "WEAPON FINISH",
-                Slot.Knockout => "KNOCKOUT EFFECT",
-                Slot.Pose => "MENU POSE",
-                Slot.Plate => "NAMEPLATE · " + CosmeticCatalogue.Name(c.platePart),
-                _ => "LOCK · " + CosmeticCatalogue.Name(c.part),
+                Slot.Runner => Loc.T("RUNNER COLOURWAY"),
+                Slot.Weapon => Loc.T("WEAPON FINISH"),
+                Slot.Knockout => Loc.T("KNOCKOUT EFFECT"),
+                Slot.Pose => Loc.T("MENU POSE"),
+                Slot.Plate => Loc.T("NAMEPLATE") + " · " + CosmeticCatalogue.Name(c.platePart),
+                _ => Loc.T("LOCK") + " · " + CosmeticCatalogue.Name(c.part),
             };
         }
 
@@ -28,12 +30,12 @@ namespace GulagRunners.Meta
             if (c == null) return "";
             return c.slot switch
             {
-                Slot.Runner => "COLOURWAY",
-                Slot.Weapon => "FINISH",
-                Slot.Knockout => "KNOCKOUT",
-                Slot.Pose => "POSE",
+                Slot.Runner => Loc.T("COLOURWAY"),
+                Slot.Weapon => Loc.T("FINISH"),
+                Slot.Knockout => Loc.T("KNOCKOUT"),
+                Slot.Pose => Loc.T("POSE"),
                 Slot.Plate => CosmeticCatalogue.Name(c.platePart),
-                _ => "LOCK " + CosmeticCatalogue.Name(c.part),
+                _ => Loc.T("LOCK") + " " + CosmeticCatalogue.Name(c.part),
             };
         }
 
@@ -45,37 +47,37 @@ namespace GulagRunners.Meta
             {
                 case Slot.Runner:
                     return c.isDefault
-                        ? "Your side's own colour: blue or red. Both fighters see it."
-                        : "Your fighter's colour in every match. Your opponent sees it too.";
+                        ? Loc.T("Your side's own colour: blue or red. Both fighters see it.")
+                        : Loc.T("Your fighter's colour in every match. Your opponent sees it too.");
                 case Slot.Weapon:
                     return c.isDefault
-                        ? "Weapons as they lie in the arena, unfinished."
-                        : "Every weapon you pick up in a match wears this finish. Both of you see it.";
+                        ? Loc.T("Weapons as they lie in the arena, unfinished.")
+                        : Loc.T("Every weapon you pick up in a match wears this finish. Both of you see it.");
                 case Slot.Knockout:
                     return c.isDefault
-                        ? "A plain thud when your opponent hits the floor."
-                        : "Bursts over your opponent when you knock them out. Both of you see it.";
+                        ? Loc.T("A plain thud when your opponent hits the floor.")
+                        : Loc.T("Bursts over your opponent when you knock them out. Both of you see it.");
                 case Slot.Pose:
                     return Armed(c)
-                        ? "How your fighter stands in the menu, blade in hand in your finish."
-                        : "How your fighter stands in the main menu.";
+                        ? Loc.T("How your fighter stands in the menu, blade in hand in your finish.")
+                        : Loc.T("How your fighter stands in the main menu.");
                 case Slot.Plate:
                     return c.platePart switch
                     {
-                        PlatePart.Banner => "Behind your name on your nameplate, in the menu and on your profile.",
-                        PlatePart.Frame => "Around your nameplate, in the menu and on your profile.",
-                        PlatePart.Title => c.isDefault ? "No line under your name." : "A line under your name on your nameplate.",
-                        PlatePart.Ink => "The colour your name is written in.",
-                        _ => c.isDefault ? "Your current rank, beside your name." : "The mark beside your name.",
+                        PlatePart.Banner => Loc.T("Behind your name on your nameplate, in the menu and on your profile."),
+                        PlatePart.Frame => Loc.T("Around your nameplate, in the menu and on your profile."),
+                        PlatePart.Title => c.isDefault ? Loc.T("No line under your name.") : Loc.T("A line under your name on your nameplate."),
+                        PlatePart.Ink => Loc.T("The colour your name is written in."),
+                        _ => c.isDefault ? Loc.T("Your current rank, beside your name.") : Loc.T("The mark beside your name."),
                     };
                 default:
                     return c.part switch
                     {
-                        LockPart.Plate => "The plate of every lock you pick in a match. Only you see your lock.",
-                        LockPart.Bezel => c.isDefault ? "No border round your lock." : "A border round your lock while you pick it.",
-                        LockPart.Keys => "The keys you press to pick a lock. The symbols read just the same.",
-                        LockPart.Bolts => "The four bolts in the corners of your lock.",
-                        _ => c.isDefault ? "No light behind your lock." : "The light behind your lock while you pick it.",
+                        LockPart.Plate => Loc.T("The plate of every lock you pick in a match. Only you see your lock."),
+                        LockPart.Bezel => c.isDefault ? Loc.T("No border round your lock.") : Loc.T("A border round your lock while you pick it."),
+                        LockPart.Keys => Loc.T("The keys you press to pick a lock. The symbols read just the same."),
+                        LockPart.Bolts => Loc.T("The four bolts in the corners of your lock."),
+                        _ => c.isDefault ? Loc.T("No light behind your lock.") : Loc.T("The light behind your lock while you pick it."),
                     };
             }
         }

@@ -41,9 +41,9 @@ namespace GulagRunners.Game
             if (plate != null) plate.Show(p, catalogue, art);
             Rank r = p.Rank;
             if (rank != null) rank.sprite = art.Get(RewardArt.RankKey(r));
-            if (rankName != null) rankName.text = p.matchesPlayed < 5 ? "IN TRAINING" : Trophies.Name(p.trophies).ToUpperInvariant();
+            if (rankName != null) rankName.text = p.matchesPlayed < 5 ? Loc.T("IN TRAINING") : Trophies.Name(p.trophies).ToUpperInvariant();
             if (trophies != null) trophies.text = p.trophies.ToString("N0");
-            if (best != null) best.text = "BEST " + p.bestTrophies.ToString("N0");
+            if (best != null) best.text = Loc.F("BEST {0:N0}", p.bestTrophies);
 
             int owned = 0, all = 0;
             if (catalogue != null)
@@ -60,7 +60,7 @@ namespace GulagRunners.Game
                 p.matchesPlayed > 0 ? Mathf.RoundToInt(100f * p.matchesWon / p.matchesPlayed) + "%" : "—",
                 p.daysInARow.ToString(),
                 $"{owned} / {all}",
-                p.hasRoadPremium ? "PREMIUM" : "FREE",
+                Loc.T(p.hasRoadPremium ? "PREMIUM" : "FREE"),
             };
             for (int i = 0; i < stats.Length && i < values.Length; i++)
                 if (stats[i] != null) stats[i].text = values[i];
