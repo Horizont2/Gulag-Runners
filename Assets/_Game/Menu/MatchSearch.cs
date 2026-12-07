@@ -449,7 +449,7 @@ namespace GulagRunners.Game
         {
             if (director == null) { Enter(SearchPhase.Starting); Done(); return; }
 
-            Say(Loc.F("LOADING {0}", Loc.T(director.SceneShown ?? "").ToUpperInvariant()));
+            Say(Loc.F("LOADING {0}", Loc.Caps(Loc.T(director.SceneShown ?? ""))));
             Fill(director.LoadProgress);
 
             if (!director.ReadyToHandOver) return;

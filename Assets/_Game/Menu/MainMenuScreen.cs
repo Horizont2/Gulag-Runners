@@ -104,13 +104,13 @@ namespace GulagRunners.Game
             if (plate != null) plate.Show(p, catalogue, art);
             Rank rank = p.Rank;
             if (rankEmblem != null) rankEmblem.sprite = art.Get(RewardArt.RankKey(rank));
-            if (rankName != null) rankName.text = p.matchesPlayed < 5 ? Loc.T("IN TRAINING") : Trophies.Name(p.trophies).ToUpperInvariant();
+            if (rankName != null) rankName.text = p.matchesPlayed < 5 ? Loc.T("IN TRAINING") : Loc.Caps(Trophies.Name(p.trophies));
             if (trophies != null) trophies.text = p.trophies.ToString("N0");
             if (rankFill != null) rankFill.anchorMax = new Vector2(Mathf.Clamp01((float)Trophies.Progress(p.trophies)), 1f);
             if (toNext != null)
                 toNext.text = rank == Rank.Champion ? Loc.T("THE TOP OF THE YARD")
                     : Loc.F("{0:N0} TO {1}", Trophies.ToNextRank(p.trophies),
-                            Loc.T(((Rank)((int)rank + 1)).ToString()).ToUpperInvariant());
+                            Loc.Caps(Loc.T(((Rank)((int)rank + 1)).ToString())));
 
             int waiting = road != null && road.road != null ? p.RoadWaiting(road.road) : 0;
             if (roadDot != null) roadDot.SetActive(waiting > 0);

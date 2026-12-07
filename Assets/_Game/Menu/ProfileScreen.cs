@@ -41,7 +41,7 @@ namespace GulagRunners.Game
             if (plate != null) plate.Show(p, catalogue, art);
             Rank r = p.Rank;
             if (rank != null) rank.sprite = art.Get(RewardArt.RankKey(r));
-            if (rankName != null) rankName.text = p.matchesPlayed < 5 ? Loc.T("IN TRAINING") : Trophies.Name(p.trophies).ToUpperInvariant();
+            if (rankName != null) rankName.text = p.matchesPlayed < 5 ? Loc.T("IN TRAINING") : Loc.Caps(Trophies.Name(p.trophies));
             if (trophies != null) trophies.text = p.trophies.ToString("N0");
             if (best != null) best.text = Loc.F("BEST {0:N0}", p.bestTrophies);
 

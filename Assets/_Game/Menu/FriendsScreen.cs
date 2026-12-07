@@ -252,7 +252,7 @@ namespace GulagRunners.Game
                     row.status.color = f.Online ? on : art.Colour("muted", Color.grey);
                 }
                 if (row.trophies != null) row.trophies.text = friend && f.Trophies > 0
-                    ? $"{f.Trophies:N0}  ·  {Trophies.Name(f.Trophies).ToUpperInvariant()}" : "";
+                    ? $"{f.Trophies:N0}  ·  {Loc.Caps(Trophies.Name(f.Trophies))}" : "";
                 if (row.duel != null) row.duel.SetActive(friend && f.Online);
                 if (row.squad != null) row.squad.SetActive(friend && f.Online);
                 if (row.accept != null) row.accept.SetActive(f.Kind == FriendKind.Incoming);

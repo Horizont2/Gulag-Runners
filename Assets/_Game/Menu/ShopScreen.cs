@@ -249,7 +249,7 @@ namespace GulagRunners.Game
             Treasury.Buy(P, pack, (ok, why) =>
             {
                 Notice(ok ? (pack.IsBundle ? Loc.T("THANK YOU -- IT IS ALL YOURS") : Loc.F("+{0:N0} CRYSTALS", pack.Total))
-                          : (why ?? Loc.T("NOT BOUGHT")).ToUpperInvariant());
+                          : Loc.Caps(why ?? Loc.T("NOT BOUGHT")));
                 Refresh();
             });
         }

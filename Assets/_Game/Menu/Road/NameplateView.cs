@@ -53,7 +53,7 @@ namespace GulagRunners.Game
             playerName.color = i != null && i.Tints ? (Color)i.tint : art.Colour("text", Color.white);
 
             bool titled = t != null && !t.isDefault;
-            title.text = titled ? t.shown : progress.LeagueName.ToUpperInvariant();
+            title.text = titled ? t.shown : Loc.Caps(progress.LeagueName);
             title.color = titled ? art.Colour("amber", Color.white) : art.Colour("muted", Color.grey);
         }
 

@@ -65,6 +65,7 @@ namespace GulagRunners.Game
         static string _current = "en";
         static int _column;
         static Dictionary<string, string[]> _rows;
+        static Dictionary<string, string[]> _fold;
         static Dictionary<string, string> _back;
         static int _backColumn = -1;
 
@@ -83,6 +84,7 @@ namespace GulagRunners.Game
         {
             Changed = null;
             _rows = null;
+            _fold = null;
             _back = null;
             _backColumn = -1;
             _labels.Clear();
@@ -139,10 +141,38 @@ namespace GulagRunners.Game
             if (!Application.isPlaying) return english;
 #endif
             Load();
-            if (_rows.TryGetValue(english, out string[] row) && _column < row.Length &&
-                !string.IsNullOrEmpty(row[_column]))
-                return row[_column];
+            if (Has(_rows, english, out string said)) return said;
+            // "SHOP" on a caps label reads the row written for "Shop", in capitals.
+            if (Has(_fold, english, out said)) return Shouted(english) ? Caps(said) : said;
             return english;
+        }
+
+        /// <summary>Capitals the way the current language writes them: a Turkish i keeps its dot.</summary>
+        public static string Caps(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            if (_current == "tr") text = text.Replace('i', '\u0130');
+            return text.ToUpperInvariant();
+        }
+
+        static bool Has(Dictionary<string, string[]> rows, string english, out string said)
+        {
+            said = null;
+            if (!rows.TryGetValue(english, out string[] row) || _column >= row.Length ||
+                string.IsNullOrEmpty(row[_column])) return false;
+            said = row[_column];
+            return true;
+        }
+
+        static bool Shouted(string text)
+        {
+            bool letter = false;
+            foreach (char c in text)
+            {
+                if (char.IsLower(c)) return false;
+                if (char.IsLetter(c)) letter = true;
+            }
+            return letter;
         }
 
         /// <summary><see cref="T"/>, then the arguments put into its {0}, {1}...</summary>
@@ -198,6 +228,7 @@ namespace GulagRunners.Game
         {
             Load();
             if (_rows.ContainsKey(shown)) return shown;
+            if (_fold.ContainsKey(shown)) return shown;
             if (_column == 0) return null;
             if (_backColumn != _column)
             {
@@ -247,6 +278,7 @@ namespace GulagRunners.Game
             }
 
             _rows = new Dictionary<string, string[]>(StringComparer.Ordinal);
+            _fold = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
             _backColumn = -1;
             TextAsset table = Resources.Load<TextAsset>("Localization");
             if (table == null)
@@ -264,7 +296,9 @@ namespace GulagRunners.Game
                 if (line.Length == 0) continue;
                 string[] cells = line.Split('\t');
                 for (int c = 0; c < cells.Length; c++) cells[c] = Unescape(cells[c]);
-                if (cells[0].Length > 0) _rows[cells[0]] = cells;
+                if (cells[0].Length == 0) continue;
+                _rows[cells[0]] = cells;
+                if (!_fold.ContainsKey(cells[0])) _fold[cells[0]] = cells;
             }
             _column = Column(_current);
         }

@@ -89,7 +89,7 @@ namespace GulagRunners.Game
             Rank rank = Trophies.RankOf(now);
 
             if (rankEmblem != null) rankEmblem.sprite = art != null ? art.Get(RewardArt.RankKey(rank)) : null;
-            if (rankName != null) rankName.text = Trophies.Name(now).ToUpperInvariant();
+            if (rankName != null) rankName.text = Loc.Caps(Trophies.Name(now));
             if (trophies != null) trophies.text = now.ToString("N0");
             if (rankFill != null) rankFill.fillAmount = (float)Trophies.Progress(now);
             if (rankProgress != null)
@@ -99,7 +99,7 @@ namespace GulagRunners.Game
             if (nextRank != null)
                 nextRank.text = rank == Rank.Champion
                     ? Loc.T("THE TOP OF THE YARD")
-                    : Loc.F("NEXT: {0}", Loc.T(((Rank)((int)rank + 1)).ToString()).ToUpperInvariant());
+                    : Loc.F("NEXT: {0}", Loc.Caps(Loc.T(((Rank)((int)rank + 1)).ToString())));
             if (nameplate != null) nameplate.Show(p, catalogue, art);
             if (gold != null) gold.text = p.gold.ToString("N0");
             if (crystals != null) crystals.text = p.crystals.ToString("N0");
@@ -125,7 +125,7 @@ namespace GulagRunners.Game
                 if (floor > 0)
                 {
                     if (v.rankEmblem != null) v.rankEmblem.sprite = art.Get(RewardArt.RankKey((Rank)floor));
-                    if (v.rankName != null) v.rankName.text = Loc.T(((Rank)floor).ToString()).ToUpperInvariant();
+                    if (v.rankName != null) v.rankName.text = Loc.Caps(Loc.T(((Rank)floor).ToString()));
                 }
             }
 

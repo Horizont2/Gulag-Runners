@@ -151,7 +151,7 @@ namespace GulagRunners.Game
         void ShowArena()
         {
             _arena = director.SceneToLoad;
-            if (arenaName != null) arenaName.text = Loc.T(director.SceneShown ?? "").ToUpperInvariant();
+            if (arenaName != null) arenaName.text = Loc.Caps(Loc.T(director.SceneShown ?? ""));
             if (picture != null && art != null)
             {
                 Sprite s = art.Get("loading." + _arena);

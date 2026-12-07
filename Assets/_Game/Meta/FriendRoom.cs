@@ -63,7 +63,7 @@ namespace GulagRunners.Meta
         public void Join(string code)
         {
             code = (code ?? "").Trim().ToUpperInvariant();
-            if (code.Length == 0) { Say("TYPE THE ROOM CODE FIRST"); return; }
+            if (code.Length == 0) { Say(Loc.T("TYPE THE ROOM CODE FIRST")); return; }
             _ = Run(() => Enter(code));
         }
 
