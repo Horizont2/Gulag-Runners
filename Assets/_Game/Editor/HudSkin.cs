@@ -130,6 +130,8 @@ namespace GulagRunners.GameEditor
             if (rv == null) return;
 
             Transform root = rv.transform;
+            // Last under the HUD canvas, so the sticks and the top bar draw under it.
+            root.SetAsLastSibling();
             for (int i = root.childCount - 1; i >= 0; i--) Object.DestroyImmediate(root.GetChild(i).gameObject);
             Clean(rv.HeadlineChanged);
             Clean(rv.ScoreChanged);
@@ -380,7 +382,7 @@ namespace GulagRunners.GameEditor
         }
 
         /// <summary>The lock panel: white chamfered plates the view tints, nuts for pips, the icon family's glyphs.</summary>
-        static void Lock(UiArt art)
+        internal static void Lock(UiArt art)
         {
             PuzzleView pv = Object.FindFirstObjectByType<PuzzleView>(FindObjectsInactive.Include);
             if (pv == null) return;

@@ -302,7 +302,10 @@ namespace GulagRunners.Game
             GameObject shown = null;
             if (skins == null) return null;
 
-            bool none = string.IsNullOrEmpty(id);
+            // A colourway has no model of its own: it is a tint on the default one. An id
+            // that names no skin here is treated as no skin, never as "switch them all off",
+            // which is how picking a colourway in the shop used to make him vanish.
+            bool none = string.IsNullOrEmpty(id) || !HasSkin(id);
 
             for (int i = 0; i < skins.Length; i++)
             {
@@ -320,6 +323,13 @@ namespace GulagRunners.Game
             }
 
             return shown;
+        }
+
+        bool HasSkin(string id)
+        {
+            foreach (MenuSkin s in skins)
+                if (s != null && s.root != null && s.id == id) return true;
+            return false;
         }
 
         /// <summary>Wears a skin by name, from a shop or a save.</summary>

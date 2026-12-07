@@ -33,6 +33,7 @@ namespace GulagRunners.GameEditor
     /// </summary>
     public sealed class SearchBuilder : EditorWindow
     {
+        public const int SearchOrder = 100;
         const float DesignW = 1920f;
         const float DesignH = 864f;
         const string RootName = "Search UI";
@@ -448,8 +449,10 @@ namespace GulagRunners.GameEditor
 
             Canvas canvas = rootGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            // Over the menu, which is what it covers.
-            canvas.sortingOrder = 10;
+            // Over every menu screen (home 20 .. settings 60), under the crate reveal (150)
+            // and the loading screen (200): the search covers the menu and must take its
+            // touches, so nothing behind it can be pressed while it runs.
+            canvas.sortingOrder = SearchOrder;
 
             CanvasScaler scaler = rootGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;

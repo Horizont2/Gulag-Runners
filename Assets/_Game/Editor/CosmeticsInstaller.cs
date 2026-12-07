@@ -48,9 +48,11 @@ namespace GulagRunners.GameEditor
 
                 bool save = Progress();
                 Looks(match, catalogue, atlas, effects);
+                bool lockBuilt = Panel(art);
                 bool lockDressed = Lock(art, catalogue);
                 Save(scene);
-                done.Add(scene.name + (save ? " (+save)" : "") + (lockDressed ? "" : " (no lock panel)"));
+                done.Add(scene.name + (save ? " (+save)" : "") + (lockBuilt ? " (+lock panel)" : "")
+                         + (lockDressed ? "" : " (no lock panel)"));
             }
 
             return $"{effects.Count} knockout effects" +
@@ -118,6 +120,25 @@ namespace GulagRunners.GameEditor
                 EditorUtility.SetDirty(hands);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(hands);
             }
+        }
+
+        /// <summary>
+        /// The lock panel itself, and a pad on every fighter for its taps to go to. No arena
+        /// had either, so a safe put a lock up that was never drawn and could not be answered.
+        /// Built once, dressed by the HUD pack's look, and kept under the result screen.
+        /// </summary>
+        static bool Panel(UiArt art)
+        {
+            if (Object.FindFirstObjectByType<PuzzleView>(FindObjectsInactive.Include) != null)
+            {
+                PuzzleBuilder.Pads();
+                return false;
+            }
+            if (!PuzzleBuilder.Headless()) return false;
+            HudSkin.Lock(art);
+            MatchResultView result = Object.FindFirstObjectByType<MatchResultView>(FindObjectsInactive.Include);
+            if (result != null) result.transform.SetAsLastSibling();
+            return true;
         }
 
         /// <summary>

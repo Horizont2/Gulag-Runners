@@ -51,7 +51,12 @@ namespace GulagRunners.GameEditor
             [NonSerialized] public string folder = "";
         }
 
-        static string PacksRoot() => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "UI Packs"));
+        static string PacksRoot()
+        {
+            // Beside Assets when the repository is the project; one up when the project is a folder in it.
+            string near = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "UI Packs"));
+            return Directory.Exists(near) ? near : Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "UI Packs"));
+        }
 
         [MenuItem("Tools/Gulag Runners/UI/Install every UI pack", false, 0)]
         public static void InstallAll()
@@ -607,11 +612,53 @@ namespace GulagRunners.GameEditor
             return null;
         }
 
+        /// <summary>
+        /// Every screen canvas keeps its buttons off the notch and the home bar. Backdrops,
+        /// dims and flashes still fill the glass, so nothing behind shows through a strip at
+        /// the edge.
+        /// </summary>
+        static void SafeAreas(Scene scene)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                Canvas canvas = root.GetComponent<Canvas>();
+                if (canvas == null || canvas.renderMode == RenderMode.WorldSpace) continue;
+                SafeArea safe = root.GetComponent<SafeArea>();
+                if (safe == null) safe = root.AddComponent<SafeArea>();
+                List<RectTransform> bleed = new List<RectTransform>();
+                foreach (Transform c in root.transform)
+                    if (c is RectTransform rt && Spans(rt, true) && Backdrop(rt))
+                        bleed.Add(rt);
+                safe.bleed = bleed.ToArray();
+                EditorUtility.SetDirty(safe);
+            }
+        }
+
+        /// <summary>Pictures only, each spread over its parent one way or the other.</summary>
+        static bool Backdrop(RectTransform rt)
+        {
+            foreach (Component c in rt.GetComponents<Component>())
+                if (!(c is RectTransform || c is CanvasRenderer || c is Image || c is RawImage
+                      || c is AspectRatioFitter || c is CanvasGroup))
+                    return false;
+            foreach (Transform k in rt)
+                if (!(k is RectTransform kr) || !Spans(kr, false) || !Backdrop(kr)) return false;
+            return true;
+        }
+
+        static bool Spans(RectTransform rt, bool both)
+        {
+            bool x = Mathf.Approximately(rt.anchorMin.x, 0f) && Mathf.Approximately(rt.anchorMax.x, 1f);
+            bool y = Mathf.Approximately(rt.anchorMin.y, 0f) && Mathf.Approximately(rt.anchorMax.y, 1f);
+            return both ? x && y : x || y || rt.GetComponent<AspectRatioFitter>() != null;
+        }
+
         public static Scene OpenMenu(string scenePath) =>
             EditorSceneManager.OpenScene(string.IsNullOrEmpty(scenePath) ? MenuScene : scenePath, OpenSceneMode.Single);
 
         public static void Save(Scene scene)
         {
+            SafeAreas(scene);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
         }

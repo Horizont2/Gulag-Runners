@@ -59931,6 +59931,7 @@ GameObject:
   - component: {fileID: 208767650}
   - component: {fileID: 208767649}
   - component: {fileID: 208767648}
+  - component: {fileID: 1949173904}
   m_Layer: 0
   m_Name: HUD
   m_TagString: Untagged
@@ -59954,6 +59955,24 @@ MonoBehaviour:
   view: {fileID: 208767650}
   left: {fileID: 1276745005}
   right: {fileID: 559724572}
+--- !u!114 &1949173904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 208767647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb7b761bf0a4820a83fb757d5161a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SafeArea
+  left: 1
+  right: 1
+  top: 1
+  bottom: 1
+  bleed: []
+  inset: 
 --- !u!114 &208767649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60162,12 +60181,12 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1689548069}
   - {fileID: 2023706019}
   - {fileID: 1866441523}
   - {fileID: 1339096662}
   - {fileID: 2080597393}
   - {fileID: 627649406}
+  - {fileID: 1689548069}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

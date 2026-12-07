@@ -25,7 +25,7 @@ namespace GulagRunners.GameEditor
             A = art;
             Scene scene = OpenMenu(scenePath);
             string search = BuildSearch(scene, art);
-            // Over the search (10) and the menu screens, under ScreenFade (32000).
+            // Over the search (100) and the menu screens, under ScreenFade (32000).
             GameObject rootGo = Overlay(scene, RootName, art, 200, out CanvasGroup group, out RectTransform sheet, false);
             LoadingScreen screen = rootGo.AddComponent<LoadingScreen>();
             screen.art = art;
@@ -133,6 +133,7 @@ namespace GulagRunners.GameEditor
             Transform root = ms.transform;
             Canvas canvas = root.GetComponent<Canvas>();
             if (canvas == null) return "no search (MatchSearch is not on a canvas)";
+            canvas.sortingOrder = SearchBuilder.SearchOrder;
 
             for (int i = root.childCount - 1; i >= 0; i--) Object.DestroyImmediate(root.GetChild(i).gameObject);
             MenuBackdrop old = root.GetComponent<MenuBackdrop>();

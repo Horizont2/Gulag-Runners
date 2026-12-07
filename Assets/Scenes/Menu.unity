@@ -37312,6 +37312,7 @@ GameObject:
   - component: {fileID: 217505498}
   - component: {fileID: 217505497}
   - component: {fileID: 217505496}
+  - component: {fileID: 1045704589}
   m_Layer: 5
   m_Name: Trophy Road UI
   m_TagString: Untagged
@@ -37412,6 +37413,25 @@ MonoBehaviour:
   toast: {fileID: 760757432}
   gold: {fileID: 1930893159}
   crystals: {fileID: 498884697}
+--- !u!114 &1045704589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217505495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb7b761bf0a4820a83fb757d5161a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SafeArea
+  left: 1
+  right: 1
+  top: 1
+  bottom: 1
+  bleed:
+  - {fileID: 1101195030}
+  inset: 
 --- !u!225 &217505497
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -109710,6 +109730,7 @@ GameObject:
   - component: {fileID: 597326485}
   - component: {fileID: 597326484}
   - component: {fileID: 597326483}
+  - component: {fileID: 1394870928}
   m_Layer: 5
   m_Name: Loading UI
   m_TagString: Untagged
@@ -109749,6 +109770,25 @@ MonoBehaviour:
   coverAfter: 0.8
   fadeSeconds: 0.3
   tipSeconds: 5
+--- !u!114 &1394870928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 597326482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb7b761bf0a4820a83fb757d5161a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SafeArea
+  left: 1
+  right: 1
+  top: 1
+  bottom: 1
+  bleed:
+  - {fileID: 1467751881}
+  inset: 
 --- !u!225 &597326484
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -153785,7 +153825,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!224 &820177708
 RectTransform:
@@ -181421,6 +181461,7 @@ GameObject:
   - component: {fileID: 958651338}
   - component: {fileID: 958651337}
   - component: {fileID: 958651336}
+  - component: {fileID: 1633171003}
   m_Layer: 5
   m_Name: Main Menu Canvas
   m_TagString: Untagged
@@ -181440,6 +181481,24 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1633171003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958651335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb7b761bf0a4820a83fb757d5161a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SafeArea
+  left: 1
+  right: 1
+  top: 1
+  bottom: 1
+  bleed: []
+  inset: 
 --- !u!114 &958651337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186027,6 +186086,7 @@ GameObject:
   - component: {fileID: 980805634}
   - component: {fileID: 980805633}
   - component: {fileID: 980805632}
+  - component: {fileID: 1649930192}
   m_Layer: 5
   m_Name: Shop Canvas
   m_TagString: Untagged
@@ -186046,6 +186106,24 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1649930192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980805631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb7b761bf0a4820a83fb757d5161a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SafeArea
+  left: 1
+  right: 1
+  top: 1
+  bottom: 1
+  bleed: []
+  inset: 
 --- !u!114 &980805633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243127,6 +243205,7 @@ GameObject:
   - component: {fileID: 1289180116}
   - component: {fileID: 1289180115}
   - component: {fileID: 1289180114}
+  - component: {fileID: 1020734830}
   m_Layer: 5
   m_Name: Settings UI
   m_TagString: Untagged
@@ -243186,6 +243265,25 @@ MonoBehaviour:
     labels:
     - {fileID: 102263226}
     - {fileID: 1307974158}
+--- !u!114 &1020734830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289180113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb7b761bf0a4820a83fb757d5161a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SafeArea
+  left: 1
+  right: 1
+  top: 1
+  bottom: 1
+  bleed:
+  - {fileID: 1338869505}
+  inset: 
 --- !u!225 &1289180115
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -248813,12 +248911,12 @@ MonoBehaviour:
   window: {fileID: 84282451}
   dealsClock: {fileID: 2009409870}
   deals:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1602453616}
+  - {fileID: 1427390075}
+  - {fileID: 279112816}
+  - {fileID: 1217761705}
+  - {fileID: 1778248479}
+  - {fileID: 1819351045}
   crateName:
   - {fileID: 1048224790}
   - {fileID: 856519827}
@@ -293884,6 +293982,7 @@ MonoBehaviour:
   right: 1
   top: 1
   bottom: 1
+  bleed: []
   inset: 
 --- !u!114 &1568074332
 MonoBehaviour:
@@ -320376,6 +320475,7 @@ GameObject:
   - component: {fileID: 1711344008}
   - component: {fileID: 1711344007}
   - component: {fileID: 1711344006}
+  - component: {fileID: 1241437293}
   m_Layer: 5
   m_Name: Profile Canvas
   m_TagString: Untagged
@@ -320415,6 +320515,24 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1241437293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1711344004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb7b761bf0a4820a83fb757d5161a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SafeArea
+  left: 1
+  right: 1
+  top: 1
+  bottom: 1
+  bleed: []
+  inset: 
 --- !u!114 &1711344007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -341352,6 +341470,7 @@ MonoBehaviour:
   right: 1
   top: 1
   bottom: 1
+  bleed: []
   inset: 
 --- !u!1 &1830807771
 GameObject:
@@ -372738,6 +372857,7 @@ GameObject:
   - component: {fileID: 1966897867}
   - component: {fileID: 1966897866}
   - component: {fileID: 1966897865}
+  - component: {fileID: 1552038739}
   m_Layer: 5
   m_Name: Contracts Canvas
   m_TagString: Untagged
@@ -372777,6 +372897,24 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1552038739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966897863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb7b761bf0a4820a83fb757d5161a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SafeArea
+  left: 1
+  right: 1
+  top: 1
+  bottom: 1
+  bleed: []
+  inset: 
 --- !u!114 &1966897866
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -383503,6 +383641,7 @@ GameObject:
   - component: {fileID: 2030844055}
   - component: {fileID: 2030844054}
   - component: {fileID: 2030844053}
+  - component: {fileID: 1344907280}
   m_Layer: 5
   m_Name: Crate Reveal UI
   m_TagString: Untagged
@@ -383543,6 +383682,26 @@ MonoBehaviour:
   takeLabel: {fileID: 152728612}
   count: {fileID: 1213776832}
   shakeSeconds: 0.8
+--- !u!114 &1344907280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2030844052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb7b761bf0a4820a83fb757d5161a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GulagRunners.Game.SafeArea
+  left: 1
+  right: 1
+  top: 1
+  bottom: 1
+  bleed:
+  - {fileID: 368711813}
+  - {fileID: 1334576524}
+  inset: 
 --- !u!225 &2030844054
 CanvasGroup:
   m_ObjectHideFlags: 0

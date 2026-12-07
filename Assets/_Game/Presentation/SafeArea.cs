@@ -53,6 +53,11 @@ namespace GulagRunners.Game
                  "and the four buttons sit on it.")]
         public bool bottom = true;
 
+        [Tooltip("Optional. Stretched children that still fill the whole glass: backdrops, " +
+                 "dims and flashes, with nothing in them to read or press. The UI pack " +
+                 "installer fills this.")]
+        public RectTransform[] bleed = new RectTransform[0];
+
         [Header("Debug")]
         [Tooltip("The inset actually in use, as fractions of the screen.")]
         public string inset = "";
@@ -128,6 +133,7 @@ namespace GulagRunners.Game
             for (int i = 0; i < transform.childCount; i++)
             {
                 if (!(transform.GetChild(i) is RectTransform child)) continue;
+                if (System.Array.IndexOf(bleed, child) >= 0) continue;
 
                 if (!_authored.TryGetValue(child, out Vector4 was))
                 {

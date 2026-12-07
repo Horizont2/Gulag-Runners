@@ -178,7 +178,16 @@ namespace GulagRunners.Game
             if (search == null)
                 search = FindFirstObjectByType<MatchSearch>(FindObjectsInactive.Include);
 
-            if (search != null) { search.Begin(); return; }
+            if (search != null)
+            {
+                if (search.shownChanged != null)
+                {
+                    search.shownChanged.RemoveListener(Searching);
+                    search.shownChanged.AddListener(Searching);
+                }
+                search.Begin();
+                return;
+            }
 
             if (director != null)
             {
@@ -190,6 +199,13 @@ namespace GulagRunners.Game
                 director.Play();
             }
             else Debug.LogWarning($"{name}: no MenuDirector, so PLAY has nothing to open.", this);
+        }
+
+        // Home steps aside while the search is up and comes back when it is cancelled:
+        // left on under the search's dim it read as two screens at once, and stayed pressable.
+        void Searching(bool on)
+        {
+            if (homePanel != null) homePanel.SetActive(!on);
         }
 
         /// <summary>The stone plaque: match history, statistics, saved arena seeds.</summary>

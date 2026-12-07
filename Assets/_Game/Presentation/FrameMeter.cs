@@ -134,15 +134,18 @@ namespace GulagRunners.Game
         {
             int asked = Application.targetFrameRate;
             _line =
-                $"{1f / _median:0} fps   worst 1% {1f / _worst:0}   missed {_missed * 100f:0}%\n"
-                + $"asked for {(asked > 0 ? asked.ToString() : "nothing")}, "
-                + $"vSync {QualitySettings.vSyncCount}";
+                $"{1f / _median:0} fps   worst 1% {1f / _worst:0}   missed {_missed * 100f:0}%   "
+                + $"asked {(asked > 0 ? asked.ToString() : "nothing")}   vSync {QualitySettings.vSyncCount}";
             _content.text = _line;
 
             if (_style == null) return;
-            float pad = _style.fontSize * 0.4f;
-            Vector2 size = _style.CalcSize(new GUIContent(_line.Replace("\n", " ")));
-            _box = new Rect(pad, pad, size.x + pad * 2f, _style.fontSize * 2.6f);
+            // One line along the bottom edge, centred: the corners belong to the screens'
+            // own buttons (back, settings, purse, the sticks) and a meter drawn over them
+            // read as the UI overlapping itself.
+            float pad = _style.fontSize * 0.35f;
+            Vector2 size = _style.CalcSize(_content);
+            float w = size.x + pad * 2f, h = size.y + pad;
+            _box = new Rect((Screen.width - w) * 0.5f, Screen.height - h, w, h);
         }
 
         void OnGUI()
@@ -153,13 +156,14 @@ namespace GulagRunners.Game
             {
                 _style = new GUIStyle(GUI.skin.label)
                 {
-                    fontSize = Mathf.Max(14, Screen.height / 42),
+                    fontSize = Mathf.Max(11, Screen.height / 64),
                     alignment = TextAnchor.UpperLeft,
+                    wordWrap = false,
                 };
                 Compose();                       // the box needs the style to be measured
             }
 
-            float pad = _style.fontSize * 0.4f;
+            float pad = _style.fontSize * 0.35f;
 
             // Black behind it: over a lit arena, text on nothing is unreadable, and a meter
             // you cannot read is a meter that gets ignored.

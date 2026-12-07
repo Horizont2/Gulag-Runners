@@ -241,7 +241,18 @@ namespace GulagRunners.GameEditor
 
         // ---------------------------------------------------------------- the screen
 
-        void Build()
+        /// <summary>
+        /// The panel with no sprite set, for the UI pack installers, which dress it after.
+        /// False when the open scene has no screen canvas to hang it off.
+        /// </summary>
+        public static bool Headless()
+        {
+            PuzzleBuilder b = CreateInstance<PuzzleBuilder>();
+            try { return b.Build(); }
+            finally { DestroyImmediate(b); }
+        }
+
+        bool Build()
         {
             Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
             Gather(sprites);
@@ -252,7 +263,7 @@ namespace GulagRunners.GameEditor
                 Debug.LogWarning("No screen-space Canvas in this scene. Open an arena scene, " +
                                  "or run Tools > Gulag Runners > Build the HUD first; this " +
                                  "hangs off the same canvas.");
-                return;
+                return false;
             }
 
             Transform old = canvas.transform.Find(RootName);
@@ -359,13 +370,14 @@ namespace GulagRunners.GameEditor
                                 : ". No PlayerInputRouter in this scene, so nothing can " +
                                   "touch it yet -- build the fighters first."),
                       root.gameObject);
+            return true;
         }
 
         /// <summary>
         /// Every fighter needs somewhere for a tap on the lock to go. The pad sits on the
         /// same object as the router, which finds it the way it finds the joystick.
         /// </summary>
-        static int Pads()
+        internal static int Pads()
         {
             int n = 0;
             foreach (PlayerInputRouter router in

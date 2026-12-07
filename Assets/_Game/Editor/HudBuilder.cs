@@ -783,6 +783,9 @@ namespace GulagRunners.GameEditor
             // of the build leaves the result screen parented to nothing.
             Transform keep = old != null ? old.transform.Find("Result") : null;
             if (keep != null) Undo.SetTransformParent(keep, null, "Build HUD");
+            // The lock panel hangs off the same canvas, and goes the same way for the same reason.
+            Transform keepLock = old != null ? old.transform.Find("Puzzle UI") : null;
+            if (keepLock != null) Undo.SetTransformParent(keepLock, null, "Build HUD");
 
             if (old != null) Undo.DestroyObjectImmediate(old);
 
@@ -791,6 +794,12 @@ namespace GulagRunners.GameEditor
             Undo.RegisterCreatedObjectUndo(rootGo, "Build HUD");
 
             if (keep != null) Undo.SetTransformParent(keep, rootGo.transform, "Build HUD");
+            if (keepLock != null)
+            {
+                Undo.SetTransformParent(keepLock, rootGo.transform, "Build HUD");
+                PuzzleView lockView = keepLock.GetComponent<PuzzleView>();
+                if (lockView != null) lockView.canvasRect = (RectTransform)rootGo.transform;
+            }
 
             Canvas canvas = rootGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;

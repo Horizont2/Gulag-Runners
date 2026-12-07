@@ -190,6 +190,7 @@ namespace GulagRunners.GameEditor
                 ShopCardView c = Card(slot, screen, i);
                 Fill((RectTransform)c.transform);
                 c.deal = true;
+                screen.deals[i] = c;
                 if (i == 0) c.background.sprite = S("card.premium");
 
                 Image tag = Img("Sale", c.transform, S("tag.paper"));

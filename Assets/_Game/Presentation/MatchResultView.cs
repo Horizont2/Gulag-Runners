@@ -159,6 +159,9 @@ namespace GulagRunners.Game
                                      + "end of a round arrives as a cut. Add one to it, or "
                                      + "run Tools > Gulag Runners > Setup > Make the "
                                      + "interface answer.", panel);
+                // Drawn last among its siblings, so the sticks, the buttons and the top bar
+                // of the HUD it lives in stay under it instead of over it.
+                panel.transform.SetAsLastSibling();
                 panel.SetActive(true);
             }
             HeadlineChanged?.Invoke(headline);
