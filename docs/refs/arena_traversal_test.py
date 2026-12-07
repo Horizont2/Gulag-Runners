@@ -30,7 +30,7 @@ def crouching_exists():
     standing error counts.
     """
     here = os.path.dirname(os.path.abspath(__file__))
-    motor = os.path.join(here, "..", "..", "Gulag runners", "Assets", "_Game",
+    motor = os.path.join(here, "..", "..", "Assets", "_Game",
                          "Sim", "Core", "PlayerMotor.cs")
     try:
         with io.open(motor, encoding="utf-8", errors="replace") as fh:

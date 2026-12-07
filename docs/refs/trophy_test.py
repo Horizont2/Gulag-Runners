@@ -13,7 +13,7 @@ import re
 import math, random, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CS = open(os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Meta",
+CS = open(os.path.join(HERE, "..", "..", "Assets", "_Game", "Meta",
                        "Trophies.cs"), encoding="utf-8").read()
 
 

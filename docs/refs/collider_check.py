@@ -37,7 +37,7 @@ import arena_demo_geometry as geometry                 # noqa: E402
 import scale_check                                     # noqa: E402
 import fbx_reader                                      # noqa: E402
 
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 SCENES = os.path.join(ASSETS, "Scenes")
 
 # A fighter, for the one question this is really asking.

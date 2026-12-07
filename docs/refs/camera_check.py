@@ -33,10 +33,10 @@ sys.path.insert(0, HERE)
 import sim_motor_mirror as m                              # noqa: E402
 from sim_motor_mirror import S, step, X, F, C, JMP, R   # noqa: E402
 
-CAM = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game",
+CAM = os.path.join(HERE, "..", "..", "Assets", "_Game",
                    "Presentation", "SideViewCamera.cs")
-GAME = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game")
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
+GAME = os.path.join(HERE, "..", "..", "Assets", "_Game")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
 
 sys.path.insert(0, HERE)
 import arena_demo_geometry as geometry                    # noqa: E402
@@ -45,7 +45,7 @@ import arena_demo_geometry as geometry                    # noqa: E402
 # by hand is a guid that stops matching the day the file is moved.
 CAM_GUID = re.search(
     r"guid: ([0-9a-f]{32})",
-    open(os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game",
+    open(os.path.join(HERE, "..", "..", "Assets", "_Game",
                       "Presentation", "SideViewCamera.cs.meta"),
          encoding="utf-8").read()).group(1)
 

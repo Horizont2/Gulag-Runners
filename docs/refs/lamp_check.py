@@ -33,8 +33,8 @@ sys.path.insert(0, HERE)
 
 import arena_demo_geometry as geometry           # noqa: E402
 
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
-MATERIALS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Materials")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
+MATERIALS = os.path.join(HERE, "..", "..", "Assets", "_Game", "Materials")
 SHADER = "3c7e92a641b58d349af10e5b2d64c7f8"      # Gulag Runners / Lamp Sway
 
 TAU = 6.2831853

@@ -12,7 +12,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHOP = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Shop")
+SHOP = os.path.join(HERE, "..", "..", "Assets", "_Game", "Shop")
 PRICES = {0: 800, 1: 1600, 2: 3000}
 DAY = 10 * 10 + 5 * 15 + 25 + 3 * 40          # Purse: 10 matches, half won, first win, three dailies
 problems, notes = [], []

@@ -32,7 +32,7 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-UNITY = os.path.join(ROOT, "Gulag runners")
+UNITY = ROOT
 SIM = os.path.join(UNITY, "Assets", "_Game", "Sim")
 
 

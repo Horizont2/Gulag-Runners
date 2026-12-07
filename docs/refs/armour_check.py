@@ -36,7 +36,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-ASSETS = os.path.join(ROOT, "Gulag runners", "Assets")
+ASSETS = os.path.join(ROOT, "Assets")
 SCENES = os.path.join(ASSETS, "Scenes")
 
 ARMOUR_VIEW = "dc9bbc6e954a4d2f96ec0cc2d3a455e2"      # PlayerArmourView

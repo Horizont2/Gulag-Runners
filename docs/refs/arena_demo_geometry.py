@@ -15,7 +15,7 @@ import re
 from sim_motor_mirror import X, C
 
 SCENE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                     "..", "..", "Gulag runners", "Assets", "Scenes", "Arena_Forest.unity")
+                     "..", "..", "Assets", "Scenes", "Arena_Forest.unity")
 
 SIM_COLLIDER_GUID = "a92ea500d0103a36b3143c8a534b18b2"
 CHEST_GUID = "b133d746e1ad16c0613fc1ce415afb0c"
@@ -105,7 +105,7 @@ def _prefab(guid):
     if guid in _PREFABS:
         return _PREFABS[guid]
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                        "..", "..", "Gulag runners", "Assets")
+                        "..", "..", "Assets")
     path = None
     for base, _dirs, files in os.walk(root):
         for f in files:
@@ -1300,10 +1300,10 @@ def arena_scenes():
     import re as _re
 
     here = _os.path.dirname(_os.path.abspath(__file__))
-    scenes = _os.path.join(here, '..', '..', 'Gulag runners', 'Assets', 'Scenes')
+    scenes = _os.path.join(here, '..', '..', 'Assets', 'Scenes')
     found = []
 
-    pool = _os.path.join(here, '..', '..', 'Gulag runners', 'Assets', '_Game',
+    pool = _os.path.join(here, '..', '..', 'Assets', '_Game',
                          'Maps', 'MapPool.asset')
     if _os.path.exists(pool):
         text = open(pool, encoding='utf-8', errors='ignore').read()
@@ -1327,7 +1327,7 @@ def _asset_of(guid):
     import os as _os
     if not _ASSETS:
         root = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
-                             '..', '..', 'Gulag runners', 'Assets')
+                             '..', '..', 'Assets')
         for base, dirs, files in _os.walk(root):
             dirs[:] = [d for d in dirs if not d.startswith('.')]
             for f in files:

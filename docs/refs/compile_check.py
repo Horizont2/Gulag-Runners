@@ -30,7 +30,7 @@ import io, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-GAME = os.path.join(ROOT, "Gulag runners", "Assets", "_Game")
+GAME = os.path.join(ROOT, "Assets", "_Game")
 
 def _folders():
     """Every folder under _Game that holds C#, found rather than listed.

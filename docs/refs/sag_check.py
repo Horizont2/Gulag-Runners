@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sag_mirror as sm
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                      "..", "..", "Gulag runners", "Assets")
+                      "..", "..", "Assets")
 SHADER = os.path.join(ASSETS, "_Game", "Shaders", "SaggingSpan.shader")
 SETUP = os.path.join(ASSETS, "_Game", "Editor", "SaggingSpanSetup.cs")
 COMPONENT = os.path.join(ASSETS, "_Game", "Presentation", "SaggingSpan.cs")

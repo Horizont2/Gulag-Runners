@@ -33,7 +33,7 @@ import uuid
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game",
+OUT = os.path.join(HERE, "..", "..", "Assets", "_Game",
                    "Effects", "Textures")
 
 # A texture that is imported wrong is a texture that looks wrong for reasons nobody can see

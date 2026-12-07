@@ -19,7 +19,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-GAME = os.path.join(ROOT, "Gulag runners", "Assets", "_Game")
+GAME = os.path.join(ROOT, "Assets", "_Game")
 # Every screen reads one shared UiArt that all the packs fill, so what a screen asks for has to
 # be in SOME pack -- Core, mostly. The screens and the code that looks art up at runtime:
 SOURCES = [os.path.join(GAME, *p) for p in [

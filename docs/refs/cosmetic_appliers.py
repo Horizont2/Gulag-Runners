@@ -27,7 +27,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CATALOGUE = ROOT / "Gulag runners" / "Assets" / "_Game" / "Shop" / "Cosmetics.asset"
+CATALOGUE = ROOT / "Assets" / "_Game" / "Shop" / "Cosmetics.asset"
 
 # The colourways, as flat colours rather than as anything clever. Named after what the
 # shop calls them, and kept muted: this is prison cloth and scavenged metal, and a

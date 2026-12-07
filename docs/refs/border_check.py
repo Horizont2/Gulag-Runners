@@ -30,7 +30,7 @@ sys.path.insert(0, HERE)
 import arena_demo_geometry as geometry                       # noqa: E402
 from sim_motor_mirror import S, step, X, F, C, L, R, JMP  # noqa: E402
 
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
 
 # A floor narrower than this is a crate, not a storey.
 MIN_WIDTH = 2.0

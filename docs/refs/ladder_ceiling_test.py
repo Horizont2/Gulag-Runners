@@ -112,7 +112,7 @@ def egypt():
     import os
     here = os.path.dirname(os.path.abspath(__file__))
     return G.bake(G.Scene(os.path.join(
-        here, "..", "..", "Gulag runners", "Assets", "Scenes", "Arena_Egypt.unity")))
+        here, "..", "..", "Assets", "Scenes", "Arena_Egypt.unity")))
 
 
 def egypt_case():

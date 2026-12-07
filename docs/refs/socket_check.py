@@ -53,7 +53,7 @@ import fbx_reader                                  # noqa: E402
 import fixgeom_mirror as F                         # noqa: E402
 
 ROOT = os.path.join(HERE, "..", "..")
-ASSETS = os.path.join(ROOT, "Gulag runners", "Assets")
+ASSETS = os.path.join(ROOT, "Assets")
 PREFABS = os.path.join(ASSETS, "Prefabs")
 
 LOADOUT = "f45251f6651c01823ab78d6e297da412"       # PlayerLoadoutView

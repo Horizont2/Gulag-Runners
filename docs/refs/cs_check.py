@@ -39,7 +39,7 @@ import re
 import sys
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
-                      "Gulag runners", "Assets")
+                      "Assets")
 ROOT = ASSETS
 
 # Code that arrived as somebody else's zip: it compiled before it got here, and a rule
@@ -722,7 +722,7 @@ def main():
     # that started this rule was generated into _Leftovers, a folder the per-file rules
     # skip, and a check that skipped it too would have found nothing.
     sources, every, asmdefs = {}, {}, []
-    base = os.path.join(ASSETS, "..", "..")
+    base = os.path.join(ASSETS, "..")
 
     for root, dirs, names in os.walk(ASSETS):
         rel_root = os.path.relpath(root, base)

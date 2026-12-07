@@ -31,7 +31,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 GAME = os.path.join(ASSETS, "_Game")
 CATALOGUE = os.path.join(GAME, "Shop", "Cosmetics.asset")
 SCENES = os.path.join(ASSETS, "Scenes")
@@ -370,7 +370,7 @@ def main():
     nameplate = read(os.path.join(GAME, "Menu", "Road", "NameplateView.cs")) or ""
     knockout_fx = read(os.path.join(GAME, "Editor", "KnockoutFxBuilder.cs")) or ""
     packed = set()
-    packs_root = os.path.join(ASSETS, "..", "..", "UI Packs")
+    packs_root = os.path.join(ASSETS, "..", "UI Packs")
     if os.path.isdir(packs_root):
         for pack in os.listdir(packs_root):
             try:

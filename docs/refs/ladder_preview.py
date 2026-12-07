@@ -26,7 +26,7 @@ import fbx_reader                                # noqa: E402
 import ladder_check                              # noqa: E402
 from sim_motor_mirror import F                   # noqa: E402
 
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 
 SKY = (28, 32, 38)
 FLOOR = (96, 99, 104)

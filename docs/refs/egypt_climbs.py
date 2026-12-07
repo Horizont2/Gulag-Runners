@@ -32,7 +32,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENE = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes",
+SCENE = os.path.join(HERE, "..", "..", "Assets", "Scenes",
                      "loc3_new.unity")
 
 # (the ladder to copy, the x for the copy, the suffix for its name, why there)

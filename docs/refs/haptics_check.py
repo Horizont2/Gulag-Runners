@@ -30,7 +30,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HAPTICS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game",
+HAPTICS = os.path.join(HERE, "..", "..", "Assets", "_Game",
                        "Presentation", "Haptics.cs")
 
 

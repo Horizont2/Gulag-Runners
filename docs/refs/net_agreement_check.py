@@ -37,14 +37,14 @@ import sys
 import arena_demo_geometry as G
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
-LANLINK = os.path.join(HERE, "..", "..", "Gulag runners", "Assets",
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
+LANLINK = os.path.join(HERE, "..", "..", "Assets",
                        "_Game", "Net", "LanLink.cs")
-NETMATCH = os.path.join(HERE, "..", "..", "Gulag runners", "Assets",
+NETMATCH = os.path.join(HERE, "..", "..", "Assets",
                         "_Game", "Net", "NetMatch.cs")
-RELAY = os.path.join(HERE, "..", "..", "Gulag runners", "Assets",
+RELAY = os.path.join(HERE, "..", "..", "Assets",
                      "_Game", "Net", "RelayTransport.cs")
-SIMWORLD = os.path.join(HERE, "..", "..", "Gulag runners", "Assets",
+SIMWORLD = os.path.join(HERE, "..", "..", "Assets",
                         "_Game", "Sim", "World", "SimWorld.cs")
 
 # The arenas a match can be dealt into, from the MAP POOL rather than from a list kept

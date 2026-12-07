@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SCENES = ROOT / "Gulag runners" / "Assets" / "Scenes"
+SCENES = ROOT / "Assets" / "Scenes"
 GUID = "4e8b15c0d7a2496fb3e09c742a5d1f68"          # RoundIntroCamera.cs.meta
 
 ARENAS = ["Arena_Mine", "Arena_Forest", "Arena_Nordic fortress", "Arena_Egypt"]

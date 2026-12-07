@@ -50,7 +50,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GAME = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game")
+GAME = os.path.join(HERE, "..", "..", "Assets", "_Game")
 
 HUD = os.path.join(GAME, "Presentation", "HudView.cs")
 COMBAT = os.path.join(GAME, "Sim", "Core", "CombatMotor.cs")

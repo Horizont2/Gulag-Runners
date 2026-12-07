@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from item_art import Pen, hexc, INK  # noqa: E402
 
-OUT = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Effects", "Knockouts", "Textures")
+OUT = os.path.join(HERE, "..", "..", "Assets", "_Game", "Effects", "Knockouts", "Textures")
 WHITE = (255, 255, 255, 255)
 SIZE = 128
 
@@ -226,7 +226,7 @@ def folder(path, key):
             f.write(FOLDER.format(guid=guid(key)))
 
 
-MAT_TEMPLATE = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "ThirdParty", "Rain Particles", "Materials",
+MAT_TEMPLATE = os.path.join(HERE, "..", "..", "Assets", "ThirdParty", "Rain Particles", "Materials",
                             "Rain Sprite.mat")
 
 

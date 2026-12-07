@@ -25,7 +25,7 @@ table and forgot that the assets win.
 import os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-GAME = os.path.join(ROOT, "Gulag runners", "Assets", "_Game")
+GAME = os.path.join(ROOT, "Assets", "_Game")
 ITEMS = os.path.join(GAME, "Items")
 SIM = os.path.join(GAME, "Sim", "Items")
 

@@ -23,7 +23,7 @@ in a given tip, having first computed that substring from the live config.
 import io, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-GAME = os.path.join(ROOT, "Gulag runners", "Assets", "_Game")
+GAME = os.path.join(ROOT, "Assets", "_Game")
 
 SIM = os.path.join(GAME, "Sim", "Core")
 TIPS_FILE = os.path.join(GAME, "Menu", "MatchSearch.cs")

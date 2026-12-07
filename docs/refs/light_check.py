@@ -28,9 +28,9 @@ sys.path.insert(0, HERE)
 import arena_demo_geometry as geometry           # noqa: E402
 from sim_motor_mirror import F                   # noqa: E402
 
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
-SETTINGS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Settings")
-POOL = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Maps",
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
+SETTINGS = os.path.join(HERE, "..", "..", "Assets", "Settings")
+POOL = os.path.join(HERE, "..", "..", "Assets", "_Game", "Maps",
                     "MapPool.asset")
 
 # How far behind the fighters the haze must begin. Less and it is on them; a fighter is

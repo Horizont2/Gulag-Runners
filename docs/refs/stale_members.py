@@ -51,7 +51,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 SKIP = {"ThirdParty", "_Leftovers", "Plugins", "Packages", "TextMesh Pro"}
 
 # What a MonoBehaviour, ScriptableObject or Object already carries. A project type deriving
@@ -145,7 +145,7 @@ def strip(src):
 
 def sources():
     out = {}
-    base = os.path.join(ASSETS, "..", "..")
+    base = os.path.join(ASSETS, "..")
     for root, dirs, names in os.walk(ASSETS):
         if set(os.path.relpath(root, base).replace("\\", "/").split("/")) & SKIP:
             continue

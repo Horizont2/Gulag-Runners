@@ -20,7 +20,7 @@ from PIL import Image, ImageChops, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "backdrop_src")
-OUT = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Effects", "Backdrops")
+OUT = os.path.join(HERE, "..", "..", "Assets", "_Game", "Effects", "Backdrops")
 
 # The sky behind each arena at 0-12 degrees above the horizon, sampled from its skybox
 # texture (Fantasy Skybox FREE). The layers converge on this, so a layer is only ever a

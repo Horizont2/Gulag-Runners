@@ -24,7 +24,7 @@ overridden on the instance is assigned, and the report says where from.
 import io, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-ASSETS = os.path.join(ROOT, "Gulag runners", "Assets")
+ASSETS = os.path.join(ROOT, "Assets")
 OURS = (os.path.join(ASSETS, "_Game"),)
 SEARCH = (os.path.join(ASSETS, "Scenes"), os.path.join(ASSETS, "Prefabs"),
           os.path.join(ASSETS, "_Game"))
@@ -226,7 +226,7 @@ def _value_types():
         return _OURS
 
     _OURS = set()
-    for base, _, files in os.walk(os.path.join(ROOT, "Gulag runners", "Assets", "_Game")):
+    for base, _, files in os.walk(os.path.join(ROOT, "Assets", "_Game")):
         for f in files:
             if not f.endswith(".cs"):
                 continue

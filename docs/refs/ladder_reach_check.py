@@ -272,7 +272,7 @@ def fault_injection():
     Egypt and Mine actually have and the same code must report it unreachable.
     """
     global ok
-    path = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes",
+    path = os.path.join(HERE, "..", "..", "Assets", "Scenes",
                         "Arena_Forest.unity")
     if not os.path.exists(path):
         print("  (no Arena_Forest to injure, so the fault injection was skipped)")
@@ -308,7 +308,7 @@ def main():
     print("ladder_reach_check: every storey is reachable from the one below it")
 
     scenes = sorted(glob.glob(os.path.join(
-        HERE, "..", "..", "Gulag runners", "Assets", "Scenes", "*.unity")))
+        HERE, "..", "..", "Assets", "Scenes", "*.unity")))
     for path in scenes:
         arena(path)
 

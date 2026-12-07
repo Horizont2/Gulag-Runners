@@ -12,14 +12,14 @@ PrefabInstance that owns it, not from an m_Father of its own.
 """
 import io, os, re, sys, glob
 
-OURS = ("Gulag runners/Assets/Scenes/", "Gulag runners/Assets/Prefabs/",
-        "Gulag runners/Assets/_Game/")
+OURS = ("Assets/Scenes/", "Assets/Prefabs/",
+        "Assets/_Game/")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 
 
 def guid_index():
     found = {}
-    for root, _, files in os.walk(os.path.join(ROOT, "Gulag runners/Assets")):
+    for root, _, files in os.walk(os.path.join(ROOT, "Assets")):
         for f in files:
             if not f.endswith(".meta"):
                 continue
@@ -277,7 +277,7 @@ def tuning_drift():
     short list is easy to scan, and a share sitting at an old metre value stands out of
     it immediately.
     """
-    cs = os.path.join(ROOT, "Gulag runners/Assets/_Game/Presentation")
+    cs = os.path.join(ROOT, "Assets/_Game/Presentation")
     defaults = {}
     for name in ("CombatTuning.cs", "MovementTuning.cs"):
         path = os.path.join(cs, name)
@@ -292,7 +292,7 @@ def tuning_drift():
             defaults.setdefault(m.group(1), 0.0)
 
     shown = 0
-    for path in sorted(glob.glob(os.path.join(ROOT, "Gulag runners/Assets/Scenes/*.unity"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "Assets/Scenes/*.unity"))):
         drift = []
         for m in re.finditer(r"^    (\w+): (-?[\d.]+)$", io.open(
                 path, encoding="utf-8", errors="replace").read(), re.M):
@@ -318,7 +318,7 @@ def main():
     total = 0
     files = []
     for pat in ("**/*.unity", "**/*.prefab"):
-        files += glob.glob(os.path.join(ROOT, "Gulag runners/Assets", pat), recursive=True)
+        files += glob.glob(os.path.join(ROOT, "Assets", pat), recursive=True)
     for p in sorted(files):
         if not any(os.path.relpath(p, ROOT).replace(os.sep, "/").startswith(o) for o in OURS):
             continue

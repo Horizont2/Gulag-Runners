@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 import arm_combat                                        # noqa: E402
 import arm_mirror                                        # noqa: E402
 
-SIM = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Sim")
+SIM = os.path.join(HERE, "..", "..", "Assets", "_Game", "Sim")
 ARM_CS = os.path.join(SIM, "Core", "ArmConfig.cs")
 ITEMS_CS = os.path.join(SIM, "Items", "ItemTable.cs")
 

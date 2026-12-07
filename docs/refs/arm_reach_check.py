@@ -45,7 +45,7 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-ASSETS = os.path.join(ROOT, "Gulag runners", "Assets")
+ASSETS = os.path.join(ROOT, "Assets")
 
 # How much of the arm's full length the goal may ask for. Not 1.0: an arm held dead
 # straight at every angle is a mannequin, and leaves nothing for the small disagreements

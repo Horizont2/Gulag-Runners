@@ -49,7 +49,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
 EGYPT = os.path.join(SCENES, "loc3_new.unity")
 
 # the mine's slab here  <-  his slab there, and the FRONT edge to pull it to.

@@ -65,7 +65,7 @@ import array, io, math, os, random, struct, uuid, zlib
 
 RATE = 22050
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                   "..", "..", "Gulag runners", "Assets", "_Game", "Audio", "Placeholder")
+                   "..", "..", "Assets", "_Game", "Audio", "Placeholder")
 
 # Fixed, so a re-run produces byte-identical files and a diff stays empty unless the recipe
 # changed. A placeholder that churns every build is a placeholder nobody will dare replace.

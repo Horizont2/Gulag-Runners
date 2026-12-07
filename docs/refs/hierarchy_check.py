@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 
 from arena_demo_geometry import Scene, _docs, _ref, _field, SIM_COLLIDER_GUID
 
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 SCENES = os.path.join(ASSETS, "Scenes")
 TIDY = os.path.join(ASSETS, "_Game", "Editor", "HierarchyTidy.cs")
 

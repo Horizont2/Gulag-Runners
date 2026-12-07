@@ -25,7 +25,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 EDITOR = os.path.join(ASSETS, "_Game", "Editor")
 SET = os.path.join(ASSETS, "_Game", "UI", "UI Sprites.asset")
 

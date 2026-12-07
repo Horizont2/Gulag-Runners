@@ -38,7 +38,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
 
 # What a fighter instance may not override, because the prefab is the fact.
 FIELDS = ("m_LocalScale.x", "m_LocalScale.y", "m_LocalScale.z")
@@ -56,7 +56,7 @@ def prefab_scale(guid):
     """The root scale of a prefab, by guid -- the fact a scene override has to agree with."""
     if guid in _PREFABS:
         return _PREFABS[guid]
-    assets = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+    assets = os.path.join(HERE, "..", "..", "Assets")
     found = None
     for base, dirs, files in os.walk(assets):
         dirs[:] = [d for d in dirs if d not in ("Library", "Temp")]

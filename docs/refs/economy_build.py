@@ -13,8 +13,8 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHOP = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Shop")
-META = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Meta")
+SHOP = os.path.join(HERE, "..", "..", "Assets", "_Game", "Shop")
+META = os.path.join(HERE, "..", "..", "Assets", "_Game", "Meta")
 
 SHOP_OFFERS_SCRIPT = "9e4b2c7d1a3f4b6e8c0d2f4a6b8c0e13"   # Meta/ShopOffers.cs
 SHOP_OFFERS_ASSET = "b1d3f5a7c9e2468ab0c2d4e6f8a1b3c5"    # Shop/ShopOffers.asset

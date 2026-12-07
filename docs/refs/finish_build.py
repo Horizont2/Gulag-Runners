@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import item_art  # noqa: E402
 
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 PACK = os.path.join(ASSETS, "ThirdParty", "FlexUnit", "MedievalWeaponPack")
 ATLAS = os.path.join(PACK, "Textures", "Color_Atlas1.png")
 ATLAS_MAT = os.path.join(PACK, "Materials", "Atlas.mat")

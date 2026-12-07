@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ground_mirror as gm
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                      "..", "..", "Gulag runners", "Assets")
+                      "..", "..", "Assets")
 MATERIAL_FOLDER = os.path.join(ASSETS, "_Game", "Materials")
 SHADER = os.path.join(ASSETS, "_Game", "Shaders", "ArenaGround.shader")
 SETUP = os.path.join(ASSETS, "_Game", "Editor", "ArenaGroundSetup.cs")

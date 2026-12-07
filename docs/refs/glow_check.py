@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arena_demo_geometry as geometry   # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-ASSETS = os.path.join(ROOT, "Gulag runners", "Assets")
+ASSETS = os.path.join(ROOT, "Assets")
 GAME = os.path.join(ASSETS, "_Game")
 
 # The scenes a match is played in, ASKED FOR rather than listed.
@@ -148,7 +148,7 @@ def ui_halos():
     builder reads today.
     """
     here = os.path.dirname(os.path.abspath(__file__))
-    scenes = os.path.join(here, "..", "..", "Gulag runners", "Assets", "Scenes")
+    scenes = os.path.join(here, "..", "..", "Assets", "Scenes")
     out = []
     for name in sorted(os.listdir(scenes)):
         if not name.endswith(".unity"):

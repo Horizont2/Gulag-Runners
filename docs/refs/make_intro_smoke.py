@@ -42,7 +42,7 @@ import uuid
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Effects")
+OUT = os.path.join(HERE, "..", "..", "Assets", "_Game", "Effects")
 
 # Wide, because a split-screen half is 4.33:1 and a layer has to cover one with room to
 # slide. Four to one, at a size that is nothing on a phone once it is compressed.

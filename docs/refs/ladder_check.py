@@ -40,7 +40,7 @@ import arena_demo_geometry as geometry           # noqa: E402
 import fbx_reader                                # noqa: E402
 from sim_motor_mirror import F                   # noqa: E402
 
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 LADDERS = ("St", "St2")
 
 # What a ladder in this arena has to be. Wide enough to climb, flat enough to stand

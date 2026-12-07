@@ -33,7 +33,7 @@ on a machine with a GPU.
 import io, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-GAME = os.path.join(ROOT, "Gulag runners", "Assets", "_Game")
+GAME = os.path.join(ROOT, "Assets", "_Game")
 SHADERS = os.path.join(GAME, "Shaders")
 
 TYPES = ("2D", "3D", "Cube", "CubeArray", "2DArray", "Any",

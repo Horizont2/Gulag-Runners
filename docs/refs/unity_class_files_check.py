@@ -14,7 +14,7 @@ import pathlib
 import re
 import sys
 
-GAME = pathlib.Path(__file__).resolve().parents[2] / "Gulag runners" / "Assets" / "_Game"
+GAME = pathlib.Path(__file__).resolve().parents[2] / "Assets" / "_Game"
 BASES = ("MonoBehaviour", "ScriptableObject", "EditorWindow", "StateMachineBehaviour")
 # Nested helpers that are only ever added from code at runtime, never saved in a scene.
 ALLOWED = {("ShopList.cs", "ShopRowTouch")}

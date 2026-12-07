@@ -31,7 +31,7 @@ sys.path.insert(0, HERE)
 
 import fbx_reader                                    # noqa: E402
 
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 SCENES = os.path.join(ASSETS, "Scenes")
 
 FIGHTER = 1.8

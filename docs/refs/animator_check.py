@@ -17,7 +17,7 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-ASSETS = os.path.join(ROOT, "Gulag runners", "Assets")
+ASSETS = os.path.join(ROOT, "Assets")
 SCENES = os.path.join(ASSETS, "Scenes")
 
 # Fields on PlayerAnimator that name a state. Everything else on it is a number or a flag.

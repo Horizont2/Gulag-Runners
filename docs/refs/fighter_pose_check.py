@@ -26,7 +26,7 @@ import re
 import sys
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                      "..", "..", "Gulag runners", "Assets")
+                      "..", "..", "Assets")
 
 # A centimetre. Below this nobody can see it and nobody should be asked to chase it.
 TOLERANCE = 0.01

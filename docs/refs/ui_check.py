@@ -48,7 +48,7 @@ the other two sections are here at all:
 import io, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-ASSETS = os.path.join(ROOT, "Gulag runners", "Assets")
+ASSETS = os.path.join(ROOT, "Assets")
 GAME = os.path.join(ASSETS, "_Game")
 SCENES = os.path.join(ASSETS, "Scenes")
 
@@ -114,7 +114,7 @@ FLOORED = {
 }
 
 GAME = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                    "..", "..", "Gulag runners", "Assets", "_Game")
+                    "..", "..", "Assets", "_Game")
 
 
 def floored(key):
@@ -343,7 +343,7 @@ def fallbacks(src, cls):
 
 def build_scenes():
     """Scene names in EditorBuildSettings, enabled ones first in their build order."""
-    path = os.path.join(ROOT, "Gulag runners", "ProjectSettings",
+    path = os.path.join(ROOT, "ProjectSettings",
                         "EditorBuildSettings.asset")
     if not os.path.exists(path):
         return None

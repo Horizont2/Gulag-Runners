@@ -32,7 +32,7 @@ sys.path.insert(0, HERE)
 
 import arena_demo_geometry as geometry           # noqa: E402
 
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
 SAG = "2a9d7e13c6b84f05927ad3e81b5c046f"          # SaggingSpan
 
 G = 9.81

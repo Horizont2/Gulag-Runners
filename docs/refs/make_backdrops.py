@@ -51,7 +51,7 @@ import uuid
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game",
+OUT = os.path.join(HERE, "..", "..", "Assets", "_Game",
                    "Effects", "Backdrops")
 
 # --------------------------------------------------------------- what the camera makes true

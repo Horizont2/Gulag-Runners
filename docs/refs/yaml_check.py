@@ -31,7 +31,7 @@ except ImportError:                                   # pragma: no cover
     sys.exit(0)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 
 # Only the project's own, and the prefabs it instances. Imported art packages are
 # thousands of files nobody here edits by hand, and this is a check on hand edits.

@@ -23,7 +23,7 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENE = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes",
+SCENE = os.path.join(HERE, "..", "..", "Assets", "Scenes",
                      "Arena_Forest.unity")
 
 # Unity's primitives, as the size of the mesh in its OWN space. The Cylinder being TWO

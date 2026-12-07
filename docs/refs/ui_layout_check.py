@@ -29,7 +29,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EDITOR = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Editor")
+EDITOR = os.path.join(HERE, "..", "..", "Assets", "_Game", "Editor")
 
 BUILDERS = ("HudBuilder.cs", "MenuBuilder.cs", "SearchBuilder.cs", "ResultBuilder.cs",
             "ShopBuilder.cs", "PuzzleBuilder.cs")

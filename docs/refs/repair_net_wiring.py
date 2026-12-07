@@ -27,7 +27,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
 
 NET = "cae8e2321fdb4beb8bec4cb9b44d3a02"
 HUD_VIEW = "ff6dbf8f625c60d4b867931f91808b56"

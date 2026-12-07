@@ -4,7 +4,7 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSET = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Shop", "Cosmetics.asset")
+ASSET = os.path.join(HERE, "..", "..", "Assets", "_Game", "Shop", "Cosmetics.asset")
 
 SLOTS = ["Runner", "Weapon", "Knockout", "Plate", "Lock", "Pose"]
 PLATE_PARTS = ["Banner", "Frame", "Title", "Ink", "Badge"]

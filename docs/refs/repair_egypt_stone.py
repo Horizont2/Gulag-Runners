@@ -37,7 +37,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENE = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes",
+SCENE = os.path.join(HERE, "..", "..", "Assets", "Scenes",
                      "loc3_new.unity")
 
 SWORD = "bdca320f74588434f875e8e66dbaba74"      # Sword_WallMount.fbx

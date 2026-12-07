@@ -59,7 +59,7 @@ sys.path.insert(0, HERE)
 
 import arena_demo_geometry as geometry                        # noqa: E402
 
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 SCENE = os.path.join(ASSETS, "Scenes", "loc3_new.unity")
 GRADE = os.path.join(ASSETS, "Settings", "Arena_Egypt_Grade.asset")
 

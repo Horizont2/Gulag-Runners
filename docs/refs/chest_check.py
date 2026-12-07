@@ -31,7 +31,7 @@ sys.path.insert(0, HERE)
 import arena_demo_geometry as geometry                        # noqa: E402
 from sim_motor_mirror import S, step, X, F, C, L, R, UP        # noqa: E402
 
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
 
 # Close enough to a chest to open it. docs/03's reach box is about this, and the exact
 # number changes nothing here: it is the same for both players.

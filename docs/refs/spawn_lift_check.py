@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 
 from sim_motor_mirror import C, ONE                             # noqa: E402
 
-MOTOR = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Sim", "Core",
+MOTOR = os.path.join(HERE, "..", "..", "Assets", "_Game", "Sim", "Core",
                      "PlayerMotor.cs")
 
 ok = True

@@ -40,7 +40,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GAME = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game")
+GAME = os.path.join(HERE, "..", "..", "Assets", "_Game")
 
 
 def read(path):

@@ -40,7 +40,7 @@ import arena_demo_geometry as geometry           # noqa: E402
 import sim_motor_mirror as m                     # noqa: E402
 from sim_motor_mirror import S, step, X, F, C, JMP   # noqa: E402
 
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
 
 # A storey is a floor wide enough to fight on. Anything narrower is a crate.
 MIN_WIDTH = 2.0
@@ -273,7 +273,7 @@ def only_by_ladder(w, floors, problems, notes):
     notes.append(f"  {tried} jump(s) tried from along the storeys; none reached the one above")
 
 
-PREFABS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Prefabs")
+PREFABS = os.path.join(HERE, "..", "..", "Assets", "Prefabs")
 
 
 def drawn_depth(problems, notes):

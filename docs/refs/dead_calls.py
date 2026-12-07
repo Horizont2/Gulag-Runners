@@ -23,7 +23,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-ASSETS = ROOT / "Gulag runners" / "Assets"
+ASSETS = ROOT / "Assets"
 
 HEAD = re.compile(r"^      - m_Target: \{fileID: 0\}$")
 ITEM = re.compile(r"^      - ")

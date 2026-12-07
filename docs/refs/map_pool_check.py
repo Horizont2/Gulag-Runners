@@ -25,7 +25,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROJECT = os.path.join(HERE, "..", "..", "Gulag runners")
+PROJECT = os.path.join(HERE, "..", "..")
 ASSETS = os.path.join(PROJECT, "Assets")
 POOL = os.path.join(ASSETS, "_Game", "Maps", "MapPool.asset")
 BUILD = os.path.join(PROJECT, "ProjectSettings", "EditorBuildSettings.asset")

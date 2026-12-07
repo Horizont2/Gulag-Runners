@@ -69,7 +69,7 @@ import sys
 import fbx_reader
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-ASSETS = ROOT / "Gulag runners" / "Assets"
+ASSETS = ROOT / "Assets"
 FIGHTERS = ["Prefabs/Player 1.prefab", "Prefabs/Player 2.prefab"]
 
 SOCKET_GUID = "3f7c21d4a8b94e6f9c05d2173ae8b640"      # WeaponSocket.cs.meta

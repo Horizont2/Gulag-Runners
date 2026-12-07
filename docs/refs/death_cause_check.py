@@ -32,7 +32,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SIM = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game", "Sim")
+SIM = os.path.join(HERE, "..", "..", "Assets", "_Game", "Sim")
 
 # What each calling context must say. The key is the file the call is in; the test is a
 # phrase that must appear in the lines just before the call, so a call that moves to another

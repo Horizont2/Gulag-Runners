@@ -8,8 +8,8 @@ the Figma rate limit lifted -- so the work had to be worked out again from scrat
 that only exists in something that gets summarised is a script you have not written.
 
 It also means the screens cannot drift from the game. Every name, price and count below is
-read out of Gulag runners/Assets/_Game/Shop/Cosmetics.asset and
-Gulag runners/Assets/_Game/Meta/Purse.cs, so a cosmetic renamed in Unity is renamed in the
+read out of Assets/_Game/Shop/Cosmetics.asset and
+Assets/_Game/Meta/Purse.cs, so a cosmetic renamed in Unity is renamed in the
 mock-up the next time this runs. The old Screens page was wrong precisely because it had
 been typed by hand from a catalogue that then changed.
 
@@ -27,7 +27,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GAME = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game")
+GAME = os.path.join(HERE, "..", "..", "Assets", "_Game")
 CATALOGUE = os.path.join(GAME, "Shop", "Cosmetics.asset")
 PURSE = os.path.join(GAME, "Meta", "Purse.cs")
 

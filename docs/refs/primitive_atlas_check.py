@@ -34,7 +34,7 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+ASSETS = os.path.join(HERE, "..", "..", "Assets")
 SCENES = os.path.join(ASSETS, "Scenes")
 
 # Unity's built-in meshes, by fileID inside the default resources.

@@ -34,7 +34,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-ASSETS = ROOT / "Gulag runners" / "Assets"
+ASSETS = ROOT / "Assets"
 
 # Script guids, read from the project rather than typed, except TMP's -- it lives in a
 # package, so it has no .meta under Assets and is identified by what it serialises.

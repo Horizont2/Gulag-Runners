@@ -5,7 +5,7 @@ not read as fast, it reads as BROKEN -- wherever two choices are close it stutte
 spot, and no amount of tuning the choices fixes it, because the fault is the rate. That is
 not something you can see reliably by eye in a fight, and it is trivial to count here.
 
-Mirrors Gulag runners/Assets/_Game/Sim/Core/BotBrain.cs and BotConfig.cs."""
+Mirrors Assets/_Game/Sim/Core/BotBrain.cs and BotConfig.cs."""
 from sim_motor_mirror import M, F, C, L, R, UP, DN, JMP
 from loot_mirror import Rng, ITEMS
 import arm_combat as AC

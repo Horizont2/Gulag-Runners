@@ -22,9 +22,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENES = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Scenes")
-SETTINGS = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "Settings")
-GAME = os.path.join(HERE, "..", "..", "Gulag runners", "Assets", "_Game")
+SCENES = os.path.join(HERE, "..", "..", "Assets", "Scenes")
+SETTINGS = os.path.join(HERE, "..", "..", "Assets", "Settings")
+GAME = os.path.join(HERE, "..", "..", "Assets", "_Game")
 
 
 def read(path):
@@ -176,7 +176,7 @@ def per_object_limit():
 def asset_paths():
     """guid -> asset path, so a prefab instance can be read back to its prefab."""
     out = {}
-    root = os.path.join(HERE, "..", "..", "Gulag runners", "Assets")
+    root = os.path.join(HERE, "..", "..", "Assets")
     for where, _, files in os.walk(root):
         for f in files:
             if not f.endswith(".meta"):

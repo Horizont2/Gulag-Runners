@@ -40,7 +40,7 @@ import sys
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROJECT = os.path.join(HERE, "..", "..", "Gulag runners")
+PROJECT = os.path.join(HERE, "..", "..")
 ASSETS = os.path.join(PROJECT, "Assets")
 SCENES = os.path.join(ASSETS, "Scenes")
 

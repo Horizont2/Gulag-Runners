@@ -35,7 +35,7 @@ import ground_mirror as gm
 from arena_demo_geometry import Scene, _docs, _ref, _field
 
 PACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
-                    "Gulag runners", "Assets", "Game Buffs",
+                    "Assets", "Game Buffs",
                     "Free Stylized Textures", "Textures")
 
 # The sets ArenaGroundSetup hangs on each material.
