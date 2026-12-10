@@ -32,16 +32,22 @@ namespace Unity.Services.Core
 
 namespace Unity.Services.Authentication
 {
-    public class AuthenticationService
+    public static class AuthenticationService
     {
-        public static AuthenticationService Instance { get; } = new AuthenticationService();
-        public bool IsSignedIn { get; set; }
-        public string PlayerId { get; set; }
-        public string PlayerName { get; set; }
-        public Task SignInAnonymouslyAsync() => Task.CompletedTask;
-        public Task<string> UpdatePlayerNameAsync(string name) => Task.FromResult(name);
-        public Task<string> GetPlayerNameAsync() => Task.FromResult("");
+        public static IAuthenticationService Instance { get; } = null;
     }
+
+    public interface IAuthenticationService
+    {
+        bool IsSignedIn { get; }
+        string PlayerId { get; }
+        string PlayerName { get; }
+        Task SignInAnonymouslyAsync(SignInOptions options = null);
+        Task<string> UpdatePlayerNameAsync(string playerName);
+        Task<string> GetPlayerNameAsync(bool autoGenerate = true);
+    }
+
+    public class SignInOptions { public bool CreateAccount { get; set; } }
 }
 
 namespace Unity.Services.Multiplayer

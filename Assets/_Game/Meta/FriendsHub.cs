@@ -279,7 +279,7 @@ namespace GulagRunners.Meta
         /// </summary>
         static async Task<string> Tag()
         {
-            AuthenticationService auth = AuthenticationService.Instance;
+            IAuthenticationService auth = AuthenticationService.Instance;
             string have = auth.PlayerName;
             if (string.IsNullOrEmpty(have)) have = await auth.GetPlayerNameAsync();
 
