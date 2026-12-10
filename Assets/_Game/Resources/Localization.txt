@@ -33,6 +33,7 @@ Best value	Найвигідніше	Najlepsza oferta	Bester Preis	Meilleure offr
 BEST {0:N0}	РЕКОРД {0:N0}	REKORD {0:N0}	BESTWERT {0:N0}	RECORD {0:N0}	RÉCORD {0:N0}	RECORDE {0:N0}	RECORD {0:N0}	EN İYİ {0:N0}	REKORD {0:N0}	RECORD {0:N0}	TERBAIK {0:N0}
 BODY	КОРПУС	KORPUS	GEHÄUSE	CORPS	CUERPO	CORPO	CORPO	GÖVDE	TĚLO	BEHUIZING	BADAN
 BOLTS	БОЛТИ	ŚRUBY	BOLZEN	RIVETS	PERNOS	PARAFUSOS	BULLONI	CIVATALAR	ŠROUBY	BOUTEN	BAUT
+BOT {0}	БОТ {0}	BOT {0}	BOT {0}	BOT {0}	BOT {0}	BOT {0}	BOT {0}	BOT {0}	BOT {0}	BOT {0}	BOT {0}
 Both rows are yours. Keep climbing.	Обидва ряди твої. Піднімайся далі.	Oba rzędy są twoje. Wspinaj się dalej.	Beide Reihen gehören dir. Klettere weiter.	Les deux rangées sont à toi. Continue de grimper.	Las dos filas son tuyas. Sigue subiendo.	As duas fileiras são suas. Continue subindo.	Entrambe le file sono tue. Continua a salire.	İki sıra da senin. Tırmanmaya devam et.	Obě řady jsou tvoje. Šplhej dál.	Beide rijen zijn van jou. Blijf klimmen.	Kedua baris milikmu. Terus naik.
 BOUGHT: {0}	КУПЛЕНО: {0}	KUPIONO: {0}	GEKAUFT: {0}	ACHETÉ : {0}	COMPRADO: {0}	COMPRADO: {0}	ACQUISTATO: {0}	SATIN ALINDI: {0}	KOUPENO: {0}	GEKOCHT: {0}	DIBELI: {0}
 Bronze	Бронза	Brąz	Bronze	Bronze	Bronce	Bronze	Bronzo	Bronz	Bronz	Brons	Perunggu

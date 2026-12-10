@@ -322,7 +322,7 @@ namespace GulagRunners.GameEditor
         {
             Transform bar = view.transform.Find("Top Bar");
             if (bar == null) return;
-            foreach (string old in new[] { "Plate / P1", "Plate / P2", "Plate / Clock" })
+            foreach (string old in new[] { "Plate / P1", "Plate / P2", "Plate / Clock", "Squad / Mate", "Squad / Foe" })
             {
                 Transform t = bar.Find(old);
                 if (t != null) Object.DestroyImmediate(t.gameObject);
@@ -342,6 +342,62 @@ namespace GulagRunners.GameEditor
             ranks.left = Patch(p1.rectTransform, art, true);
             ranks.right = Patch(p2.rectTransform, art, false);
             EditorUtility.SetDirty(ranks);
+
+            view.mateRow = Mate(bar, art, view, "Squad / Mate", 36, true);
+            view.foeRow = Mate(bar, art, view, "Squad / Foe", DesignW - 36 - 586, false);
+            EditorUtility.SetDirty(view);
+        }
+
+        /// <summary>
+        /// Two on two's second fighter of a side, on a slim plate under the side's own: the
+        /// name at the outer end like the main one's, a short bar towards the middle that
+        /// drains the same way, and a knockout tag over it. Hidden until HudView is told
+        /// the match is a squad one.
+        /// </summary>
+        static HudMate Mate(Transform parent, UiArt art, HudView view, string name, float fx, bool left)
+        {
+            const float w = 586f, h = 66f, top = 16f + 156f + 6f;
+            float k = Readout;
+            Image plate = Plate(parent, art, name, fx, top, w, h, left ? 0f : 1f);
+            plate.color = new Color(1f, 1f, 1f, 0.86f);
+            RectTransform pr = plate.rectTransform;
+
+            // Inside the plate, measured from its outer end so the right one is a mirror.
+            float X(float x, float width) => (left ? x : w - x - width) * k;
+
+            Image mainFrame = view.bar1 != null ? view.bar1.frame as Image : null;
+            Image mainFill = view.bar1 != null ? view.bar1.fill as Image : null;
+            Sprite frameSprite = mainFrame != null ? mainFrame.sprite : art.Get("hud/bar/frame");
+            Sprite fillSprite = mainFill != null ? mainFill.sprite : art.Get("hud/bar/fill");
+
+            HudMate row = new HudMate { root = plate.gameObject };
+
+            TextMeshProUGUI label = Txt("Name", pr, "RUNNER", art.display, 24f * k, art.Colour("text", Color.white),
+                                        left ? TextAlignmentOptions.Left : TextAlignmentOptions.Right, false);
+            label.overflowMode = TextOverflowModes.Ellipsis;
+            At(label.rectTransform, X(22f, 214f), 14f * k, 214f * k, 38f * k);
+            row.name = label;
+
+            const float barW = 318f, barH = 26f, inset = 5f;
+            Image frame = Img("Health", pr, frameSprite);
+            frame.type = Image.Type.Sliced;
+            RectTransform fr = At(frame.rectTransform, X(248f, barW), 20f * k, barW * k, barH * k);
+            Image fill = Img("Fill", fr, fillSprite);
+            fill.type = Image.Type.Sliced;
+            RectTransform fl = fill.rectTransform;
+            fl.anchorMin = fl.anchorMax = new Vector2(left ? 0f : 1f, 1f);
+            fl.pivot = new Vector2(left ? 0f : 1f, 1f);
+            fl.sizeDelta = new Vector2(barW - inset * 2f, barH - inset * 2f) * k;
+            fl.anchoredPosition = new Vector2(left ? inset : -inset, -inset) * k;
+            row.bar = new HudBar { frame = frame, fill = fill, fillRect = fl };
+
+            TextMeshProUGUI down = Txt("Down", fr, "KNOCKOUT", art.display, 20f * k, art.Colour("danger", Color.red));
+            Fill(down.rectTransform);
+            down.gameObject.SetActive(false);
+            row.down = down;
+
+            plate.gameObject.SetActive(false);
+            return row;
         }
 
         static Image Plate(Transform parent, UiArt art, string name, float fx, float fy, float w, float h, float anchorX)

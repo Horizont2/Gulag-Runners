@@ -77,7 +77,6 @@ namespace GulagRunners.Net
         float _startedAt;
         float _nextDropSay;
         float _leaveAt = -1f;
-        PlayerController _shownFoe;
 
         void Awake()
         {
@@ -190,11 +189,11 @@ namespace GulagRunners.Net
 
             if (hud != null)
             {
-                hud.followTheDevice = false;
-                hud.localPlayer = 0;
-                hud.player1 = mine;
-                hud.player2 = match.Opponent(mine) ?? match.fighters[(seat + 1) & 3];
-                _shownFoe = hud.player2;
+                int foe = (seat & 1) ^ 1;
+                int[] order = { seat, seat ^ 2, foe, foe + 2 };
+                string[] names = new string[order.Length];
+                for (int i = 0; i < order.Length; i++) names[i] = NameAt(order[i]);
+                hud.Squad(mine, match.fighters[seat ^ 2], match.fighters[foe], match.fighters[foe + 2], names);
             }
 
             if (result != null)
@@ -264,8 +263,6 @@ namespace GulagRunners.Net
             for (int i = 0; i < match.fighters.Count; i++)
                 if (match.fighters[i] != null)
                     match.fighters[i].RenderAt(_accumulator / PlayerController.SecondsPerTick);
-
-            FollowTheFoe();
         }
 
         /// <summary>A person's seat whose input for this tick has not arrived, or -1.</summary>
@@ -440,14 +437,30 @@ namespace GulagRunners.Net
             return n;
         }
 
-        void FollowTheFoe()
+        /// <summary>The name over a seat's bar: the save's for this player, the session's for the
+        /// others, and BOT 1, BOT 2... in seat order for the computer's.</summary>
+        string NameAt(int s)
         {
-            if (hud == null) return;
-            PlayerController foe = match.Opponent(match.fighters[seat]);
-            if (foe == null || foe == _shownFoe) return;
-            _shownFoe = foe;
-            hud.player2 = foe;
+            string n = "";
+            if (s == seat)
+            {
+                PlayerProgress me = PlayerProgress.Instance;
+                n = me != null ? me.playerName : "";
+                if (string.IsNullOrEmpty(n)) n = Loc.T("YOU");
+            }
+            else if (_found.SeatNames != null && s < _found.SeatNames.Length && !Bot(s))
+                n = _found.SeatNames[s];
+
+            if (string.IsNullOrEmpty(n))
+            {
+                int number = 0;
+                for (int i = 0; i <= s; i++) if (i != seat && Bot(i)) number++;
+                n = Loc.F("BOT {0}", Mathf.Max(1, number));
+            }
+            return Loc.Caps(n);
         }
+
+        bool Bot(int s) => _found.SeatBots == null || s >= _found.SeatBots.Length || _found.SeatBots[s];
 
         // ------------------------------------------------------------------ leaving
 

@@ -151,6 +151,21 @@ namespace GulagRunners.Game
         [System.NonSerialized] public float chipShown = -1f;
     }
 
+    /// <summary>
+    /// The second fighter of a side in two on two: a short bar under the side's main one,
+    /// with the name beside it and a knockout tag over it while they are down.
+    /// </summary>
+    [Serializable]
+    public sealed class HudMate
+    {
+        [Tooltip("The whole row. Hidden outside two on two.")]
+        public GameObject root;
+        public HudBar bar = new HudBar();
+        public Graphic name;
+        [Tooltip("Optional. Shown over the row while this fighter is knocked out.")]
+        public Graphic down;
+    }
+
     /// <summary>One square of the equipment column, and which slot it is reading.</summary>
     [Serializable]
     public sealed class HudSlot
@@ -300,6 +315,16 @@ namespace GulagRunners.Game
                  "they can be set per scene without a build.")]
         public string player1Name = "RUNNER_1";
         public string player2Name = "RUNNER_2";
+
+        [Header("Two on two")]
+        [Tooltip("Under bar one: this player's partner.")]
+        public HudMate mateRow = new HudMate();
+        [Tooltip("Under bar two: the second opponent.")]
+        public HudMate foeRow = new HudMate();
+
+        bool _squad;
+        PlayerController _mate, _otherFoe;
+        readonly string[] _squadNames = new string[4];
 
         [Tooltip("Optional. \"ROUND 1 / 3\", under the clock. A match is a series of " +
                  "rounds and nothing on screen said which one this was.")]
@@ -483,6 +508,8 @@ namespace GulagRunners.Game
 
             PaintBar(bar1, player1, localPlayer == 0);
             PaintBar(bar2, player2, localPlayer == 1);
+            PaintMate(mateRow, _mate, true, _squadNames[2]);
+            PaintMate(foeRow, _otherFoe, false, _squadNames[3]);
             PaintClock();
             PaintSeries();
             PaintColumn();
@@ -490,6 +517,42 @@ namespace GulagRunners.Game
             PaintCue();
 
             foreach (Graphic g in lineArt) Tint(g, Fade(palette.line, lineArtAlpha));
+        }
+
+        /// <summary>
+        /// Two on two: this player and their partner on the left, the two opponents on the
+        /// right, each pair in a fixed order so a bar never changes whose it is mid-fight.
+        /// </summary>
+        public void Squad(PlayerController me, PlayerController mate,
+                          PlayerController foe, PlayerController otherFoe, string[] names)
+        {
+            _squad = true;
+            followTheDevice = false;
+            localPlayer = 0;
+            player1 = me;
+            player2 = foe;
+            _mate = mate;
+            _otherFoe = otherFoe;
+            for (int i = 0; i < _squadNames.Length; i++)
+                _squadNames[i] = names != null && i < names.Length ? names[i] : "";
+        }
+
+        void PaintMate(HudMate row, PlayerController who, bool ours, string shown)
+        {
+            if (row == null) return;
+            bool on = _squad && who != null;
+            if (row.root != null && row.root.activeSelf != on) row.root.SetActive(on);
+            if (!on) return;
+
+            bool down = Application.isPlaying && who.State.Dead;
+            PaintBar(row.bar, who, ours);
+            Label(row.name, shown);
+            Tint(row.name, Fade(ours ? palette.self : palette.enemy, down ? palette.spentAlpha : 1f));
+            if (row.down != null)
+            {
+                if (row.down.gameObject.activeSelf != down) row.down.gameObject.SetActive(down);
+                if (down) { Label(row.down, Loc.T("KNOCKOUT")); Tint(row.down, palette.danger); }
+            }
         }
 
         // ---------------------------------------------------------------- the top bar
@@ -544,8 +607,12 @@ namespace GulagRunners.Game
             int max = MaxHealth;
             int health = max;
 
+            bool dead = false;
             if (player != null && Application.isPlaying)
+            {
                 health = Mathf.Clamp(player.State.Health, 0, max);
+                dead = player.State.Dead;
+            }
 
             // Desperation is a MECHANIC, not a mood: below this share docs/02 makes bare
             // hands hit 40% harder. A player who is not shown it finds out by losing.
@@ -555,7 +622,10 @@ namespace GulagRunners.Game
             // and a red bar turning a different red says nothing. Movement does: whichever
             // bar it is, the one that starts breathing is the one near the threshold.
             Color barColour = accent;
-            if (critical)
+            // Down for the rest of the round: greyed out rather than breathing, since there
+            // is no threshold left for the pulse to warn about.
+            if (dead) barColour = Fade(accent, palette.spentAlpha);
+            else if (critical)
             {
                 float beat = 0.5f + 0.5f * Mathf.Sin(Time.time * wornPulse * Mathf.PI * 2f);
                 barColour = Color.Lerp(accent, palette.danger, Mathf.Lerp(0.45f, 1f, beat));
@@ -649,6 +719,7 @@ namespace GulagRunners.Game
         /// </summary>
         string NameOf(int index, string fallback)
         {
+            if (_squad) return string.IsNullOrEmpty(_squadNames[index]) ? fallback : _squadNames[index];
             string n = index == localPlayer
                 ? (GulagRunners.Meta.PlayerProgress.Instance != null ? GulagRunners.Meta.PlayerProgress.Instance.playerName : null)
                 : GulagRunners.Meta.MatchHandover.Current.OpponentName;
@@ -659,8 +730,8 @@ namespace GulagRunners.Game
         {
             Label(name1, NameOf(0, player1Name));
             Label(name2, NameOf(1, player2Name));
-            Tint(name1, localPlayer == 0 ? palette.self : palette.enemy);
-            Tint(name2, localPlayer == 1 ? palette.self : palette.enemy);
+            Tint(name1, Fade(localPlayer == 0 ? palette.self : palette.enemy, Down(player1) ? palette.spentAlpha : 1f));
+            Tint(name2, Fade(localPlayer == 1 ? palette.self : palette.enemy, Down(player2) ? palette.spentAlpha : 1f));
 
             int need = matchState != null ? Mathf.Max(1, matchState.roundsToWin) : 2;
             int total = matchState != null ? matchState.RoundsInSeries : 3;
@@ -1076,6 +1147,8 @@ namespace GulagRunners.Game
             if (target == null || target.color == colour) return;
             target.color = colour;
         }
+
+        static bool Down(PlayerController p) => p != null && Application.isPlaying && p.State.Dead;
 
         static Color Fade(Color c, float alpha) => new Color(c.r, c.g, c.b, c.a * alpha);
 
